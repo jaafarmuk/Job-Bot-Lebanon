@@ -1,0 +1,59 @@
+name: job-bot
+
+on:
+  schedule:
+    # GitHub cron is in UTC. Beirut is UTC+2 in winter and UTC+3 in summer, so we trigger at both
+    # possible UTC hours (plus a late backup). The bot itself only runs once per 9 AM / 9 PM slot.
+    - cron: "5 6,7 * * *"      # 09:05 Beirut (summer / winter)
+    - cron: "5 18,19 * * *"    # 21:05 Beirut (summer / winter)
+    - cron: "40 7 * * *"       # backup if GitHub dropped the earlier trigger
+    - cron: "40 19 * * *"
+  workflow_dispatch:           # "Run workflow" button = run right now
+    inputs:
+      force:
+        description: "Run even outside the 9 AM / 9 PM window"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write              # to save state/ (which jobs were already sent) back to the repo
+
+concurrency:
+  group: job-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            python -m jobbot run --force
+          else
+            python -m jobbot run
+          fi
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name  "job-bot"
+          git config user.email "job-bot@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then echo "no state change"; exit 0; fi
+          git commit -m "state: $(TZ=Asia/Beirut date '+%Y-%m-%d %H:%M')"
+          git pull --rebase -X ours || true
+          git push

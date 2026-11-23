@@ -1,0 +1,248 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Job bot settings. Edit freely; the bot reads this file on every run.
+#  Keyword lists are case-insensitive regular expressions matched as whole words.
+# ─────────────────────────────────────────────────────────────────────────────
+
+schedule:
+  hours: [9, 21]        # Beirut time
+  grace_hours: 2        # GitHub's scheduler can be late; still run if within 2h after the target hour
+
+sending:
+  max_messages_per_run: 40          # above this, the rest arrive as one attached list (avoids flooding)
+  description_chars: 1800           # how much of the description to include in each message
+  max_description_fetches: 250      # cap on extra page loads per run
+  fresh_days_for_new_sources: 3     # when a company is added, only its jobs from the last 3 days are sent as messages
+  max_age_days: 45                  # ignore postings older than this (when the date is known)
+  notify_when_empty: false          # true = get a "no new jobs" message on quiet runs
+  summary: true                     # after each run's jobs: "📊 12 new jobs: 4 BA · 3 Odoo · ..."
+  pin_niche_jobs: true              # pin (silently) jobs that get a ⭐ (see filters.relevance)
+  max_pins_per_run: 5
+  pin_days: 7                       # unpin them after a week
+
+# Weekly source health report (Telegram message + attached HTML). Also on demand: send /health to the bot,
+# or run `python -m jobbot health` locally.
+health:
+  weekday: 0            # 0 = Monday (sent with that day's first run)
+  empty_runs: 14        # a source with 0 jobs for this many runs in a row (14 = one week) is listed as "returning nothing"
+  broken_fails: 2       # failed this many runs in a row = "failing"
+
+dedup:
+  ttl_days: 60          # forget sent jobs after 60 days (a re-opened role will be sent again)
+  similarity: 0.5       # 0-1: how similar two descriptions must be to count as the same job
+
+network:
+  concurrency: 24
+  per_host: 4
+  timeout: 20           # seconds per request
+  source_timeout: 300   # max seconds for any one company/board
+  insecure_ssl_fallback: true   # some Lebanese sites have broken HTTPS certificates; still read their public job pages
+
+discovery:
+  budget_per_run: 80    # companies to (re)inspect per run; the rest are handled in later runs
+  recheck_days: 30      # re-detect each company's career site monthly
+  concurrency: 10       # companies inspected at the same time
+  per_company_timeout: 150   # seconds; a company that times out is retried next run (not marked "not found")
+  max_minutes: 15       # stop discovery after this long; unfinished companies continue next run
+  # Job-board "companies" that are really recruiters/aggregators: don't try to find their career sites
+  skip_company_regex: "(jobs for humanity|jobs for lebanon|hire ?lebanese|client of|confidential|recruit|staffing|talent|headhunt|manpower|careers? ?(in )?leb|consult(ing)? group|anonymous|undisclosed|a (leading|reputable|well)|jobgether|crossover|turing|toptal)"
+
+filters:
+  # A job is kept only if its TITLE matches one of these…
+  role_keywords:
+    - "business analysts?"
+    - "systems? analysts?"
+    - "data analysts?"
+    - "bi (analyst|developer|engineer)"
+    - "business intelligence"
+    - "power ?bi"
+    - "analytics engineer"
+    - "data (engineer|scientist|science|specialist)"
+    - "machine learning|ml engineer|mlops"
+    - "ai|a\\.i\\.|artificial intelligence|llm|genai|generative ai|computer vision|nlp"
+    - "software|developer|programmer|coder"
+    - "engineer(ing)? (intern|trainee)"
+    - "software engineer|backend|back[- ]end|frontend|front[- ]end|full[- ]?stack"
+    - "web developer|mobile|android|ios|flutter|react|angular|vue|node(\\.?js)?|next\\.?js|nest\\.?js"
+    - "java|spring|python|django|\\.net|c#|php|laravel|golang|typescript|javascript"
+    - "salesforce|apex|crm"
+    - "odoo|erp|sap|oracle|dynamics 365|d365|netsuite|t24|temenos|core banking"
+    - "functional consultant|technical consultant|techno[- ]?functional|implementation (consultant|specialist|engineer)"
+    - "solutions? (engineer|consultant|analyst)"
+    - "product (owner|analyst|specialist)|associate product manager"
+    - "qa|quality assurance|tester|test (engineer|automation|analyst)|sdet"
+    - "devops|cloud|sre|site reliability|platform engineer|infrastructure engineer"
+    - "gis|geospatial|remote sensing|arcgis"
+    - "automation|rpa|uipath|power automate|n8n|integration (engineer|developer|specialist)"
+    - "database|dba|sql|etl"
+    - "it (support|specialist|officer|analyst|engineer|administrator|intern)"
+    - "system(s)? (administrator|engineer)|network (engineer|administrator)"
+    - "cyber ?security|security analyst|soc analyst|information security"
+    - "technical support engineer|support engineer|application support"
+    - "ui/ux developer|game developer|unity|unreal"
+    - "digital transformation|process automation|scrum master"
+    - "(computer science|cs|it|tech(nology)?|engineering) (graduate|trainee|intern(ship)?)"
+    - "graduate (program|programme) .*(technology|it|digital|data)"
+    - "information management (officer|associate|assistant|analyst|specialist)"
+
+  # …and does NOT match one of these (removes non-CS roles that share words like "engineer" or "intern").
+  exclude_keywords:
+    - "civil|mechanical|electrical|electromechanical|hvac|mep|structural|architect(ural)? (engineer|designer)|interior"
+    - "sales (engineer|executive|representative|rep|manager|agent)|account (executive|manager)|business development"
+    - "accountant|accounting|auditor|finance (officer|manager)|cashier|teller|collection"
+    - "nurse|pharmac|medical rep|doctor|physician|dentist|lab technician"
+    - "chef|cook|waiter|waitress|barista|driver|delivery|merchandiser|receptionist|housekeep"
+    - "graphic designer|video editor|photographer|content (writer|creator)|copywriter|social media"
+    - "teacher|tutor|instructor|lecturer|professor"
+    - "hr |human resources|recruiter|talent acquisition|legal|lawyer"
+    - "marketing (officer|manager|specialist|executive)|brand manager"
+    - "biomedical|petroleum|chemical engineer|site engineer|quantity surveyor"
+    # gig / data-labelling work that looks like QA or AI by title
+    - "rater|annotat(or|ion)|data label(l)?ing|ai (trainer|tutor)|talent pool|transcri(ber|ption)|search evaluator"
+    # "consultant" / "specialist" jobs that are not tech
+    - "(sales|insurance|real estate|property|beauty|fashion|retail|medical|travel|recruitment|hr|financial|tax|marketing|customer) (consultant|specialist|advisor)"
+    - "customer (service|care|support) (agent|representative)|call center|telesales"
+
+  # A title that matches role_keywords ONLY through one of these vague words is kept only if the description
+  # mentions one of the tech_context_keywords below (e.g. "Product Specialist" at a pharma company is dropped).
+  ambiguous_title_keywords:
+    - "product specialist|solutions? (consultant|analyst)|implementation (consultant|specialist)|technical consultant"
+    - "crm|automation|process automation|ai|a\\.i\\.|mobile|cloud|database|oracle|digital transformation"
+    - "data specialist|integration specialist|it officer|it specialist"
+  tech_context_keywords:
+    - "software|sql|python|java(script)?|typescript|api|apis|erp|odoo|salesforce|sap|dynamics|crm (system|platform|implementation)"
+    - "database|cloud|aws|azure|gcp|power ?bi|tableau|analytics|machine learning|llm|programming|developer|devops"
+    - "information technology|computer science|it department|saas|system integration|technical requirements"
+    - "user stories|requirements gathering|agile|scrum|jira|gis|arcgis|qgis|rpa|uipath|power automate|n8n|zapier"
+
+  # Telegram posts: skip posts whose text is mostly non-Latin (Arabic-only posts rarely have a matchable title)
+  min_latin_ratio_text_posts: 0.3
+
+  # Seniority words that remove a job (you can apply to these manually if you want)
+  seniority_exclude:
+    - "senior|sr|lead|principal|staff|head|director|vp|vice president|chief|cto|cio|manager|architect|expert"
+  # …unless the title also contains one of these
+  seniority_allow:
+    - "junior|associate|graduate|intern|trainee|entry"
+
+  max_required_years: 4      # skip jobs asking for 5+ years of experience
+
+  lebanon_locations:
+    - "lebanon|liban|lb|beirut|beyrouth|mount lebanon|jounieh|jbeil|byblos|tripoli|saida|sidon|tyre|sour|zahle|batroun"
+    - "baabda|hazmieh|sin el fil|dekwaneh|jdeideh|antelias|dbayeh|kaslik|achrafieh|hamra|verdun|badaro|mansourieh|zalka|jal el dib|naccache|bsalim|metn|kesrouan|chouf|aley|nabatieh|bekaa|koura|broummana"
+
+  # Places called "Lebanon" that are not the country (removed from the location before the check above)
+  lebanon_false_matches:
+    - "lebanon,? (pa|oh|tn|nh|in|mo|or|ky|va|nj|ct|me|il|ks|ne|wi|pennsylvania|ohio|tennessee|new hampshire|indiana|missouri|oregon|kentucky|virginia|new jersey|connecticut|maine|illinois|kansas)"
+    - "lebanon (county|valley|junction|township)"
+
+  # For remote jobs: regions that include Lebanon
+  remote_regions_ok:
+    - "worldwide|world ?wide|anywhere|global(ly)?|international|all countries|any (country|location)"
+    - "emea|mena|middle east|levant|gcc|arab world|western asia|europe(an)? (and|&) (the )?middle east"
+    - "lebanon|beirut"
+    - "utc\\+?[0-3]\\b|gmt\\+?[0-3]\\b|cet|eet|eastern europe"
+  accept_unspecified_remote: false    # true = also send "Remote" jobs that don't say which countries can apply
+
+  # Relevance score: decides the order of messages in each run (highest first) and which jobs get a ⭐ and are
+  # pinned. A niche word in the TITLE adds its full weight, in the description a third of it.
+  relevance:
+    star_score: 10          # jobs scoring at least this AND with a niche in the title get ⭐ and are pinned
+    niches:
+      BA: { weight: 10, keywords: ["business analysts?", "systems? analysts?", "functional (consultant|analyst)", "techno[- ]?functional", "requirements", "product (owner|analyst)", "process analyst", "business consultant"] }
+      Odoo: { weight: 10, keywords: ["odoo", "erp", "netsuite", "dynamics 365", "sap"] }
+      Salesforce: { weight: 10, keywords: ["salesforce", "apex", "lightning", "agentforce", "sfdc"] }
+      GIS: { weight: 10, keywords: ["gis", "geospatial", "arcgis", "qgis", "remote sensing", "spatial data"] }
+      Data: { weight: 4, keywords: ["data analyst", "power ?bi", "business intelligence", "sql"] }
+    junior: { weight: 3, keywords: ["junior", "jr", "entry", "graduate", "intern(ship)?", "trainee", "associate"] }
+    lebanon_bonus: 2        # job located in Lebanon (vs remote)
+
+  # First matching category becomes a tag on the message
+  categories:
+    "BA / Analyst": ["business analyst", "systems? analyst", "product analyst", "functional consultant", "requirements"]
+    "Salesforce": ["salesforce", "apex", "agentforce"]
+    "Odoo / ERP": ["odoo", "erp", "sap", "netsuite", "dynamics 365", "t24", "temenos"]
+    "GIS": ["gis", "geospatial", "arcgis", "remote sensing"]
+    "Data / BI": ["data (analyst|engineer|scientist)", "power ?bi", "business intelligence", "analytics", "etl"]
+    "AI / ML": ["ai engineer", "machine learning", "llm", "genai", "computer vision", "nlp", "artificial intelligence"]
+    "QA": ["qa", "quality assurance", "tester", "test automation"]
+    "DevOps / Cloud": ["devops", "cloud", "sre", "kubernetes", "aws", "azure"]
+    "Software": ["developer", "software", "engineer", "programmer"]
+
+sources:
+  linkedin:
+    enabled: true
+    time_window: r86400        # postings from the last 24 hours (runs are 12h apart, duplicates are filtered)
+    geo_id: 101834488          # LinkedIn's id for the country Lebanon ("location: Lebanon" gives Lebanon, Pennsylvania!)
+    # pages = requests per search; LinkedIn returns 10 jobs per request
+    searches:
+      - { keywords: "business analyst", pages: 3 }
+      - { keywords: "software engineer", pages: 4 }
+      - { keywords: "developer", pages: 4 }
+      - { keywords: "data", pages: 3 }
+      - { keywords: "AI", pages: 2 }
+      - { keywords: "Salesforce", pages: 1 }
+      - { keywords: "Odoo OR ERP", pages: 2 }
+      - { keywords: "functional consultant OR techno-functional OR implementation consultant", pages: 1 }
+      - { keywords: "GIS OR geospatial", pages: 1 }
+      - { keywords: "QA OR tester", pages: 1 }
+      - { keywords: "IT", pages: 3 }
+      - { keywords: "product owner OR product analyst", pages: 1 }
+      - { keywords: "consultant", pages: 2 }
+      - { keywords: "intern OR graduate OR junior", pages: 3 }
+      # Remote jobs that LinkedIn lists as open to people in Lebanon
+      - { keywords: "software engineer", pages: 2, params: "&f_WT=2" }
+      - { keywords: "business analyst", pages: 1, params: "&f_WT=2" }
+      - { keywords: "data", pages: 1, params: "&f_WT=2" }
+
+  remote_boards: [remotive, remoteok, himalayas, jobicy, workingnomads, weworkremotely]
+  remote_board_options:
+    himalayas:                 # searches only jobs open to people in this country
+      country: LB
+      queries: ["business analyst", "developer", "software engineer", "data", "salesforce", "erp", "gis", "qa", "analyst", "ai"]
+      pages: 2                 # 20 jobs per page
+      seniority_ok: ["Entry-level", "Junior", "Mid-level", "Internship"]
+
+  # RSS feeds. ReliefWeb lists NGO/UN jobs (IT, data, GIS, information management) by country; C137 = Lebanon.
+  rss_feeds:
+    - { name: reliefweb, url: "https://reliefweb.int/jobs/rss.xml?advanced-search=%28C137%29", scope: lebanon }
+
+  # Public Telegram channels that post Lebanese jobs (read via t.me/s/<name>)
+  telegram_channels: [RLebanon]
+
+  # HTML job boards. link_regex picks out links to individual job pages.
+  # enabled: false = the site blocks automated readers (Cloudflare / AWS bot protection). The bot doesn't try to get
+  # around that; those jobs usually reach you through LinkedIn anyway. Set enabled: true to try again.
+  html_boards:
+    - name: bdd
+      urls: ["https://careers.beirutdigitaldistrict.com/jobs", "https://careers.beirutdigitaldistrict.com/jobs?page=2"]
+      link_regex: "/\\d+/show/job"
+    - name: hirelebanese
+      urls:
+        - "https://www.hirelebanese.com/searchresults.aspx?keywords=developer"
+        - "https://www.hirelebanese.com/searchresults.aspx?keywords=analyst"
+        - "https://www.hirelebanese.com/searchresults.aspx?keywords=software"
+        - "https://www.hirelebanese.com/searchresults.aspx?keywords=IT"
+        - "https://www.hirelebanese.com/searchresults.aspx?keywords=data"
+        - "https://www.hirelebanese.com/searchresults.aspx?keywords=odoo"
+        - "https://www.hirelebanese.com/searchresults.aspx?keywords=consultant"
+      link_regex: "(jobdetails|job_details|viewjob)"
+    - name: bayt                # blocked: Cloudflare bot check
+      enabled: false
+      urls: ["https://www.bayt.com/en/lebanon/jobs/software-engineer-jobs/", "https://www.bayt.com/en/lebanon/jobs/business-analyst-jobs/"]
+      link_regex: "/en/lebanon/jobs/[a-z0-9-]+-\\d{6,}/?$"
+    - name: gulftalent          # blocked: Cloudflare bot check
+      enabled: false
+      urls: ["https://www.gulftalent.com/lebanon/jobs"]
+      link_regex: "/lebanon/jobs/[a-z0-9-]+-\\d{5,}$"
+    - name: naukrigulf          # blocked: connections hang (Akamai)
+      enabled: false
+      urls: ["https://www.naukrigulf.com/it-software-jobs-in-lebanon"]
+      link_regex: "-jid-\\d+"
+    - name: tanqeeb             # blocked: AWS WAF challenge (and its robots.txt disallows ?keywords searches)
+      enabled: false
+      urls: ["https://lebanon.tanqeeb.com/jobs"]
+      link_regex: "/jobs/view/\\d+"
+    - name: daleel-madani       # blocked: Cloudflare bot check (ReliefWeb above covers many of the same NGO jobs)
+      enabled: false
+      urls: ["https://daleel-madani.org/jobs?field_job_category=Information%20Technology"]
+      link_regex: "/(jobs|vacancies)/[a-z0-9-]{8,}"
