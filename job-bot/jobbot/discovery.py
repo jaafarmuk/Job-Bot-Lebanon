@@ -3,8 +3,9 @@
 For every company we try, in order:
   1. an ATS given explicitly in companies.yaml           (e.g. ats: "workable:infoquest")
   2. the careers URL given in companies.yaml             -> detect embedded ATS, else scrape the page
-  3. the company website                                 -> find its careers link -> detect ATS, else scrape
+  3. the company website (guessed if missing)            -> careers link / sitemap / common paths -> ATS or page
   4. guess board slugs from the name on popular ATSs     -> accept only if verified (name or Lebanon jobs)
+  5. the careers page even if it has no openings today   -> watched, so new postings arrive the day they appear
 Results are cached in state/companies.json and re-checked every `recheck_days`, or sooner if the source breaks.
 """
 from __future__ import annotations
@@ -32,7 +33,14 @@ CAREER_LINK = re.compile(
     r"emplois?|recrutement|وظائف|توظيف)",
     re.I,
 )
-COMMON_PATHS = ["/careers", "/jobs", "/en/careers", "/careers/", "/join-us", "/career", "/vacancies"]
+COMMON_PATHS = ["/careers", "/jobs", "/career", "/join-us", "/en/careers", "/vacancies", "/careers.html",
+                "/about/careers", "/work-with-us"]
+# a URL path that is itself a careers page (used to accept a careers page that has no openings right now)
+CAREER_PATH = re.compile(r"(career|/jobs?(/|$|\.)|vacanc|join[-_]?(us|our|the)|work[-_]?with[-_]?us|opportunit|"
+                         r"hiring|emplois?|recrutement)", re.I)
+NOT_FOUND = re.compile(r"(page not found|404|cannot be found|doesn.t exist|no longer available)", re.I)
+GUESS_TLDS = [".com.lb", ".com", ".me", ".net", ".co", ".ai", ".io", ".tech", ".lb"]
+LEBANON_TEXT = re.compile(r"(lebanon|liban|beirut|beyrouth|لبنان|بيروت)", re.I)
 
 
 def _same_site(a: str, b: str) -> bool:
@@ -57,15 +65,62 @@ def find_career_links(html: str, base: str) -> list[str]:
     return found[:4]
 
 
-async def _inspect(f: Fetcher, url: str) -> tuple[Optional[str], Optional[str], int]:
-    """Fetch a page; return (ats, final_url, n_job_links)."""
+async def _inspect(f: Fetcher, url: str, home: str = "") -> tuple[Optional[str], Optional[str], int, bool]:
+    """Fetch a page; return (ats, final_url, n_job_links, looks_like_a_careers_page). A page identical to the
+    homepage (single-page apps answer every URL with it) is not a careers page."""
     r = await f.request("GET", url, retries=1, quiet_404=True)
     if r is None:
-        return None, None, 0
-    final = str(r.url)
+        return None, None, 0, False
+    final = str(r.url).split("#")[0]
     ats = detect_ats(final) or detect_ats(r.text)
     n = len(parse_listing(r.text, final, "", "probe")) if not ats else 0
-    return ats, final, n
+    title = re.search(r"<title[^>]*>(.*?)</title>", r.text[:20000], re.I | re.S)
+    title_txt = title.group(1) if title else ""
+    looks = bool(CAREER_PATH.search(urlparse(final).path) or CAREER_PATH.search(title_txt)) \
+        and not NOT_FOUND.search(title_txt) and not (home and r.text.strip() == home.strip())
+    return ats, final, n, looks
+
+
+async def sitemap_career_urls(f: Fetcher, base: str, limit: int = 3) -> list[str]:
+    """Careers pages listed in the site's sitemap (for sites whose menu doesn't link to them)."""
+    xml = await f.get_text(base + "/sitemap.xml", retries=0, quiet_404=True)
+    if not xml or "<loc>" not in xml:
+        return []
+    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
+    if "<sitemapindex" in xml:          # an index of sitemaps: look inside the page sitemaps
+        subs = [u for u in locs if re.search(r"page|post-type|main|en", u, re.I)][:2] or locs[:2]
+        locs = []
+        for u in subs:
+            sub = await f.get_text(u, retries=0, quiet_404=True)
+            locs += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sub or "")
+    hits = [u for u in locs if CAREER_PATH.search(urlparse(u).path)
+            and not re.search(r"/(blog|news|events?|press|article|posts?)/", u, re.I)]
+    return sorted(set(hits), key=len)[:limit]
+
+
+async def guess_website(f: Fetcher, name: str) -> Optional[str]:
+    """For companies listed by name only: try <name>.com.lb, <name>.com, ... and accept a site only if it names
+    the company AND looks Lebanese (.lb domain, or mentions Lebanon/Beirut), to avoid same-name foreign firms."""
+    words = norm_company(name).split()
+    if not words:
+        return None
+    joined = "".join(words)
+    if len(joined) < 4:
+        return None
+    stems = [joined] + (["-".join(words)] if len(words) > 1 else [])
+    for stem in stems:
+        for tld in GUESS_TLDS:
+            url = f"https://{stem}{tld}"
+            r = await f.request("GET", url, retries=0)
+            if r is None:
+                continue
+            text = r.text[:60000]
+            plain = re.sub(r"[^a-z0-9]", "", strip_accents(text.lower()))
+            if joined not in plain:
+                continue
+            if tld.endswith(".lb") or LEBANON_TEXT.search(text):
+                return str(r.url)
+    return None
 
 
 async def _alive(f: Fetcher, ats: str) -> bool:
@@ -98,58 +153,81 @@ async def _verify_probe(f: Fetcher, platform: str, slug: str, company: Company, 
 
 
 async def resolve(f: Fetcher, c: Company, flt: Filters) -> dict:
-    """Return a cache entry: {"ats": "platform:slug" | "page:<url>" | "", "how": str}."""
+    """Return a cache entry: {"ats": "platform:slug" | "page:<url>" | "", "how": str}.
+
+    The company's own careers page is what we want (jobs appear there first). In order:
+      1. job system linked from the homepage / careers page (Greenhouse, Workable, Manatal, Zoho...)
+      2. the careers page itself if it lists jobs
+      3. a job board found by guessing its slug from the company name
+      4. the careers page even with no openings right now (so new postings are caught the day they appear)"""
     if c.ats:
         return {"ats": c.ats, "how": "config"}
 
     candidates: list[str] = []
     if c.careers:
         candidates.append(c.careers)
-    if c.website:
-        site = c.website if c.website.startswith("http") else "https://" + c.website
+    website, how_site = c.website, ""
+    if not website and not c.careers:
+        website = await guess_website(f, c.name) or ""
+        how_site = f" (website guessed: {website})" if website else ""
+    site_ok, home = False, ""
+    if website:
+        site = website if website.startswith("http") else "https://" + website
         r = await f.request("GET", site, retries=1)
         host = urlparse(site).netloc
         if r is None and not host.startswith("www."):
             # many Lebanese sites only answer on www.
             r = await f.request("GET", site.replace("://" + host, "://www." + host, 1), retries=1)
         if r is not None:
+            site_ok, home = True, r.text
             ats = detect_ats(r.text)
             if ats and await _alive(f, ats):
-                return {"ats": ats, "how": "homepage"}
-            candidates += find_career_links(r.text, str(r.url))
+                return {"ats": ats, "how": "homepage" + how_site}
+            links = find_career_links(r.text, str(r.url))
             base = f"{urlparse(str(r.url)).scheme}://{urlparse(str(r.url)).netloc}"
-            if not candidates:
-                candidates += [base + p for p in COMMON_PATHS[:3]]
+            if not links:
+                links = await sitemap_career_urls(f, base)
+            candidates += links or [base + p for p in COMMON_PATHS]
 
-    best_page, best_n = None, 0
-    for url in candidates[:5]:
-        ats, final, n = await _inspect(f, url)
+    best_page, best_n, careers_page = None, 0, None
+    for url in candidates[:9]:
+        ats, final, n, looks = await _inspect(f, url, home)
         if ats and await _alive(f, ats):
-            return {"ats": ats, "how": f"careers-page {url}"}
-        if final and n > best_n:
+            return {"ats": ats, "how": f"careers-page {url}" + how_site}
+        # the company's job list: a careers-looking page, or one with several job links, never the homepage
+        if final and n > best_n and urlparse(final).path.strip("/") and (looks or n >= 3):
             best_page, best_n = final, n
-        if final:
+        if final and looks and careers_page is None:
+            careers_page = final
+        if final and (looks or n):
             # one level deeper: careers landing pages often link to the real job list ("See open positions")
             html = await f.get_text(final, retries=0)
             for sub in (find_career_links(html, final) if html else [])[:2]:
                 if sub == final:
                     continue
-                ats2, final2, n2 = await _inspect(f, sub)
+                ats2, final2, n2, looks2 = await _inspect(f, sub, home)
                 if ats2 and await _alive(f, ats2):
-                    return {"ats": ats2, "how": f"careers-subpage {sub}"}
-                if final2 and n2 > best_n:
+                    return {"ats": ats2, "how": f"careers-subpage {sub}" + how_site}
+                if final2 and n2 > best_n and urlparse(final2).path.strip("/") and (looks2 or n2 >= 3):
                     best_page, best_n = final2, n2
-
-    for slug in slug_candidates(c.name)[:3]:
-        for platform in PROBE_ORDER:
-            if await _verify_probe(f, platform, slug, c, flt):
-                return {"ats": f"{platform}:{slug}", "how": "slug-probe"}
+        if best_n and careers_page:
+            break                      # found the company's own job list; no need to look further
 
     if best_page:
-        return {"ats": f"page:{best_page}", "how": f"generic ({best_n} job-like links)"}
+        return {"ats": f"page:{best_page}", "how": f"careers page ({best_n} job links)" + how_site}
+
+    # guessing a job-board slug is slow (several platforms per name), so it's limited when the site worked
+    for slug in slug_candidates(c.name)[: (1 if careers_page else 3)]:
+        for platform in PROBE_ORDER:
+            if await _verify_probe(f, platform, slug, c, flt):
+                return {"ats": f"{platform}:{slug}", "how": "slug-probe" + how_site}
+
+    if careers_page:
+        return {"ats": f"page:{careers_page}", "how": "careers page (no openings listed right now)" + how_site}
     if c.careers:
         return {"ats": f"page:{c.careers}", "how": "careers url (no jobs detected yet)"}
-    return {"ats": "", "how": "not found"}
+    why = "no careers page found on " + website if site_ok else ("website unreachable" if website else "no website")
+    return {"ats": "", "how": "not found: " + why}
 
 
 RETRY_HOW = ("timed out", "error", "skipped")

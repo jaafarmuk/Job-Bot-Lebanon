@@ -15,6 +15,9 @@ sending:
   max_age_days: 45                  # ignore postings older than this (when the date is known)
   notify_when_empty: false          # true = get a "no new jobs" message on quiet runs
   summary: true                     # after each run's jobs: "📊 12 new jobs: 4 BA · 3 Odoo · ..."
+  # When the same job is found in several places, the link from the first source here is the one you get.
+  # Company careers pages come first (jobs appear there earliest); LinkedIn is the last resort.
+  source_priority: [company, board, remote, telegram, linkedin]
   pin_niche_jobs: true              # pin (silently) jobs that get a ⭐ (see filters.relevance)
   max_pins_per_run: 5
   pin_days: 7                       # unpin them after a week
@@ -43,6 +46,7 @@ discovery:
   concurrency: 10       # companies inspected at the same time
   per_company_timeout: 150   # seconds; a company that times out is retried next run (not marked "not found")
   max_minutes: 15       # stop discovery after this long; unfinished companies continue next run
+  first_run_max_minutes: 25   # the very first run maps every company at once (the workflow allows 40 min)
   # Job-board "companies" that are really recruiters/aggregators: don't try to find their career sites
   skip_company_regex: "(jobs for humanity|jobs for lebanon|hire ?lebanese|client of|confidential|recruit|staffing|talent|headhunt|manpower|careers? ?(in )?leb|consult(ing)? group|anonymous|undisclosed|a (leading|reputable|well)|jobgether|crossover|turing|toptal)"
 
@@ -155,6 +159,7 @@ filters:
       Data: { weight: 4, keywords: ["data analyst", "power ?bi", "business intelligence", "sql"] }
     junior: { weight: 3, keywords: ["junior", "jr", "entry", "graduate", "intern(ship)?", "trainee", "associate"] }
     lebanon_bonus: 2        # job located in Lebanon (vs remote)
+    company_site_bonus: 5   # job found on the company's own careers page: sent before LinkedIn/board jobs
 
   # First matching category becomes a tag on the message
   categories:

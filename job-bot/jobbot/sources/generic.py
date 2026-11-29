@@ -29,6 +29,9 @@ NOT_JOB = re.compile(
     r"/jobs/?$|/careers/?$|/search|page=|/alerts?|/companies/)",
     re.I,
 )
+# link texts that are navigation, not job titles ("Explore AI & Careers", "Life at Acme", "Why join us")
+MENU_TEXT = re.compile(r"^(explore|discover|learn|see|view|read|meet|life at|why|our|about|working at|join (us|our)|"
+                       r"apply (now|here|today)|search|browse|find)\b", re.I)
 GENERIC_TEXT = {
     "apply", "apply now", "read more", "learn more", "view", "details", "view job", "more", "see more",
     "view all jobs", "all jobs", "careers", "jobs", "join us", "view details", "see details", "back",
@@ -155,7 +158,7 @@ def parse_listing(html: str, page_url: str, company: str, source: str, link_rege
             card = a.find_parent(["li", "article", "div", "tr"])
             h = card.find(["h2", "h3", "h4", "h5", "strong"]) if card else None
             text = clean_ws(h.get_text(" ")) if h else ""
-        if not text or len(text) > 140 or text.lower() in GENERIC_TEXT:
+        if not text or len(text) > 140 or text.lower() in GENERIC_TEXT or MENU_TEXT.match(text):
             continue
         key = link_key(href)
         if key in seen:

@@ -25,6 +25,7 @@ class Job:
     needs_context: bool = False
     score: int = 0                 # relevance (higher = closer to your niches)
     niche: str = ""                # e.g. "Odoo" when the title is squarely in one of your niches
+    from_company_site: bool = False   # found on the company's own careers page / job system
 
     def as_dict(self) -> dict:
         return {

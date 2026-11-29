@@ -40,8 +40,15 @@ log = logging.getLogger("jobbot")
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Asia/Beirut")
 
-# Lower number = preferred when the same job appears in several places (company site beats LinkedIn beats aggregators)
-PRIORITY = {"company": 0, "linkedin": 1, "board": 2, "remote": 3, "telegram": 4}
+# Lower number = preferred when the same job appears in several places: the company's own careers page wins and
+# LinkedIn is the last resort. Overridable with sending.source_priority in config.yaml.
+DEFAULT_PRIORITY = ["company", "board", "remote", "telegram", "linkedin"]
+
+
+def source_priority(cfg: dict) -> dict[str, int]:
+    order = list(cfg.get("sending", {}).get("source_priority") or DEFAULT_PRIORITY)
+    order += [k for k in DEFAULT_PRIORITY if k not in order]
+    return {k: i for i, k in enumerate(order)}
 
 
 @dataclass
@@ -289,7 +296,8 @@ async def run(args: argparse.Namespace) -> int:
         await discovery.resolve_all(f, companies, cache, flt, budget=budget,
                                     recheck_days=dcfg["recheck_days"], concurrency=dcfg.get("concurrency", 8),
                                     per_company_timeout=dcfg.get("per_company_timeout", 150),
-                                    max_seconds=dcfg.get("max_minutes", 15) * 60)
+                                    max_seconds=dcfg.get("first_run_max_minutes" if seen.empty else "max_minutes",
+                                                         dcfg.get("max_minutes", 15)) * 60)
         cache_state.save()
         batches = await gather_all(f, cfg, companies, cache, health)
 
@@ -299,6 +307,8 @@ async def run(args: argparse.Namespace) -> int:
         max_age = cfg["sending"]["max_age_days"]
 
         # 1) cheap filters on titles/locations, remember new companies seen on boards
+        prio = source_priority(cfg)
+        company_bonus = int((cfg["filters"].get("relevance") or {}).get("company_site_bonus", 0))
         candidates: list[tuple[int, Job, bool]] = []   # (priority, job, quiet)
         for b in batches:
             new_source = b.source_id not in seeded
@@ -316,7 +326,7 @@ async def run(args: argparse.Namespace) -> int:
                 if seen.is_dup(j):
                     continue
                 quiet = first_run or (new_source and not is_fresh(j, fresh_days))
-                candidates.append((PRIORITY[b.kind], j, quiet))
+                candidates.append((prio[b.kind], j, quiet))
             seeded.add(b.source_id)
 
         candidates.sort(key=lambda t: (t[0], t[1].posted == "", t[1].posted), reverse=False)
@@ -327,7 +337,7 @@ async def run(args: argparse.Namespace) -> int:
         # 3) final filters + cross-source de-duplication (company sites first, so their link wins)
         to_send: list[Job] = []
         digest: list[Job] = []
-        for _, j, quiet in candidates:
+        for p, j, quiet in candidates:
             if seen.is_dup(j):
                 continue
             if j.description and not flt.years_ok(j):
@@ -338,6 +348,9 @@ async def run(args: argparse.Namespace) -> int:
                 continue
             flt.categorize(j)
             flt.score(j)
+            if p == prio["company"]:
+                j.score += company_bonus      # straight from the company's careers page: usually first and freshest
+                j.from_company_site = True
             seen.add(j)
             (digest if quiet else to_send).append(j)
 

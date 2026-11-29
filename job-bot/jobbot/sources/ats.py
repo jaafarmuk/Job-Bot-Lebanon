@@ -5,6 +5,8 @@ Each adapter takes the company's board slug and returns a list of Job objects.
 """
 from __future__ import annotations
 
+import html as htmlmod
+import json
 import re
 import xml.etree.ElementTree as ET
 from typing import Awaitable, Callable, Optional
@@ -274,6 +276,68 @@ async def workday(f: Fetcher, slug: str, company: str, quiet: bool = False) -> O
     return out
 
 
+async def manatal(f: Fetcher, slug: str, company: str, quiet: bool = False) -> Optional[list[Job]]:
+    """Manatal career pages (<slug>.careers-page.com) have a public JSON API."""
+    out: list[Job] = []
+    url: Optional[str] = f"https://api.manatal.com/open/v3/career-page/{slug}/jobs/?page_size=100"
+    pages = 0
+    while url and pages < 5:
+        d = await f.get_json(url, quiet_404=quiet)
+        if not isinstance(d, dict) or "results" not in d:
+            return None if pages == 0 else out
+        for j in d["results"]:
+            out.append(Job(
+                title=j.get("position_name", ""), company=company,
+                url=f"https://www.careers-page.com/{slug}/job/{j.get('hash')}",
+                location=j.get("location_display") or ", ".join(x for x in (j.get("city"), j.get("country")) if x),
+                description=html_to_text(j.get("description", "")), source="manatal",
+                remote=bool(j.get("is_remote")),
+            ))
+        url, pages = d.get("next"), pages + 1
+    return out
+
+
+_ZOHO_VALUE = re.compile(r'value="(\[\{[^"]*)"')
+
+
+def _zoho_jobs(page: str) -> Optional[list[dict]]:
+    """The page has several hidden JSON inputs (form metadata, jobs...); the jobs list is the one whose entries
+    have a Job_Opening_Name."""
+    for m in _ZOHO_VALUE.finditer(page):
+        try:
+            items = json.loads(htmlmod.unescape(m.group(1)))
+        except ValueError:
+            continue
+        if isinstance(items, list) and items and isinstance(items[0], dict) and "Job_Opening_Name" in items[0]:
+            return items
+    return None
+
+
+async def zoho(f: Fetcher, slug: str, company: str, quiet: bool = False) -> Optional[list[Job]]:
+    """Zoho Recruit career sites. slug = "<account>.zohorecruit.com/jobs/<Portal>". The job list is embedded in the
+    page as JSON (their RSS feed was removed)."""
+    host, _, portal = slug.partition("/jobs/")
+    page = await f.get_text(f"https://{host}/jobs/{portal}", quiet_404=quiet)
+    if page is None:
+        return None
+    items = _zoho_jobs(page)
+    if items is None:
+        return [] if "zohorecruit" in page else None
+    out = []
+    for j in items:
+        if j.get("Publish") is False:
+            continue
+        title = j.get("Posting_Title") or j.get("Job_Opening_Name") or ""
+        url = f"https://{host}/jobs/{portal}/{j.get('id')}/{re.sub(r'[^A-Za-z0-9]+', '-', title).strip('-')}"
+        out.append(Job(
+            title=title, company=company, url=url + "?source=CareerSite",
+            location=", ".join(x for x in (j.get("City"), j.get("State"), j.get("Country")) if x),
+            # the description is loaded by JavaScript on Zoho's job page, so there is none to fetch
+            source="zoho", remote=bool(j.get("Remote_Job")),
+        ))
+    return out
+
+
 ADAPTERS: dict[str, Adapter] = {
     "greenhouse": greenhouse,
     "lever": lever,
@@ -286,10 +350,12 @@ ADAPTERS: dict[str, Adapter] = {
     "personio": personio,
     "teamtailor": teamtailor,
     "workday": workday,
+    "manatal": manatal,
+    "zoho": zoho,
 }
 
 # Platforms cheap enough to probe by guessing a slug from the company name.
-PROBE_ORDER = ["workable", "lever", "greenhouse", "ashby", "smartrecruiters", "recruitee", "breezy"]
+PROBE_ORDER = ["workable", "lever", "greenhouse", "ashby", "smartrecruiters", "recruitee", "breezy", "manatal"]
 
 
 # Patterns that reveal which ATS a careers page embeds, and the slug.
@@ -307,8 +373,12 @@ ATS_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("personio", re.compile(r"([\w-]+)\.jobs\.personio\.(?:de|com)", re.I)),
     ("teamtailor", re.compile(r"([\w-]+)\.teamtailor\.com", re.I)),
     ("workday", re.compile(r"(https?://[\w.-]+\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?[\w-]+)", re.I)),
+    ("manatal", re.compile(r"([\w-]+)\.careers-page\.com", re.I)),
+    ("manatal", re.compile(r"careers-page\.com/([\w-]+)", re.I)),
+    ("zoho", re.compile(r"([\w-]+\.zohorecruit\.(?:com|eu|in|com\.au)/jobs/[\w-]+)", re.I)),
 ]
-_BAD_SLUGS = {"www", "apply", "jobs", "careers", "embed", "api", "app", "static", "assets", "cdn", "v1", "boards"}
+_BAD_SLUGS = {"www", "apply", "jobs", "careers", "embed", "api", "app", "static", "assets", "cdn", "v1", "boards",
+              "j", "job", "company"}   # apply.workable.com/j/<code> links carry no account slug
 
 
 def detect_ats(html: str) -> Optional[str]:

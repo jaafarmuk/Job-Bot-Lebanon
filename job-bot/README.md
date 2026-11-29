@@ -18,7 +18,13 @@ Telegram channels (t.me/s/RLebanon) ──────────────�
 Companies seen hiring on LinkedIn/boards are added automatically → state/discovered.json
 ```
 
-- **No duplicates:** the same job on the company site, LinkedIn and Bayt is sent once (the company-site link wins).
+- **Company careers pages first:** jobs appear on a company's own careers page before anywhere else, so that's the
+  main source. For each company the bot finds its job system (Greenhouse, Workable, Workday, Manatal, Zoho Recruit,
+  Odoo Jobs pages…) or its careers page, and keeps watching that page even when it has no openings yet. Company-site
+  jobs are sent first in each run and marked "🏢 company careers page". LinkedIn is the last resort: it only provides
+  the link when no other source has the job (order set by `sending.source_priority`). See `COMPANIES.md` for the
+  full list and what was found for each company.
+- **No duplicates:** the same job on the company site, LinkedIn and a board is sent once (the company-site link wins).
   Sent jobs are remembered for 60 days in `state/seen.json`.
 - **No floods:** the first run sends one welcome message plus a list of all current openings as an attached file.
   When a new company is added later, only its jobs from the last 3 days come as messages, and the rest arrive as one list.

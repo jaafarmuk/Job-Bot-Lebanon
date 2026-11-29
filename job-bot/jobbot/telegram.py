@@ -17,7 +17,7 @@ SOURCE_LABEL = {
     "linkedin": "LinkedIn", "careers-page": "company site", "greenhouse": "company site", "lever": "company site",
     "workable": "company site", "ashby": "company site", "smartrecruiters": "company site", "recruitee": "company site",
     "bamboohr": "company site", "breezy": "company site", "personio": "company site", "teamtailor": "company site",
-    "workday": "company site",
+    "workday": "company site", "manatal": "company site", "zoho": "company site",
 }
 
 
@@ -32,7 +32,7 @@ def format_job(job: Job, desc_chars: int = 1800) -> str:
     meta = []
     if job.tags:
         meta.append(" · ".join(e(t) for t in job.tags))
-    src = SOURCE_LABEL.get(job.source, job.source)
+    src = "🏢 company careers page" if job.from_company_site else SOURCE_LABEL.get(job.source, job.source)
     meta.append(f"via {e(src)}")
     if job.posted:
         meta.append(e(job.posted))
@@ -120,7 +120,9 @@ def summary_line(jobs: list[Job]) -> str:
         counts[label] = counts.get(label, 0) + 1
     parts = " · ".join(f"{n} {html.escape(k)}" for k, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
     word = "job" if len(jobs) == 1 else "jobs"
-    return f"📊 <b>{len(jobs)} new {word}</b>: {parts}" if jobs else "📊 No new matching jobs this run."
+    n_site = sum(1 for j in jobs if j.from_company_site)
+    site = f" ({n_site} from company careers pages)" if n_site else ""
+    return f"📊 <b>{len(jobs)} new {word}</b>: {parts}{site}" if jobs else "📊 No new matching jobs this run."
 
 
 def _json_str(s: str) -> str:

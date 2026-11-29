@@ -36,30 +36,30 @@ lebanon_software_and_it:
   - { name: TEDMOB, website: tedmob.com }
   - { name: maxiphy, website: maxiphy.com }
   - { name: IdeaToLife }                  # ideatolife.me no longer resolves
-  - { name: Sync Studios }
+  - { name: Sync Studios, website: syncstudios.io }
   - { name: Supportful }
   - { name: Incoding }
-  - { name: Solweavers }
+  - { name: Solweavers, website: solweavers.com }
   - { name: Cedars Technologies }
-  - { name: Lead By Tech }
-  - { name: 961 Developments }
+  - { name: Lead By Tech, website: leadbytech.com }
+  - { name: 961 Developments, website: 961developments.com }
   - { name: Netiks, website: netiks.com }
   - { name: Teknologiia, website: teknologiia.com }
   - { name: Arabic Computer Systems }
-  - { name: Proactive Minds }
+  - { name: Proactive Minds, website: proactive-minds.com }
   - { name: Multilane, website: multilaneinc.com }
   - { name: White Peaks Solutions }
   - { name: OMT - Online Money Transfer, website: omt.com.lb }
   - { name: CIS Group }
-  - { name: Cigo }
-  - { name: HealthBox }
+  - { name: Cigo, website: cigo.me }
+  - { name: HealthBox, website: healthbox.me }
   - { name: KHOUBOURAT }
   - { name: York Press }
   - { name: IIS E-Solutions }
   - { name: AIAEC }
   - { name: Lasting Dynamics, website: lastingdynamics.com }
   - { name: Horiverde }
-  - { name: IFPLS - International Flight Planning Solutions }
+  - { name: IFPLS - International Flight Planning Solutions, website: ifpls.com }
   - { name: NexusOne Innovation }
   - { name: Spectra Solutions }
   - { name: Presentail, website: presentail.com }
@@ -77,7 +77,7 @@ lebanon_software_and_it:
   - { name: Whish Money, website: www.whish.money }
   - { name: BOB Finance, website: bob-finance.com }
   - { name: Purpl }
-  - { name: Cash United }
+  - { name: Cash United, website: cashunited.com }
   - { name: Instabeat }
   - { name: Sohati, website: sohati.com }
   - { name: Ounousa, website: ounousa.com }
@@ -98,14 +98,14 @@ lebanon_software_and_it:
   - { name: Seeqnce }
   - { name: Speed@BDD }
   - { name: Berytech, website: berytech.org }
-  - { name: Kafalat }
+  - { name: Kafalat, website: kafalat.com.lb }
   - { name: Revotips }
   - { name: Hydra Technologies }
   - { name: Smart Systems }
-  - { name: Prime Talent }
+  - { name: Prime Talent, website: primetalent.com }
   - { name: Sicomex }
   - { name: Digital Cloud Technologies }
-  - { name: Microbits }
+  - { name: Microbits, website: microbits.co }
   - { name: Bepro }
   - { name: Maze }
   - { name: Programmers Lab }
@@ -134,10 +134,10 @@ lebanon_odoo_erp_partners:   # official list: odoo.com/partners/country/lebanon-
   - { name: MSS }
   - { name: Code7, website: code7.me }
   - { name: SIDC }
-  - { name: Formatech }
+  - { name: Formatech, website: formatechedu.com }
   - { name: Smart ERP }
   - { name: Codexo }
-  - { name: Netways }
+  - { name: Netways, website: netways.com }
   - { name: Advantec, website: advantec.com.lb }
   - { name: Ditech }
   - { name: Sapience }
@@ -154,14 +154,14 @@ lebanon_odoo_erp_partners:   # official list: odoo.com/partners/country/lebanon-
   - { name: INOVIA, website: inoviadev.com }
   - { name: Joybox Media Technologies, website: joybox-me.com }
   - { name: Keeways, website: keeways.com }
-  - { name: Maliatec }
+  - { name: Maliatec, website: maliatec.com }
   - { name: NavyBits, website: navybits.com }
   - { name: Nexio Tech }
   - { name: Novalyft Solutions, website: novalyftsolutions.com }
   - { name: Optima Solution }
-  - { name: Plennix Technologies }
+  - { name: Plennix Technologies, website: plennix.com }
   - { name: Prime Systems }
-  - { name: Sigmantory }
+  - { name: Sigmantory, website: sigmantory.com }
   - { name: Softque, website: softque.tech }
   - { name: UTILIC Enterprise, website: utilicenterprise.com }
   - { name: Weave Wider, website: weavewider.com }
@@ -179,7 +179,7 @@ lebanon_salesforce_crm_consulting:
   - { name: Deloitte Lebanon }
   - { name: EY, website: ey.com }
   - { name: PwC Middle East }
-  - { name: KPMG Lebanon }
+  - { name: KPMG Lebanon, website: https://kpmg.com/lb/en.html }
   - { name: BDO Lebanon }
   - { name: Grant Thornton Lebanon }
   - { name: Crowe Lebanon }
@@ -193,29 +193,29 @@ lebanon_banks_fintech_insurance:
   - { name: Byblos Bank, careers: "https://www.byblosbank.com/bank-careers-lebanon" }
   - { name: Bankmed, website: bankmed.com.lb }
   - { name: Fransabank, website: fransabank.com }
-  - { name: SGBL }                        # sgbl.com.lb does not resolve
+  - { name: SGBL, website: sgbl.com }
   - { name: Credit Libanais, website: creditlibanais.com }
   - { name: BBAC, website: bbacbank.com }
   - { name: Banque Libano-Francaise, website: eblf.com }
-  - { name: IBL Bank }
+  - { name: IBL Bank, website: ibl.com.lb }
   - { name: Bank of Beirut, website: bankofbeirut.com }
   - { name: Banque Misr Liban }
-  - { name: FFA Private Bank }
-  - { name: Allianz SNA }
+  - { name: FFA Private Bank, website: ffaprivatebank.com }
+  - { name: Allianz SNA, website: sna.com.lb }
   - { name: Bankers Assurance }
-  - { name: AXA Middle East }
+  - { name: AXA Middle East, website: axa-middleeast.com }
   - { name: Arope Insurance }
-  - { name: Medgulf }
+  - { name: Medgulf, website: medgulf.com.lb }
 
 lebanon_engineering_gis_firms:   # big engineering firms hire GIS, BIM automation, software and BA roles
   - { name: Electric Power Engineers, careers: "https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut" }
   - { name: Dar Al-Handasah, website: dar.com }
   - { name: Khatib & Alami, website: www.khatibalami.com }
   - { name: CME Offshore, website: cmeoffshore.com }
-  - { name: ACE Consulting Engineers }
+  - { name: ACE Consulting Engineers, website: aceconsultingengineers.com }
   - { name: Rafik El-Khoury & Partners }
   - { name: Team International }
-  - { name: Sweco Lebanon }
+  - { name: Sweco Lebanon, website: swecogroup.com }
   - { name: GeoSpatialMinds, website: geospatialminds.com }   # Esri partner, Dekwaneh
   - { name: NavigSurLeb, website: navigsurleb.com }           # ArcGIS / GIS automation, Baabda
 
@@ -231,13 +231,13 @@ lebanon_telecom_and_large_employers:
   - { name: Malia Group, website: maliagroup.com }
   - { name: Indevco Group, website: indevcogroup.com }
   - { name: Middle East Airlines, website: mea.com.lb }
-  - { name: Spinneys Lebanon }
+  - { name: Spinneys Lebanon, website: spinneyslebanon.com }
   - { name: Gargour Group }
-  - { name: Holdal Group }
+  - { name: Holdal Group, website: holdalgroup.com }
   - { name: Fattal Group }
   - { name: Debbane Saikali Group }
   - { name: GMRL }
-  - { name: Baconi Group Holding }
+  - { name: Baconi Group Holding, website: baconigroup.com }
   - { name: Sucafina }
   - { name: Ogilvy }
   - { name: Publicis Groupe }
@@ -246,17 +246,17 @@ lebanon_telecom_and_large_employers:
 
 lebanon_universities_health_ngos:   # IT, data, systems-analyst roles
   - { name: American University of Beirut, careers: "https://www.aub.edu.lb/hr/Pages/jobs.aspx" }
-  - { name: AUBMC }
+  - { name: AUBMC, website: aubmc.org.lb }
   - { name: Lebanese American University, website: lau.edu.lb }
-  - { name: Universite Saint-Joseph }
-  - { name: Notre Dame University - Louaize }
-  - { name: Clemenceau Medical Center }
-  - { name: Hotel Dieu de France }
+  - { name: Universite Saint-Joseph, website: usj.edu.lb }
+  - { name: Notre Dame University - Louaize, website: ndu.edu.lb }
+  - { name: Clemenceau Medical Center, website: cmc.com.lb }
+  - { name: Hotel Dieu de France, website: hdf.usj.edu.lb }
   - { name: UNDP Lebanon }
-  - { name: UNICEF Lebanon }
+  - { name: UNICEF Lebanon }              # UNICEF posts on jobs.unicef.org; Lebanon roles arrive via ReliefWeb
   - { name: UNHCR Lebanon }
   - { name: World Food Programme }
-  - { name: Norwegian Refugee Council }
+  - { name: Norwegian Refugee Council, website: https://www.nrc.no/countries/middle-east/lebanon }
   - { name: International Rescue Committee }
   - { name: Save the Children }
   - { name: ESCWA }

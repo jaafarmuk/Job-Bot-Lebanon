@@ -346,3 +346,135 @@ def test_explicit_ats_is_recorded_even_when_out_of_time(monkeypatch):
     comps = [Company(name="GitLab", ats="greenhouse:gitlab"), Company(name="Tamara", ats="greenhouse:tamara")]
     run(discovery.resolve_all(Fetcher(), comps, cache, F, budget=0, recheck_days=30, max_seconds=0))
     assert cache["gitlab"]["ats"] == "greenhouse:gitlab" and cache["tamara"]["how"] == "config"
+
+
+# ---------------------------------------------------------------- company careers pages first
+
+
+def site(routes: dict):
+    """MockTransport handler from {url-prefix: (status, text)}; everything else 404s / doesn't resolve."""
+    def handler(req):
+        u = str(req.url)
+        for prefix, (status, body) in routes.items():
+            if u.startswith(prefix):
+                return httpx.Response(status, text=body) if isinstance(body, str) else httpx.Response(status, json=body)
+        if req.url.host.endswith(".invalid") or "guess" in req.url.host:
+            raise httpx.ConnectError("Name or service not known", request=req)
+        return httpx.Response(404, text="<title>Page not found</title>")
+    return handler
+
+
+def resolve_with(routes, company):
+    async def go():
+        f = fetcher(site(routes))
+        res = await discovery.resolve(f, company, F)
+        await f.close()
+        return res
+    return run(go())
+
+
+def test_careers_page_without_openings_is_still_watched():
+    res = resolve_with({
+        "https://acme.test/careers": (200, "<title>Careers | Acme</title><p>No open positions right now. Follow us!</p>"),
+        "https://acme.test": (200, '<a href="/careers">Join our team</a>'),
+    }, Company(name="Acme Lebanon Systems", website="acme.test"))
+    assert res["ats"] == "page:https://acme.test/careers" and "no openings" in res["how"]
+
+
+def test_careers_page_found_through_sitemap():
+    res = resolve_with({
+        "https://acme.test/sitemap.xml": (200, "<urlset><url><loc>https://acme.test/about</loc></url>"
+                                               "<url><loc>https://acme.test/about/join-our-team</loc></url>"
+                                               "<url><loc>https://acme.test/blog/careers-advice</loc></url></urlset>"),
+        "https://acme.test/about/join-our-team": (200, '<title>Join our team</title><ul><li>'
+                                                       '<a href="/jobs/odoo-developer-3">Odoo Developer</a></li></ul>'),
+        "https://acme.test": (200, "<p>We build ERP systems.</p>"),
+    }, Company(name="Acme Lebanon Systems", website="acme.test"))
+    assert res["ats"] == "page:https://acme.test/about/join-our-team" and "1 job links" in res["how"]
+
+
+def test_soft_404_common_path_is_not_a_careers_page():
+    res = resolve_with({"https://acme.test/careers": (200, "<title>404 - Page not found</title>"),
+                        "https://acme.test": (200, "<p>Home</p>")},
+                       Company(name="Zzqx Unlikely Name Co", website="acme.test"))
+    assert res["ats"] == ""
+
+
+def test_website_guess_requires_name_and_lebanon():
+    lebanese = {"https://netwaysguess.com.lb": (200, "<title>Netways Guess</title><p>Odoo partner in Beirut</p>")}
+    assert run(_guess(lebanese, "Netways Guess")) == "https://netwaysguess.com.lb"
+    foreign = {"https://netwaysguess.com": (200, "<title>Netways Guess Inc.</title><p>Ohio's favourite ISP</p>")}
+    assert run(_guess(foreign, "Netways Guess")) is None
+
+
+async def _guess(routes, name):
+    def handler(req):
+        u = str(req.url).rstrip("/")
+        if u in routes:
+            status, body = routes[u]
+            return httpx.Response(status, text=body)
+        raise httpx.ConnectError("Name or service not known", request=req)
+    f = fetcher(handler)
+    try:
+        return await discovery.guess_website(f, name)
+    finally:
+        await f.close()
+
+
+def test_manatal_and_zoho_adapters():
+    from jobbot.sources.ats import ADAPTERS, detect_ats
+    assert detect_ats('<a href="https://itgholding.careers-page.com/">') == "manatal:itgholding"
+    assert detect_ats('<a href="https://acme.zohorecruit.com/jobs/Careers">') == "zoho:acme.zohorecruit.com/jobs/Careers"
+    assert detect_ats('<a href="https://apply.workable.com/j/04DCE35BA9">') is None      # no account slug in /j/ links
+
+    zoho_page = ('<input type="hidden" value="[{&#34;api_name&#34;:&#34;City&#34;}]" id="meta">'
+                 '<input type="hidden" value="[{&#34;Job_Opening_Name&#34;:&#34;DevOps Engineer&#34;,'
+                 '&#34;Posting_Title&#34;:&#34;DevOps Engineer&#34;,&#34;City&#34;:&#34;Beirut&#34;,'
+                 '&#34;Country&#34;:&#34;Lebanon&#34;,&#34;id&#34;:&#34;6531&#34;,&#34;Publish&#34;:true}]" id="jobs">'
+                 "zohorecruit")
+    routes = {
+        "https://api.manatal.com/open/v3/career-page/itg/jobs/": (200, {"next": None, "results": [
+            {"hash": "3W757W4V", "position_name": "Junior Product Consultant", "location_display": "Beirut, Lebanon",
+             "description": "<p>T24 core banking</p>"}]}),
+        "https://acme.zohorecruit.com/jobs/Careers": (200, zoho_page),
+    }
+
+    async def go():
+        f = fetcher(site(routes))
+        m = await ADAPTERS["manatal"](f, "itg", "ITG")
+        z = await ADAPTERS["zoho"](f, "acme.zohorecruit.com/jobs/Careers", "Acme")
+        await f.close()
+        return m, z
+
+    m, z = run(go())
+    assert (m[0].title, m[0].url) == ("Junior Product Consultant", "https://www.careers-page.com/itg/job/3W757W4V")
+    assert "T24" in m[0].description
+    assert (z[0].title, z[0].location) == ("DevOps Engineer", "Beirut, Lebanon")
+    assert z[0].url == "https://acme.zohorecruit.com/jobs/Careers/6531/DevOps-Engineer?source=CareerSite"
+
+
+def test_source_priority_company_first_linkedin_last():
+    from jobbot.main import source_priority
+    p = source_priority(CFG)
+    assert p["company"] == 0 and p["linkedin"] == max(p.values())
+    assert source_priority({"sending": {"source_priority": ["linkedin"]}})["linkedin"] == 0   # overridable
+    assert set(source_priority({})) == {"company", "board", "remote", "telegram", "linkedin"}
+
+
+def test_company_site_label():
+    from jobbot.telegram import format_job
+    j = Job("Odoo Developer", "Acme", "https://acme/jobs/1", source="careers-page")
+    j.from_company_site = True
+    assert "via 🏢 company careers page" in format_job(j)
+
+
+def test_homepage_and_menu_links_are_not_a_job_list():
+    from jobbot.sources.generic import parse_listing
+    page = ('<ul><li><a href="/careers/explore-ai">Explore AI & Careers</a></li>'
+            '<li><a href="/careers/life">Life at Acme</a></li>'
+            '<li><a href="/careers/jobs/seeking-dev-12">Seeking a Developer</a></li></ul>')
+    assert [j.title for j in parse_listing(page, "https://acme.test/careers", "Acme", "x")] == ["Seeking a Developer"]
+    # a homepage with a couple of job-looking links (news, products) is not accepted as the careers page
+    res = resolve_with({"https://acme.test": (200, '<a href="/jobs/news-1">Big news</a><a href="/opening/x">Our new office</a>')},
+                       Company(name="Zzqx Unlikely Name Co", website="acme.test"))
+    assert not res["ats"].startswith("page:https://acme.test/")
