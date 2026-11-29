@@ -1,4 +1,12 @@
 {
+"53dots": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "53Dots",
+"seeded": false
+},
 "961 developments": {
 "ats": "page:https://www.961developments.com/jobs",
 "checked": 1795977359,
@@ -31,6 +39,14 @@
 "name": "AIAEC",
 "seeded": false
 },
+"aidibi": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Aidibi group - Lebanon",
+"seeded": false
+},
 "alcumus": {
 "ats": "page:https://isoqar.com/careers/",
 "checked": 1795977359,
@@ -42,7 +58,7 @@
 "alfa": {
 "ats": "page:https://www.alfa.com.lb/careers",
 "checked": 1795977359,
-"fails": 2,
+"fails": 3,
 "how": "careers page (no openings listed right now)",
 "name": "Alfa",
 "seeded": false
@@ -127,6 +143,14 @@
 "name": "Arope Insurance",
 "seeded": false
 },
+"arzzon": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Arzzon - Lebanon",
+"seeded": false
+},
 "aspire software": {
 "ats": "page:https://www.aspiresoftware.com/careers",
 "checked": 1795977359,
@@ -141,6 +165,14 @@
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "AUBMC",
+"seeded": false
+},
+"automation district": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no careers page found on https://automationdistrict.com",
+"name": "Automation District",
 "seeded": false
 },
 "automattic": {
@@ -327,12 +359,28 @@
 "name": "Bookaway",
 "seeded": false
 },
+"boutique michl1 united arab emirates": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Boutique Michl1 - United Arab Emirates",
+"seeded": false
+},
 "bsynchro": {
 "ats": "page:https://bsynchro.com/careers/",
 "checked": 1795977359,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "BSynchro",
+"seeded": false
+},
+"business and beyond": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Business and Beyond - Lebanon",
 "seeded": false
 },
 "byblos bank": {
@@ -373,6 +421,14 @@
 "fails": 0,
 "how": "careers page (2 job links)",
 "name": "Cash United",
+"seeded": false
+},
+"cedar": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Cedar Group",
 "seeded": false
 },
 "cedars technologies": {
@@ -447,6 +503,14 @@
 "name": "ClickHouse",
 "seeded": false
 },
+"cloudambiance": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Cloudambiance",
+"seeded": false
+},
 "cloudmasonry": {
 "ats": "page:https://cloudmasonry.com/join-our-team/",
 "checked": 1795977359,
@@ -501,6 +565,14 @@
 "fails": 0,
 "how": "careers page (4 job links)",
 "name": "COMPU-VISION",
+"seeded": false
+},
+"connex": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Connex liban",
 "seeded": false
 },
 "consigliere": {
@@ -650,7 +722,7 @@
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
 "checked": 1795977359,
-"fails": 2,
+"fails": 3,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -661,6 +733,14 @@
 "fails": 0,
 "how": "not found: no careers page found on enhance-360.com",
 "name": "Enhance 360",
+"seeded": false
+},
+"epe consulting": {
+"ats": "page:https://epeconsulting.com/careers",
+"checked": 1795985518,
+"fails": 0,
+"how": "careers page (no openings listed right now) (website guessed: https://epeconsulting.com)",
+"name": "EPE Consulting",
 "seeded": false
 },
 "erp cloud": {
@@ -727,6 +807,14 @@
 "name": "Fattal Group",
 "seeded": false
 },
+"fdc": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "FDC - Lebanon",
+"seeded": false
+},
 "fekra media": {
 "ats": "",
 "checked": 1795977359,
@@ -743,10 +831,18 @@
 "name": "FFA Private Bank",
 "seeded": false
 },
+"financial it": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Financial IT Company",
+"seeded": false
+},
 "foodics": {
 "ats": "workable:foodics",
 "checked": 1795977359,
-"fails": 1,
+"fails": 2,
 "how": "config",
 "name": "Foodics",
 "seeded": false
@@ -797,6 +893,14 @@
 "fails": 0,
 "how": "careers page (4 job links)",
 "name": "Global Technology Solutions",
+"seeded": false
+},
+"globemed": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "GlobeMed Group - Lebanon",
 "seeded": false
 },
 "gmrl": {
@@ -954,7 +1058,7 @@
 "infoquest": {
 "ats": "workable:infoquest",
 "checked": 1795977359,
-"fails": 1,
+"fails": 2,
 "how": "config",
 "name": "Infoquest",
 "seeded": false
@@ -999,6 +1103,14 @@
 "name": "Instabeat",
 "seeded": false
 },
+"integrated aviation solutions": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Integrated Aviation Solutions",
+"seeded": false
+},
 "itg": {
 "ats": "manatal:itgholding",
 "checked": 1795977359,
@@ -1039,6 +1151,14 @@
 "name": "Joybox Media Technologies",
 "seeded": false
 },
+"k a machmouchi pharma": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "K-A-Machmouchi Pharma Holding",
+"seeded": false
+},
 "kactusapp": {
 "ats": "",
 "checked": 1795977359,
@@ -1053,6 +1173,14 @@
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Kafalat",
+"seeded": false
+},
+"karam": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Karam SAL",
 "seeded": false
 },
 "keeways": {
@@ -1146,7 +1274,7 @@
 "lucidya": {
 "ats": "workable:lucidya",
 "checked": 1795977359,
-"fails": 1,
+"fails": 2,
 "how": "config",
 "name": "Lucidya",
 "seeded": false
@@ -1215,6 +1343,14 @@
 "name": "Medgulf",
 "seeded": false
 },
+"medlink students": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Medlink Students Ltd - Lebanon",
+"seeded": false
+},
 "microbits": {
 "ats": "smartrecruiters:microbits",
 "checked": 1795977359,
@@ -1237,6 +1373,14 @@
 "fails": 0,
 "how": "careers url (no jobs detected yet)",
 "name": "Midis Group",
+"seeded": false
+},
+"mike sport": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no careers page found on https://mikesport.com",
+"name": "Mike Sport",
 "seeded": false
 },
 "mindfree consulting": {
@@ -1325,6 +1469,14 @@
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Netways",
+"seeded": false
+},
+"new vision for business and consultancy": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "New Vision For Business and consultancy",
 "seeded": false
 },
 "nexio tech": {
@@ -1527,6 +1679,14 @@
 "name": "Proactive Minds",
 "seeded": false
 },
+"prodev nexus": {
+"ats": "breezy:prodev",
+"checked": 1795985518,
+"fails": 0,
+"how": "slug-probe",
+"name": "ProDev Nexus",
+"seeded": false
+},
 "programi tech": {
 "ats": "page:https://www.programi.tech/jobs",
 "checked": 1795977359,
@@ -1687,12 +1847,28 @@
 "name": "Seeqnce",
 "seeded": false
 },
+"servi": {
+"ats": "",
+"checked": 1795985518,
+"fails": 0,
+"how": "not found: no website",
+"name": "Servi - Lebanon",
+"seeded": false
+},
 "sgbl": {
 "ats": "page:https://www.sgbl.com/work-with-us/apply-now",
 "checked": 1795977359,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "SGBL",
+"seeded": false
+},
+"shareq": {
+"ats": "manatal:shareq",
+"checked": 1795985518,
+"fails": 0,
+"how": "slug-probe",
+"name": "shareQ",
 "seeded": false
 },
 "sharptag": {
