@@ -1,0 +1,2210 @@
+{
+"961 developments": {
+"ats": "page:https://www.961developments.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "961 Developments",
+"seeded": false
+},
+"ace consulting engineers": {
+"ats": "recruitee:ace",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "ACE Consulting Engineers",
+"seeded": false
+},
+"advantec": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on advantec.com.lb",
+"name": "Advantec",
+"seeded": false
+},
+"aiaec": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "AIAEC",
+"seeded": false
+},
+"alcumus": {
+"ats": "page:https://isoqar.com/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Alcumus",
+"seeded": false
+},
+"alfa": {
+"ats": "page:https://www.alfa.com.lb/careers",
+"checked": 1795977359,
+"fails": 1,
+"how": "careers page (no openings listed right now)",
+"name": "Alfa",
+"seeded": false
+},
+"algominds": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "AlgoMinds",
+"seeded": false
+},
+"algotraders": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on algotraders.ai",
+"name": "AlgoTraders",
+"seeded": false
+},
+"allianz sna": {
+"ats": "page:https://www.sna.com.lb/careers/vacancies",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "Allianz SNA",
+"seeded": false
+},
+"american university of beirut": {
+"ats": "page:https://www.aub.edu.lb/hr/Pages/jobs.aspx",
+"checked": 1795977359,
+"fails": 1,
+"how": "careers url (no jobs detected yet)",
+"name": "American University of Beirut",
+"seeded": false
+},
+"analyb": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on analyb.com",
+"name": "Analyb",
+"seeded": false
+},
+"anghami": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Anghami",
+"seeded": false
+},
+"appwrite": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on appwrite.io",
+"name": "Appwrite",
+"seeded": false
+},
+"arabic computer systems": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Arabic Computer Systems",
+"seeded": false
+},
+"areeba": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Areeba",
+"seeded": false
+},
+"arope insurance": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Arope Insurance",
+"seeded": false
+},
+"aspire software": {
+"ats": "page:https://www.aspiresoftware.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Aspire Software",
+"seeded": false
+},
+"aubmc": {
+"ats": "page:https://aubmc.org.lb/pages/main/careers.aspx",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "AUBMC",
+"seeded": false
+},
+"automattic": {
+"ats": "page:https://automattic.com/work-with-us/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Automattic",
+"seeded": false
+},
+"axa middle east": {
+"ats": "page:https://axa-middleeast.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "AXA Middle East",
+"seeded": false
+},
+"axelr8": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Axelr8",
+"seeded": false
+},
+"azadea": {
+"ats": "page:https://www.azadeagroupholding.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (6 job links)",
+"name": "Azadea Group",
+"seeded": false
+},
+"azkatech": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on azka.tech",
+"name": "Azkatech",
+"seeded": false
+},
+"backbase": {
+"ats": "page:https://www.backbase.com/careers/locations",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (21 job links)",
+"name": "Backbase",
+"seeded": false
+},
+"baconi": {
+"ats": "page:https://www.baconigroup.com/greek/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (2 job links)",
+"name": "Baconi Group Holding",
+"seeded": false
+},
+"bank audi": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Bank Audi",
+"seeded": false
+},
+"bank of beirut": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Bank of Beirut",
+"seeded": false
+},
+"bankers assurance": {
+"ats": "page:https://www.bankers-assurance.com/Careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now) (website guessed: https://www.bankers-assurance.com/)",
+"name": "Bankers Assurance",
+"seeded": false
+},
+"bankmed": {
+"ats": "page:https://www.bankmed.com.lb/content/career/recruitment.aspx",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "Bankmed",
+"seeded": false
+},
+"banque libano francaise": {
+"ats": "page:https://www.eblf.com/en/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Banque Libano-Francaise",
+"seeded": false
+},
+"banque misr": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Banque Misr Liban",
+"seeded": false
+},
+"baraka": {
+"ats": "page:https://getbaraka.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Baraka",
+"seeded": false
+},
+"bbac": {
+"ats": "page:https://www.bbacbank.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "BBAC",
+"seeded": false
+},
+"bdo": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "BDO Lebanon",
+"seeded": false
+},
+"bee consulting": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on consultingbeegroup.com",
+"name": "Bee Consulting",
+"seeded": false
+},
+"bepro": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Bepro",
+"seeded": false
+},
+"berytech": {
+"ats": "page:https://berytech.org/jobs/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (6 job links)",
+"name": "Berytech",
+"seeded": false
+},
+"blinkom solutions": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on blinkom.com",
+"name": "Blinkom Solutions",
+"seeded": false
+},
+"blom bank": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "BLOM Bank",
+"seeded": false
+},
+"bob finance": {
+"ats": "greenhouse:bob",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "BOB Finance",
+"seeded": false
+},
+"bookaway": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Bookaway",
+"seeded": false
+},
+"bsynchro": {
+"ats": "page:https://bsynchro.com/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "BSynchro",
+"seeded": false
+},
+"byblos bank": {
+"ats": "smartrecruiters:byblosbank",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Byblos Bank",
+"seeded": false
+},
+"canonical": {
+"ats": "greenhouse:canonical",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Canonical",
+"seeded": false
+},
+"capital banking solutions": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on capitalbankingsolutions.com",
+"name": "Capital Banking Solutions",
+"seeded": false
+},
+"careem": {
+"ats": "greenhouse:careem",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Careem",
+"seeded": false
+},
+"cash united": {
+"ats": "page:https://cashunited.com/join-our-team",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (2 job links)",
+"name": "Cash United",
+"seeded": false
+},
+"cedars technologies": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Cedars Technologies",
+"seeded": false
+},
+"cfi financial": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "CFI Financial Group",
+"seeded": false
+},
+"cherry pick": {
+"ats": "greenhouse:cherry",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Cherry Pick",
+"seeded": false
+},
+"choueiri": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Choueiri Group",
+"seeded": false
+},
+"cigo": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on cigo.me",
+"name": "Cigo",
+"seeded": false
+},
+"circosoft": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on circosoft.net",
+"name": "Circosoft",
+"seeded": false
+},
+"cis": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "CIS Group",
+"seeded": false
+},
+"clemenceau medical center": {
+"ats": "page:https://www.cmc.com.lb/the-impact-of-telemedicine-on-healthcare-delivery-opportunities-andchallenges/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Clemenceau Medical Center",
+"seeded": false
+},
+"clickhouse": {
+"ats": "ashby:clickhouse",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "ClickHouse",
+"seeded": false
+},
+"cloudmasonry": {
+"ats": "page:https://cloudmasonry.com/join-our-team/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "CloudMasonry",
+"seeded": false
+},
+"cme": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "CME Offshore",
+"seeded": false
+},
+"code7": {
+"ats": "page:https://www.code7.me/career",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Code7",
+"seeded": false
+},
+"codeloops": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on codeloops.net",
+"name": "Codeloops",
+"seeded": false
+},
+"codexo": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Codexo",
+"seeded": false
+},
+"codi tech": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Codi Tech",
+"seeded": false
+},
+"compu vision": {
+"ats": "page:https://www.compu-vision.me/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (4 job links)",
+"name": "COMPU-VISION",
+"seeded": false
+},
+"consigliere": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on itsconsigliere.com",
+"name": "Consigliere",
+"seeded": false
+},
+"credit libanais": {
+"ats": "page:https://www.creditlibanais.com.lb/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Credit Libanais",
+"seeded": false
+},
+"credobyte": {
+"ats": "page:https://credobyte.com/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Credobyte",
+"seeded": false
+},
+"crowe": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Crowe Lebanon",
+"seeded": false
+},
+"dar al handasah": {
+"ats": "page:https://www.linkedin.com/company/dar-al-handasah/jobs/",
+"checked": 1795977359,
+"fails": 1,
+"how": "careers page (29 job links)",
+"name": "Dar Al-Handasah",
+"seeded": false
+},
+"debbane saikali": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Debbane Saikali Group",
+"seeded": false
+},
+"deel": {
+"ats": "bamboohr:deel",
+"checked": 1795977359,
+"fails": 1,
+"how": "config",
+"name": "Deel",
+"seeded": false
+},
+"deloitte": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Deloitte Lebanon",
+"seeded": false
+},
+"dermandar": {
+"ats": "page:https://dermandar.com/about/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Dermandar",
+"seeded": false
+},
+"digital cloud technologies": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Digital Cloud Technologies",
+"seeded": false
+},
+"direct distribution": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Direct Distribution",
+"seeded": false
+},
+"ditech": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Ditech",
+"seeded": false
+},
+"doist": {
+"ats": "page:https://www.todoist.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Doist",
+"seeded": false
+},
+"duckduckgo": {
+"ats": "page:https://duckduckgo.com/hiring",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "DuckDuckGo",
+"seeded": false
+},
+"eddress": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on eddress.co",
+"name": "Eddress",
+"seeded": false
+},
+"edm engineering design manufacturing": {
+"ats": "page:https://edm-tech.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "EDM - Engineering Design & Manufacturing",
+"seeded": false
+},
+"ei technologies mena": {
+"ats": "smartrecruiters:ei-technologiesmena",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "EI-Technologies MENA",
+"seeded": false
+},
+"elastic": {
+"ats": "greenhouse:elastic",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Elastic",
+"seeded": false
+},
+"electric power engineers": {
+"ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
+"checked": 1795977359,
+"fails": 1,
+"how": "careers url (no jobs detected yet)",
+"name": "Electric Power Engineers",
+"seeded": false
+},
+"enhance 360": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on enhance-360.com",
+"name": "Enhance 360",
+"seeded": false
+},
+"erp cloud": {
+"ats": "page:https://www.erpcloudllc.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "ERP Cloud",
+"seeded": false
+},
+"erp factory": {
+"ats": "page:https://erp-factory.co/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "ERP Factory",
+"seeded": false
+},
+"escwa": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "ESCWA",
+"seeded": false
+},
+"et3labs": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on et3labs.com",
+"name": "ET3Labs",
+"seeded": false
+},
+"eurisko": {
+"ats": "page:https://eurisko.net/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Eurisko",
+"seeded": false
+},
+"ey": {
+"ats": "page:https://www.ey.com/en_us/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (21 job links)",
+"name": "EY",
+"seeded": false
+},
+"fabric aid": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Fabric Aid",
+"seeded": false
+},
+"fattal": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Fattal Group",
+"seeded": false
+},
+"fekra media": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Fekra Media",
+"seeded": false
+},
+"ffa private bank": {
+"ats": "page:https://ffaprivatebank.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "FFA Private Bank",
+"seeded": false
+},
+"foodics": {
+"ats": "workable:foodics",
+"checked": 1795977359,
+"fails": 1,
+"how": "config",
+"name": "Foodics",
+"seeded": false
+},
+"formatech": {
+"ats": "page:https://www.formatechedu.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Formatech",
+"seeded": false
+},
+"fransabank": {
+"ats": "page:https://fransabank.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Fransabank",
+"seeded": false
+},
+"gargour": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Gargour Group",
+"seeded": false
+},
+"geospatialminds": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on geospatialminds.com",
+"name": "GeoSpatialMinds",
+"seeded": false
+},
+"gitlab": {
+"ats": "greenhouse:gitlab",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "GitLab",
+"seeded": false
+},
+"global technology solutions": {
+"ats": "page:https://www.gtslb.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (4 job links)",
+"name": "Global Technology Solutions",
+"seeded": false
+},
+"gmrl": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "GMRL",
+"seeded": false
+},
+"grant thornton": {
+"ats": "recruitee:grantthornton",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Grant Thornton Lebanon",
+"seeded": false
+},
+"healthbox": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on healthbox.me",
+"name": "HealthBox",
+"seeded": false
+},
+"holdal": {
+"ats": "page:https://www.holdalgroup.com/JoinUs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Holdal Group",
+"seeded": false
+},
+"horiverde": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Horiverde",
+"seeded": false
+},
+"hotel dieu de france": {
+"ats": "page:https://hdf.usj.edu.lb/fr/recrutement",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Hotel Dieu de France",
+"seeded": false
+},
+"hubstaff": {
+"ats": "page:https://hubstaff.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Hubstaff",
+"seeded": false
+},
+"huspy": {
+"ats": "page:https://www.huspy.com/ae/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Huspy",
+"seeded": false
+},
+"hydra technologies": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Hydra Technologies",
+"seeded": false
+},
+"ibl bank": {
+"ats": "page:https://www.ibl.com.lb/english/careers/application-form",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "IBL Bank",
+"seeded": false
+},
+"ideatolife": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "IdeaToLife",
+"seeded": false
+},
+"idm": {
+"ats": "page:https://idm.net.lb/careers.html",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "IDM",
+"seeded": false
+},
+"ifpls flight planning solutions": {
+"ats": "page:https://ifpls.com/careers.php",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "IFPLS - International Flight Planning Solutions",
+"seeded": false
+},
+"iis e solutions": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "IIS E-Solutions",
+"seeded": false
+},
+"impact bbdo": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Impact BBDO",
+"seeded": false
+},
+"ims integrated management solutions": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "IMS - Integrated Management Solutions",
+"seeded": false
+},
+"in2": {
+"ats": "bamboohr:in2hrsystem",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "In2",
+"seeded": false
+},
+"incoding": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Incoding",
+"seeded": false
+},
+"indevco": {
+"ats": "page:https://indevcogroup.com/en/careers/job-fairs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (4 job links)",
+"name": "Indevco Group",
+"seeded": false
+},
+"infoquest": {
+"ats": "workable:infoquest",
+"checked": 1795977359,
+"fails": 1,
+"how": "config",
+"name": "Infoquest",
+"seeded": false
+},
+"infosysta": {
+"ats": "smartrecruiters:infosysta",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Infosysta",
+"seeded": false
+},
+"inkript": {
+"ats": "page:https://inkript.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Inkript",
+"seeded": false
+},
+"inmindai": {
+"ats": "page:https://inmind.ai/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "inmind.ai",
+"seeded": false
+},
+"inovia": {
+"ats": "page:https://www.inoviadev.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (4 job links)",
+"name": "INOVIA",
+"seeded": false
+},
+"instabeat": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Instabeat",
+"seeded": false
+},
+"itg": {
+"ats": "manatal:itgholding",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers-page https://itgholding.com/careers/",
+"name": "ITG Holding",
+"seeded": false
+},
+"itos": {
+"ats": "page:https://www.itos-lb.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "ITOS",
+"seeded": false
+},
+"jisr": {
+"ats": "smartrecruiters:jisr",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Jisr",
+"seeded": false
+},
+"jobs for": {
+"ats": "smartrecruiters:JobsForLebanon",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Jobs for Lebanon",
+"seeded": false
+},
+"joybox media technologies": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on joybox-me.com",
+"name": "Joybox Media Technologies",
+"seeded": false
+},
+"kactusapp": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "KactusApp",
+"seeded": false
+},
+"kafalat": {
+"ats": "page:https://kafalat.com.lb/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Kafalat",
+"seeded": false
+},
+"keeways": {
+"ats": "page:https://keeways.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Keeways",
+"seeded": false
+},
+"khatib alami": {
+"ats": "page:https://careers.khatibalami.com/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Khatib & Alami",
+"seeded": false
+},
+"khoubourat": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "KHOUBOURAT",
+"seeded": false
+},
+"kitopi": {
+"ats": "page:https://www.kitopi.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Kitopi",
+"seeded": false
+},
+"kjtech": {
+"ats": "page:https://www.kjtech.ai/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "KJTech",
+"seeded": false
+},
+"kpmg": {
+"ats": "page:https://kpmg.com/lb/en/careers.html",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (3 job links)",
+"name": "KPMG Lebanon",
+"seeded": false
+},
+"kraken": {
+"ats": "ashby:kraken.com",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Kraken",
+"seeded": false
+},
+"lasting dynamics": {
+"ats": "page:https://www.lastingdynamics.com/hiring",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (10 job links)",
+"name": "Lasting Dynamics",
+"seeded": false
+},
+"lead by tech": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on leadbytech.com",
+"name": "Lead By Tech",
+"seeded": false
+},
+"lean technologies": {
+"ats": "ashby:leantech",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Lean Technologies",
+"seeded": false
+},
+"lebanese american university": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Lebanese American University",
+"seeded": false
+},
+"lucidya": {
+"ats": "workable:lucidya",
+"checked": 1795977359,
+"fails": 1,
+"how": "config",
+"name": "Lucidya",
+"seeded": false
+},
+"maidscc": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on maids.cc",
+"name": "maids.cc",
+"seeded": false
+},
+"malia": {
+"ats": "page:https://www.joinmalia.com/malia-hr/english/vacancies",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "Malia Group",
+"seeded": false
+},
+"maliatec": {
+"ats": "page:https://www.joinmalia.com/malia-hr/english/vacancies",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "Maliatec",
+"seeded": false
+},
+"mathspace": {
+"ats": "page:https://mathspace.co/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Mathspace",
+"seeded": false
+},
+"mattermost": {
+"ats": "greenhouse:mattermost",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Mattermost",
+"seeded": false
+},
+"maxiphy": {
+"ats": "page:https://maxiphy.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "maxiphy",
+"seeded": false
+},
+"maze": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Maze",
+"seeded": false
+},
+"medgulf": {
+"ats": "page:https://www.medgulf.com.lb/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "Medgulf",
+"seeded": false
+},
+"microbits": {
+"ats": "smartrecruiters:microbits",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Microbits",
+"seeded": false
+},
+"middle east airlines": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Middle East Airlines",
+"seeded": false
+},
+"midis": {
+"ats": "page:https://careers.midisgroup.com/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers url (no jobs detected yet)",
+"name": "Midis Group",
+"seeded": false
+},
+"mindfree consulting": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Mindfree Consulting",
+"seeded": false
+},
+"monty mobile": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on montymobile.com",
+"name": "Monty Mobile",
+"seeded": false
+},
+"mozilla": {
+"ats": "greenhouse:mozilla",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Mozilla",
+"seeded": false
+},
+"mss": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "MSS",
+"seeded": false
+},
+"multilane": {
+"ats": "page:https://multilaneinc.com/careers.php",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Multilane",
+"seeded": false
+},
+"murex": {
+"ats": "workday:https://murex.wd3.myworkdayjobs.com/MurexCareerPage1",
+"checked": 1795977359,
+"fails": 1,
+"how": "config",
+"name": "Murex",
+"seeded": false
+},
+"n8n": {
+"ats": "ashby:n8n",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "n8n",
+"seeded": false
+},
+"navigsurleb": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on navigsurleb.com",
+"name": "NavigSurLeb",
+"seeded": false
+},
+"navybits": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on navybits.com",
+"name": "NavyBits",
+"seeded": false
+},
+"netiks": {
+"ats": "page:https://netiks.com/Join-Our-Team/Jobs-Vacancies",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Netiks",
+"seeded": false
+},
+"netways": {
+"ats": "page:https://netways.com/career.html",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Netways",
+"seeded": false
+},
+"nexio tech": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Nexio Tech",
+"seeded": false
+},
+"nexusone innovation": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "NexusOne Innovation",
+"seeded": false
+},
+"nexxt technologies": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Nexxt Technologies",
+"seeded": false
+},
+"norconsult telematics": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Norconsult Telematics",
+"seeded": false
+},
+"norwegian refugee council": {
+"ats": "page:https://www.nrc.no/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (8 job links)",
+"name": "Norwegian Refugee Council",
+"seeded": false
+},
+"notre dame university louaize": {
+"ats": "page:https://www.ndu.edu.lb/career-center",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Notre Dame University - Louaize",
+"seeded": false
+},
+"novalyft solutions": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on novalyftsolutions.com",
+"name": "Novalyft Solutions",
+"seeded": false
+},
+"odoo": {
+"ats": "page:https://www.odoo.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (12 job links)",
+"name": "Odoo",
+"seeded": false
+},
+"ogero": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on ogero.gov.lb",
+"name": "Ogero",
+"seeded": false
+},
+"ogilvy": {
+"ats": "greenhouse:ogilvy",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Ogilvy",
+"seeded": false
+},
+"omt online money transfer": {
+"ats": "page:https://omt.com.lb/en/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "OMT - Online Money Transfer",
+"seeded": false
+},
+"oob consulting": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on oobconsulting.com",
+"name": "OOB Consulting",
+"seeded": false
+},
+"optima solution": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Optima Solution",
+"seeded": false
+},
+"ostaz": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on ostaz.com",
+"name": "Ostaz",
+"seeded": false
+},
+"ounousa": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on ounousa.com",
+"name": "Ounousa",
+"seeded": false
+},
+"oyster hr": {
+"ats": "ashby:oyster",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Oyster HR",
+"seeded": false
+},
+"path solutions": {
+"ats": "page:https://path-solutions.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Path Solutions",
+"seeded": false
+},
+"plennix technologies": {
+"ats": "page:https://www.plennix.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Plennix Technologies",
+"seeded": false
+},
+"posthog": {
+"ats": "ashby:posthog",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "PostHog",
+"seeded": false
+},
+"potech": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Potech",
+"seeded": false
+},
+"poyesis": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Poyesis",
+"seeded": false
+},
+"presentail": {
+"ats": "page:https://presentail.com/en-lb/beirut/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Presentail",
+"seeded": false
+},
+"prime systems": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Prime Systems",
+"seeded": false
+},
+"prime talent": {
+"ats": "page:https://primetalent.com/hiring",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Prime Talent",
+"seeded": false
+},
+"proactive minds": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on proactive-minds.com",
+"name": "Proactive Minds",
+"seeded": false
+},
+"programi tech": {
+"ats": "page:https://www.programi.tech/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Programi Tech",
+"seeded": false
+},
+"programmers lab": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Programmers Lab",
+"seeded": false
+},
+"property finder": {
+"ats": "teamtailor:propertyfinder",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Property Finder",
+"seeded": false
+},
+"proximie": {
+"ats": "page:https://proximie.com/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (17 job links)",
+"name": "Proximie",
+"seeded": false
+},
+"publicis groupe": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Publicis Groupe",
+"seeded": false
+},
+"purpl": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Purpl",
+"seeded": false
+},
+"pwc middle east": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "PwC Middle East",
+"seeded": false
+},
+"rafik el khoury partners": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Rafik El-Khoury & Partners",
+"seeded": false
+},
+"remotecom": {
+"ats": "greenhouse:remotecom",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Remote.com",
+"seeded": false
+},
+"rescue committee": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "International Rescue Committee",
+"seeded": false
+},
+"revotips": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Revotips",
+"seeded": false
+},
+"sabis": {
+"ats": "page:https://careers.sabis.net/educational-services/asia/Lebanon/Adma/SABIS%C2%AE-Educational-Services-s.a.l.",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links)",
+"name": "SABIS",
+"seeded": false
+},
+"sales spider": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Sales Spider",
+"seeded": false
+},
+"salesforce": {
+"ats": "workday:https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Salesforce",
+"seeded": false
+},
+"sapience": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Sapience",
+"seeded": false
+},
+"sarwa": {
+"ats": "page:https://careers.sarwa.co/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (6 job links)",
+"name": "Sarwa",
+"seeded": false
+},
+"sary": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Sary",
+"seeded": false
+},
+"save the children": {
+"ats": "page:https://www.savethechildren.net/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (1 job links) (website guessed: https://www.savethechildren.net/)",
+"name": "Save the Children",
+"seeded": false
+},
+"se factory": {
+"ats": "page:https://www.sefactory.io/articles-and-events/the-real-risk-isnt-hiring-slow",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "SE Factory",
+"seeded": false
+},
+"seeqnce": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on https://en.wikipedia.org/wiki/Seeqnce",
+"name": "Seeqnce",
+"seeded": false
+},
+"sgbl": {
+"ats": "page:https://www.sgbl.com/work-with-us/apply-now",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "SGBL",
+"seeded": false
+},
+"sharptag": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Sharptag",
+"seeded": false
+},
+"shelvz": {
+"ats": "page:https://www.shelvz.com/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Shelvz",
+"seeded": false
+},
+"sicomex": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Sicomex",
+"seeded": false
+},
+"sidc": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "SIDC",
+"seeded": false
+},
+"sigmantory": {
+"ats": "page:https://sigmantory.com/work-with-us/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Sigmantory",
+"seeded": false
+},
+"siren analytics": {
+"ats": "zoho:sirenassociates.zohorecruit.com/jobs/Siren-Analytics",
+"checked": 1795977359,
+"fails": 0,
+"how": "homepage",
+"name": "Siren Analytics",
+"seeded": false
+},
+"smart erp": {
+"ats": "smartrecruiters:smart",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Smart ERP",
+"seeded": false
+},
+"smart systems": {
+"ats": "smartrecruiters:smart",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Smart Systems",
+"seeded": false
+},
+"sodetel": {
+"ats": "page:https://sodetel.net.lb/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Sodetel",
+"seeded": false
+},
+"softque": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on softque.tech",
+"name": "Softque",
+"seeded": false
+},
+"sohati": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on sohati.com",
+"name": "Sohati",
+"seeded": false
+},
+"solweavers": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on solweavers.com",
+"name": "Solweavers",
+"seeded": false
+},
+"sourcegraph": {
+"ats": "greenhouse:sourcegraph91",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Sourcegraph",
+"seeded": false
+},
+"spectra solutions": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Spectra Solutions",
+"seeded": false
+},
+"speed bdd": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Speed@BDD",
+"seeded": false
+},
+"spike": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Spike",
+"seeded": false
+},
+"spinneys": {
+"ats": "page:https://www.spinneyslebanon.com/default/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Spinneys Lebanon",
+"seeded": false
+},
+"sucafina": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Sucafina",
+"seeded": false
+},
+"supabase": {
+"ats": "ashby:supabase",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Supabase",
+"seeded": false
+},
+"supportful": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Supportful",
+"seeded": false
+},
+"sweco": {
+"ats": "page:https://www.swecogroup.com/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (3 job links)",
+"name": "Sweco Lebanon",
+"seeded": false
+},
+"sync studios": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on syncstudios.io",
+"name": "Sync Studios",
+"seeded": false
+},
+"synkers": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Synkers",
+"seeded": false
+},
+"tabby": {
+"ats": "page:https://tabby.ai/en-AE/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Tabby",
+"seeded": false
+},
+"talabat": {
+"ats": "page:https://careers.deliveryhero.com/talabat-jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (21 job links)",
+"name": "Talabat",
+"seeded": false
+},
+"talenica": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "Talenica",
+"seeded": false
+},
+"tamara": {
+"ats": "greenhouse:tamara",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Tamara",
+"seeded": false
+},
+"team": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Team International",
+"seeded": false
+},
+"technovision": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Technovision",
+"seeded": false
+},
+"tecomsa": {
+"ats": "page:https://tecomsa.odoo.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Tecomsa",
+"seeded": false
+},
+"tedmob": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on tedmob.com",
+"name": "TEDMOB",
+"seeded": false
+},
+"teknologiia": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on teknologiia.com",
+"name": "Teknologiia",
+"seeded": false
+},
+"terranet": {
+"ats": "page:https://terra.net.lb/isp/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Terranet",
+"seeded": false
+},
+"thinkfluence": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Thinkfluence",
+"seeded": false
+},
+"thinking machines": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "Thinking Machines",
+"seeded": false
+},
+"thndr": {
+"ats": "ashby:thndr",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Thndr",
+"seeded": false
+},
+"toggl": {
+"ats": "page:https://toggl.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Toggl",
+"seeded": false
+},
+"toters": {
+"ats": "bamboohr:toters",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Toters",
+"seeded": false
+},
+"touch": {
+"ats": "page:https://touch.com.lb/en/careers",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Touch",
+"seeded": false
+},
+"transmed": {
+"ats": "page:https://transmed.com/career/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Transmed",
+"seeded": false
+},
+"undp": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "UNDP Lebanon",
+"seeded": false
+},
+"unhcr": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "UNHCR Lebanon",
+"seeded": false
+},
+"unicef": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "UNICEF Lebanon",
+"seeded": false
+},
+"unifonic": {
+"ats": "recruitee:unifonic",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Unifonic",
+"seeded": false
+},
+"universite saint joseph": {
+"ats": "page:https://usj.edu.lb/fr/ressourceshumaines/offres",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Universite Saint-Joseph",
+"seeded": false
+},
+"utilic enterprise": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on utilicenterprise.com",
+"name": "UTILIC Enterprise",
+"seeded": false
+},
+"valoores": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on valoores.com",
+"name": "Valoores",
+"seeded": false
+},
+"valpay": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on valpay.com",
+"name": "ValPay",
+"seeded": false
+},
+"valsoft": {
+"ats": "page:https://www.valsoftcorp.com/careers-talent/investors",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Valsoft Corporation",
+"seeded": false
+},
+"vanrise solutions": {
+"ats": "page:https://vanrise.com/careers/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Vanrise Solutions",
+"seeded": false
+},
+"vercel": {
+"ats": "greenhouse:vercel",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Vercel",
+"seeded": false
+},
+"vita": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "VITA Group",
+"seeded": false
+},
+"vml": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: website unreachable",
+"name": "VML",
+"seeded": false
+},
+"wakilni": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no careers page found on wakilni.com",
+"name": "Wakilni",
+"seeded": false
+},
+"weave wider": {
+"ats": "greenhouse:weave",
+"checked": 1795977359,
+"fails": 0,
+"how": "slug-probe",
+"name": "Weave Wider",
+"seeded": false
+},
+"whish money": {
+"ats": "page:https://careers.whish.money/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Whish Money",
+"seeded": false
+},
+"white peaks solutions": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "White Peaks Solutions",
+"seeded": false
+},
+"wikimedia foundation": {
+"ats": "greenhouse:wikimedia",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Wikimedia Foundation",
+"seeded": false
+},
+"world food programme": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "World Food Programme",
+"seeded": false
+},
+"york press": {
+"ats": "",
+"checked": 1795977359,
+"fails": 0,
+"how": "not found: no website",
+"name": "York Press",
+"seeded": false
+},
+"zaka": {
+"ats": "page:https://zaka.ai/career-fair/",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (no openings listed right now)",
+"name": "Zaka",
+"seeded": false
+},
+"zapier": {
+"ats": "ashby:zapier",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Zapier",
+"seeded": false
+},
+"ziina": {
+"ats": "ashby:ziina",
+"checked": 1795977359,
+"fails": 0,
+"how": "config",
+"name": "Ziina",
+"seeded": false
+},
+"zyrado": {
+"ats": "page:https://zyrado.com/jobs",
+"checked": 1795977359,
+"fails": 0,
+"how": "careers page (4 job links)",
+"name": "Zyrado",
+"seeded": false
+}
+}
