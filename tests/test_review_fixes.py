@@ -79,12 +79,14 @@ def test_title_with_our_region_is_kept(title):
     ("Business Analyst", "Work with developers", "BA / Analyst"),
     ("Odoo Developer", "", "Odoo / ERP"),
     ("Security Analyst - GRC", "", "Security"),
-    ("Data & Automation Internship", "Build dashboards with Power BI", "Data / BI"),
+    ("Data & Automation Internship", "Build dashboards with Power BI", "Internships"),
 ])
 def test_domain_comes_from_the_title(title, desc, domain):
     j = J(title, desc)
     F().categorize(j)
     assert j.domain == domain
+    if domain == "Internships":
+        assert j.tags[:2] == ["Internships", "Data / BI"]
 
 
 @pytest.mark.parametrize("title,company", [

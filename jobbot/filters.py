@@ -58,6 +58,7 @@ class Filters:
     muted: re.Pattern = field(default_factory=lambda: _rx([]))
     foreign_title: re.Pattern = field(default_factory=lambda: _rx([]))
     bad_company: re.Pattern = field(default_factory=lambda: _rx([]))
+    match_first: list[str] = field(default_factory=list)
 
     @classmethod
     def from_config(cls, c: dict) -> "Filters":
@@ -87,6 +88,7 @@ class Filters:
             other_domain=str(c.get("other_category", "Other")),
             foreign_title=_rx(c.get("foreign_title_places", [])),
             bad_company=_rx(c.get("exclude_companies", [])),
+            match_first=list(c.get("categories_matched_first", [])),
         )
 
     def set_muted(self, words: list[str]) -> None:
@@ -192,8 +194,19 @@ class Filters:
         job.domain = self.other_domain
         title = strip_accents(job.title if not job.text_only else self._head(job))
         desc = strip_accents(job.description[:600])
+        first = [(n, rx) for n, rx in self.categories if n in self.match_first]
+        rest = [(n, rx) for n, rx in self.categories if n not in self.match_first]
+        # match_first groups (e.g. "Internships") come from the title only; the field is kept as a second tag
+        hit = next((n for n, rx in first if rx.search(title)), None)
+        if hit:
+            job.domain = hit
+            field_ = next((n for text in (title, desc) for n, rx in rest if rx.search(text)), None)
+            for t in reversed([hit] + ([field_] if field_ else [])):
+                if t not in job.tags:
+                    job.tags.insert(0, t)
+            return
         for text in (title, desc):
-            hit = next((name for name, rx in self.categories if rx.search(text)), None)
+            hit = next((name for name, rx in rest if rx.search(text)), None)
             if hit:
                 job.domain = hit
                 if hit not in job.tags:

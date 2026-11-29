@@ -33,6 +33,9 @@ Companies seen hiring on LinkedIn/boards are added automatically → state/disco
 - **Grouped by domain:** jobs come grouped by domain (Software, BA / Analyst, Data / BI, QA, Odoo / ERP…, set by
   `filters.categories` in `config.yaml`); inside a domain, jobs from company careers pages first, then newest.
   A summary line ends each run: "📊 12 new jobs: 5 Software · 3 BA / Analyst · …".
+- **Internships:** tech internships and graduate programs are kept and listed together under "Internships" (after
+  the job domains), tagged with their field ("Internships · Data / BI"). Non-tech ones ("Marketing Intern") are
+  dropped, and a title like "Summer Internship" is kept only if its description shows a tech role.
   (Starring and pinning niche jobs is available but off: `filters.relevance.stars`, `sending.pin_niche_jobs`.)
 - **Filters** (edit `config.yaml`): CS-relevant titles (BA, software, data, AI, Salesforce, Odoo/ERP, GIS, QA,
   DevOps, IT…), no senior/lead/manager titles, skips jobs asking for 5+ years, Lebanon locations, or remote
@@ -97,6 +100,6 @@ current openings. After that it runs by itself every day at 9 AM and 9 PM Beirut
 
 ## Tests
 
-`pip install pytest && python -m pytest -q`: 141 tests, all offline (httpx.MockTransport). They include end-to-end runs
+`pip install pytest && python -m pytest -q`: 178 tests, all offline (httpx.MockTransport). They include end-to-end runs
 (fake sites + fake Telegram) that check the first-run summary, cross-source de-duplication, "nothing new → nothing
 sent", job lists, domain grouping, the summary line, and the /pause, /resume, /mute, /openings and /health commands.

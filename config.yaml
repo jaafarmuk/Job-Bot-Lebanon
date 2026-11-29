@@ -89,7 +89,11 @@ filters:
     - "technical support engineer|support engineer|application support"
     - "ui/ux developer|game developer|unity|unreal"
     - "digital transformation|process automation|scrum master"
-    - "(computer science|cs|it|tech(nology)?|engineering) (graduate|trainee|intern(ship)?)"
+    - "(computer science|cs|it|ict|tech(nology)?|engineering|data|analytics|digital|information systems|mis|product|innovation) (graduate|trainee|intern(ship)?)s?"
+    - "(it|ict|tech(nology)?|data|digital|software) [a-z &/]{1,25} (intern(ship)?|trainee)s?"
+    # Internships whose title starts with the word ("Summer Internship 2027", "Internship - Software Development",
+    # "Graduate Program"). Kept only if the title or description shows it's a tech role (see ambiguous_title_keywords).
+    - "^\\W*((summer|winter|spring|fall|paid|remote) )?(intern(ship)?s?|trainee(ship)?s?|graduate (program(me)?|trainee)s?)( (program(me)?|opportunit(y|ies)))?"
     - "graduate (program|programme) .*(technology|it|digital|data)"
     - "information management (officer|associate|assistant|analyst|specialist)"
 
@@ -113,6 +117,9 @@ filters:
     - "business developer|solution sales|sales (coordinator|person|specialist|associate|lead|consultant|operations)"
     - "motion graphic|animator|video artist|3d artist|illustrator"
     - "lqa|game tester|localization tester|(cx|agent) tester|\\$?\\d+ ?/ ?(hr|hour)"
+    # internships outside tech ("Marketing Intern", "Internship - Finance")
+    - "(marketing|sales|finance|financial|audit|tax|communications?|media|public relations|events?|fashion|hospitality|culinary|logistics|supply chain|procurement|admin(istrative)?|legal|hr|human resources|architecture) (intern(ship)?|trainee)s?"
+    - "(intern(ship)?|trainee)s?\\W{1,4}(in )?(marketing|sales|finance|financial|audit|tax|communications?|media|public relations|events?|fashion|hospitality|culinary|logistics|supply chain|procurement|admin(istrative)?|legal|hr|human resources|architecture)"
 
   # Companies whose posts are gig / talent-marketplace tasks rather than jobs
   exclude_companies:
@@ -132,6 +139,7 @@ filters:
     - "product specialist|solutions? (consultant|analyst)|implementation (consultant|specialist)|technical consultant"
     - "crm|automation|process automation|ai|a\\.i\\.|mobile|cloud|database|oracle|digital transformation"
     - "data specialist|integration specialist|it officer|it specialist"
+    - "^\\W*((summer|winter|spring|fall|paid|remote) )?(intern(ship)?s?|trainee(ship)?s?|graduate (program(me)?|trainee)s?)( (program(me)?|opportunit(y|ies)))?"
   tech_context_keywords:
     - "software|sql|python|java(script)?|typescript|api|apis|erp|odoo|salesforce|sap|dynamics|crm (system|platform|implementation)"
     - "database|cloud|aws|azure|gcp|power ?bi|tableau|analytics|machine learning|llm|programming|developer|devops"
@@ -197,6 +205,10 @@ filters:
     "IT / Support": ["it support", "it specialist", "it officer", "it administrator", "it engineer", "help ?desk", "technical support", "application support", "support engineer", "system(s)? administrator", "network (engineer|administrator)"]
     "Security": ["cyber ?security", "security (analyst|engineer)", "soc analyst", "information security", "grc"]
     "Software": ["developer", "software", "engineer", "programmer"]
+    "Internships": ["intern(ship)?s?", "trainee(ship)?s?", "graduate (program(me)?|trainee)s?"]
+  # Groups decided before the others, from the title only: every internship is listed under "Internships"
+  # (after the job domains), with its field as a second tag ("Internships · Software").
+  categories_matched_first: ["Internships"]
 
 sources:
   linkedin:
@@ -219,6 +231,9 @@ sources:
       - { keywords: "product owner OR product analyst", pages: 1 }
       - { keywords: "consultant", pages: 2 }
       - { keywords: "intern OR graduate OR junior", pages: 3 }
+      - { keywords: "intern OR internship OR trainee", pages: 2 }
+      # LinkedIn's "Internship" experience level (f_E=1)
+      - { keywords: "software OR developer OR data OR analyst OR IT", pages: 2, params: "&f_E=1" }
       # Remote jobs that LinkedIn lists as open to people in Lebanon
       - { keywords: "software engineer", pages: 2, params: "&f_WT=2" }
       - { keywords: "business analyst", pages: 1, params: "&f_WT=2" }
@@ -228,7 +243,7 @@ sources:
   remote_board_options:
     himalayas:                 # searches only jobs open to people in this country
       country: LB
-      queries: ["business analyst", "developer", "software engineer", "data", "salesforce", "erp", "gis", "qa", "analyst", "ai"]
+      queries: ["business analyst", "developer", "software engineer", "data", "salesforce", "erp", "gis", "qa", "analyst", "ai", "intern"]
       pages: 2                 # 20 jobs per page
       seniority_ok: ["Entry-level", "Junior", "Mid-level", "Internship"]
 
@@ -256,6 +271,7 @@ sources:
         - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=data"
         - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=odoo"
         - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=consultant"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=intern"
       link_regex: "(jobdetails|job_details|viewjob)"
     - name: bayt                # blocked: Cloudflare bot check
       enabled: false
