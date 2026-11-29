@@ -97,7 +97,8 @@ def _jsonld_job(d: dict, page_url: str, company: str, source: str) -> Job:
     return Job(
         title=clean_ws(str(d.get("title") or d.get("name") or "")),
         company=org_name or company,
-        url=d.get("url") or page_url,
+        # several postings on one careers page without their own URL: keep them apart (#job-<title>)
+        url=d.get("url") or f"{page_url.split('#')[0]}#job-{re.sub(r'[^a-z0-9]+', '-', str(d.get('title') or '').lower()).strip('-')}",
         location=_jsonld_location(d),
         description=html_to_text(d.get("description", "")),
         source=source,

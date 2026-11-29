@@ -56,6 +56,8 @@ class Filters:
     stars: bool = False
     other_domain: str = "Other"
     muted: re.Pattern = field(default_factory=lambda: _rx([]))
+    foreign_title: re.Pattern = field(default_factory=lambda: _rx([]))
+    bad_company: re.Pattern = field(default_factory=lambda: _rx([]))
 
     @classmethod
     def from_config(cls, c: dict) -> "Filters":
@@ -83,6 +85,8 @@ class Filters:
             star_score=int(rel.get("star_score", 10)),
             stars=bool(rel.get("stars", False)),
             other_domain=str(c.get("other_category", "Other")),
+            foreign_title=_rx(c.get("foreign_title_places", [])),
+            bad_company=_rx(c.get("exclude_companies", [])),
         )
 
     def set_muted(self, words: list[str]) -> None:
@@ -106,6 +110,8 @@ class Filters:
         if not self.include.search(title):
             return False
         if self.exclude.search(title) or self.muted.search(title) or self.muted.search(job.company or ""):
+            return False
+        if self.bad_company.search(strip_accents(job.company or "")):
             return False
         if self.seniority.search(title) and not self.allow_despite_seniority.search(title):
             return False
@@ -131,6 +137,10 @@ class Filters:
     def location_ok(self, job: Job, scope: str) -> bool:
         """scope='lebanon': Lebanon-based or remote-eligible. scope='remote': only remote jobs open to us.
         scope='any': already location-filtered by the source (e.g. LinkedIn search for Lebanon)."""
+        # "Odoo Developer (Remote, Egypt/Syria)", "Intern 2027 (USA)": the title names a place that isn't us
+        title = strip_accents(job.title if not job.text_only else self._head(job))
+        if self.foreign_title.search(title) and not (self.lebanon.search(title) or self.remote_ok.search(title)):
+            return False
         if scope == "any":
             return True
         raw = strip_accents(job.location or "")
@@ -178,14 +188,17 @@ class Filters:
         return y is None or y <= self.max_years
 
     def categorize(self, job: Job) -> None:
-        text = strip_accents(job.title + " " + job.description[:600])
+        # the title decides; the description is only a fallback (ads say "Requirements:", "developers", ...)
         job.domain = self.other_domain
-        for name, rx in self.categories:
-            if rx.search(text):
-                job.domain = name
-                if name not in job.tags:
-                    job.tags.insert(0, name)
-                break
+        title = strip_accents(job.title if not job.text_only else self._head(job))
+        desc = strip_accents(job.description[:600])
+        for text in (title, desc):
+            hit = next((name for name, rx in self.categories if rx.search(text)), None)
+            if hit:
+                job.domain = hit
+                if hit not in job.tags:
+                    job.tags.insert(0, hit)
+                return
 
     def domain_order(self) -> list[str]:
         return [name for name, _ in self.categories] + [self.other_domain]

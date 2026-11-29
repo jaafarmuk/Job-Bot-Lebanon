@@ -80,7 +80,7 @@ class SeenStore:
 
     @staticmethod
     def url_key(url: str) -> str:
-        u = url.split("#")[0]
+        u = url if "#job-" in url else url.split("#")[0]   # "#job-<title>" tells apart jobs sharing one page
         if "linkedin.com/jobs/view/" in u or "smartrecruiters.com" in u or "lever.co" in u:
             u = u.split("?")[0]
         return u.rstrip("/").lower()

@@ -110,6 +110,21 @@ filters:
     # "consultant" / "specialist" jobs that are not tech
     - "(sales|insurance|real estate|property|beauty|fashion|retail|medical|travel|recruitment|hr|financial|tax|marketing|customer) (consultant|specialist|advisor)"
     - "customer (service|care|support) (agent|representative)|call center|telesales"
+    - "business developer|solution sales|sales (coordinator|person|specialist|associate|lead|consultant|operations)"
+    - "motion graphic|animator|video artist|3d artist|illustrator"
+    - "lqa|game tester|localization tester|(cx|agent) tester|\\$?\\d+ ?/ ?(hr|hour)"
+
+  # Companies whose posts are gig / talent-marketplace tasks rather than jobs
+  exclude_companies:
+    - "mercor|micro1|toptal|turing|crossover|jobgether|outlier|dataannotation|braintrust|jobs for humanity"
+
+  # A place named in the TITLE that excludes us ("... (Remote, Egypt/Syria)", "Intern 2027 (USA)", "Remote Europe/UK").
+  # Ignored when the title also names Lebanon or an eligible region (MENA, EMEA, worldwide...).
+  foreign_title_places:
+    - "usa|u\\.s\\.?|us only|us[- ]based|united states|canada|uk|united kingdom|europe|european|latam|latin america|apac|asia"
+    - "africa|egypt|syria|iraq|jordan|ksa|saudi( arabia)?|qatar|kuwait|bahrain|oman|uae|dubai|abu dhabi|turkey|turkiye|cyprus"
+    - "india|pakistan|philippines|costa rica|colombia|mexico|brazil|argentina|spain|germany|france|poland|portugal|italy"
+    - "netherlands|ireland|nigeria|kenya|south africa|australia|singapore|japan"
 
   # A title that matches role_keywords ONLY through one of these vague words is kept only if the description
   # mentions one of the tech_context_keywords below (e.g. "Product Specialist" at a pharma company is dropped).
@@ -171,14 +186,16 @@ filters:
   # under). Jobs are listed in this order of domains. Keep "Software" last: it matches almost any engineering title.
   other_category: "Other"
   categories:
-    "BA / Analyst": ["business analyst", "systems? analyst", "product analyst", "functional consultant", "requirements"]
+    "BA / Analyst": ["business analysts?", "systems? analysts?", "product (analyst|owner)", "functional consultant", "techno[- ]?functional", "requirements (gathering|analysis|engineering)", "user stories"]
     "Salesforce": ["salesforce", "apex", "agentforce"]
     "Odoo / ERP": ["odoo", "erp", "sap", "netsuite", "dynamics 365", "t24", "temenos"]
     "GIS": ["gis", "geospatial", "arcgis", "remote sensing"]
     "Data / BI": ["data (analyst|engineer|scientist)", "power ?bi", "business intelligence", "analytics", "etl"]
     "AI / ML": ["ai engineer", "machine learning", "llm", "genai", "computer vision", "nlp", "artificial intelligence"]
     "QA": ["qa", "quality assurance", "tester", "test automation"]
-    "DevOps / Cloud": ["devops", "cloud", "sre", "kubernetes", "aws", "azure"]
+    "DevOps / Cloud": ["devops", "cloud", "sre", "site reliability", "kubernetes", "aws", "azure"]
+    "IT / Support": ["it support", "it specialist", "it officer", "it administrator", "it engineer", "help ?desk", "technical support", "application support", "support engineer", "system(s)? administrator", "network (engineer|administrator)"]
+    "Security": ["cyber ?security", "security (analyst|engineer)", "soc analyst", "information security", "grc"]
     "Software": ["developer", "software", "engineer", "programmer"]
 
 sources:
@@ -230,14 +247,15 @@ sources:
       urls: ["https://careers.beirutdigitaldistrict.com/jobs", "https://careers.beirutdigitaldistrict.com/jobs?page=2"]
       link_regex: "/\\d+/show/job"
     - name: hirelebanese
+      parser: hirelebanese        # reads company, country and posting date from the result cards
       urls:
-        - "https://www.hirelebanese.com/searchresults.aspx?keywords=developer"
-        - "https://www.hirelebanese.com/searchresults.aspx?keywords=analyst"
-        - "https://www.hirelebanese.com/searchresults.aspx?keywords=software"
-        - "https://www.hirelebanese.com/searchresults.aspx?keywords=IT"
-        - "https://www.hirelebanese.com/searchresults.aspx?keywords=data"
-        - "https://www.hirelebanese.com/searchresults.aspx?keywords=odoo"
-        - "https://www.hirelebanese.com/searchresults.aspx?keywords=consultant"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=developer"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=analyst"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=software"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=IT"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=data"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=odoo"
+        - "https://www.hirelebanese.com/searchresults.aspx?order=date&keywords=consultant"
       link_regex: "(jobdetails|job_details|viewjob)"
     - name: bayt                # blocked: Cloudflare bot check
       enabled: false

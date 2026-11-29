@@ -289,13 +289,56 @@ async def telegram_channel(f: Fetcher, channel: str) -> list[Job]:
 # ---------------------------------------------------------------- HTML boards
 
 
+_HL_DATE = re.compile(r"Posted at\s+([A-Z][a-z]{2} \d{1,2}, \d{4})")
+
+
+def parse_hirelebanese(html: str, page_url: str, f: Fetcher | None = None) -> list[Job]:
+    """HireLebanese result cards: title link, "Company - Country", "Posted at Nov 22, 2026", a teaser."""
+    from urllib.parse import urljoin
+    from .generic import description_loader
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for card in soup.select("div.panel-heading"):
+        a = card.select_one("h4 a[href*=jobdetails]")
+        if not a:
+            continue
+        url = urljoin(page_url, a["href"])
+        rows = [clean_ws(r.get_text(" ")) for r in card.select("div.row")]
+        company, location = "", ""
+        if rows:
+            company, _, location = rows[0].rpartition(" - ")
+            if not company:                      # no " - Country" part
+                company, location = location, ""
+        posted = ""
+        m = next((_HL_DATE.search(r) for r in rows if _HL_DATE.search(r)), None)
+        if m:
+            posted = _iso_date(m.group(1) + " 00:00:00 +0000") or ""
+            if not posted:
+                try:
+                    posted = dt.datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
+                except ValueError:
+                    posted = ""
+        out.append(Job(title=clean_ws(a.get_text(" ")), company=company.strip(), url=url, location=location.strip(),
+                       source="hirelebanese", posted=posted,
+                       fetch_description=description_loader(f, url) if f else None))
+    return out
+
+
+BOARD_PARSERS = {"hirelebanese": parse_hirelebanese}
+
+
 async def html_board(f: Fetcher, board: dict) -> list[Job] | None:
     out: list[Job] = []
     failed = 0
     urls = board.get("urls", [])
+    parser = BOARD_PARSERS.get(board.get("parser", ""))
     for url in urls:
-        jobs = await scrape_page(f, url, board.get("company", ""), source=board["name"],
-                                 link_regex=board.get("link_regex", ""))
+        if parser:
+            page = await f.get_text(url)
+            jobs = parser(page, url, f) if page is not None else None
+        else:
+            jobs = await scrape_page(f, url, board.get("company", ""), source=board["name"],
+                                     link_regex=board.get("link_regex", ""))
         if jobs is None:
             failed += 1
         out.extend(jobs or [])
