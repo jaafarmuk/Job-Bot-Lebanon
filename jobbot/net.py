@@ -24,6 +24,13 @@ UA = (
     "(KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 )
 
+# Hosts that answer bursts of requests with "429 Too Many Requests": one request at a time, spaced out.
+# {host: (simultaneous requests, minimum seconds between requests)}
+PACED_HOSTS = {
+    "www.linkedin.com": (1, 1.2),
+    "apply.workable.com": (1, 1.0),
+}
+
 # Name of the source currently being collected (set by main.gather_all); used to attribute errors.
 CURRENT_SOURCE: contextvars.ContextVar[str] = contextvars.ContextVar("jobbot_source", default="")
 
@@ -37,6 +44,10 @@ def is_challenge(r: httpx.Response) -> bool:
         return True
     if r.status_code == 202 and not r.content:
         return True   # AWS WAF / Akamai "accepted, now run this JavaScript" with an empty body
+    if r.status_code == 999:
+        return True   # LinkedIn's "request denied" for automated readers
+    if r.status_code == 200 and len(r.content) < 20000 and "TSPD" in r.text and "bobcmn" in r.text:
+        return True   # F5 BIG-IP bot defence: a small JavaScript page instead of the real one
     if r.status_code in (403, 429, 503) and "cloudflare" in h.get("server", "").lower():
         head = r.text[:6000].lower()
         return any(m in head for m in ("just a moment", "cf-chl", "attention required", "cf-browser-verification",
@@ -53,8 +64,8 @@ class Fetcher:
                  insecure_ssl_fallback: bool = True):
         self._global = asyncio.Semaphore(concurrency)
         self._per_host: dict[str, asyncio.Semaphore] = defaultdict(lambda: asyncio.Semaphore(per_host))
-        # LinkedIn is the strictest; be gentle with it.
-        self._per_host["www.linkedin.com"] = asyncio.Semaphore(1)
+        for h, (n, _) in PACED_HOSTS.items():
+            self._per_host[h] = asyncio.Semaphore(n)
         # Workday rate-limits per client across all of its tenants, so every *.myworkdayjobs.com shares one limit.
         self._per_host["myworkdayjobs.com"] = asyncio.Semaphore(2)
         self.timeout = timeout
@@ -122,8 +133,8 @@ class Fetcher:
         for attempt in range(retries + 1):
             try:
                 async with self._global, self._per_host[_host_group(host)]:
-                    if host == "www.linkedin.com":
-                        await asyncio.sleep(1.2 + random.random())
+                    if host in PACED_HOSTS:
+                        await asyncio.sleep(PACED_HOSTS[host][1] + random.random() * 0.5)
                     r = await self._send(method, url, **kw)
                 if is_challenge(r):
                     self.blocked_hosts.add(host)

@@ -310,6 +310,8 @@ async def run(args: argparse.Namespace) -> int:
         prio = source_priority(cfg)
         company_bonus = int((cfg["filters"].get("relevance") or {}).get("company_site_bonus", 0))
         candidates: list[tuple[int, Job, bool]] = []   # (priority, job, quiet)
+        want_openings = bool(control.data.get("openings_requested") or getattr(args, "openings", False))
+        known_open: list[tuple[int, Job]] = []          # jobs sent before that are still open (for /openings)
         for b in batches:
             new_source = b.source_id not in seeded
             for j in b.jobs:
@@ -324,6 +326,8 @@ async def run(args: argparse.Namespace) -> int:
                     if norm_company(k) and norm_company(k) not in cache and k not in discovered.data:
                         discovered.data[k] = now.date().isoformat()
                 if seen.is_dup(j):
+                    if want_openings:
+                        known_open.append((prio[b.kind], j))
                     continue
                 quiet = first_run or (new_source and not is_fresh(j, fresh_days))
                 candidates.append((prio[b.kind], j, quiet))
@@ -333,6 +337,12 @@ async def run(args: argparse.Namespace) -> int:
         # 2) fetch descriptions only for jobs that will actually be sent (not for silent seeding)
         loud = [j for _, j, q in candidates if not q]
         await enrich(loud, cfg["sending"]["max_description_fetches"])
+        # jobs that go into a list also get a description (for the excerpt and the years-of-experience filter),
+        # company sites first, up to a cap so a big first run stays within time
+        known_open.sort(key=lambda t: t[0])
+        listed = [j for _, j, q in candidates if q] + [j for _, j in known_open]
+        await enrich([j for j in listed if not j.description and j.fetch_description],
+                     int(cfg["sending"].get("list_description_fetches", 120)))
 
         # 3) final filters + cross-source de-duplication (company sites first, so their link wins)
         to_send: list[Job] = []
@@ -354,8 +364,35 @@ async def run(args: argparse.Namespace) -> int:
             seen.add(j)
             (digest if quiet else to_send).append(j)
 
+        openings: list[Job] = []
+        if want_openings:
+            # every matching job open right now: new ones from this run + ones sent before that are still listed
+            run_seen = SeenStore(state_dir / "_openings.tmp.json")        # in-memory only, never saved
+            for j in to_send + digest:
+                run_seen.add(j)
+                openings.append(j)
+            for p, j in known_open:
+                if run_seen.is_dup(j) or (j.description and not flt.years_ok(j)) or not flt.context_ok(j):
+                    continue
+                flt.categorize(j)
+                flt.score(j)
+                if p == prio["company"]:
+                    j.score += company_bonus
+                    j.from_company_site = True
+                run_seen.add(j)
+                openings.append(j)
+
         # 4) send
         cap = cfg["sending"]["max_messages_per_run"]
+
+        async def send_list(jobs: list[Job], title: str) -> None:
+            fmt = cfg["sending"].get("list_format", "messages")
+            if fmt in ("messages", "both"):
+                await tg.send_job_list(jobs, title, int(cfg["sending"].get("list_snippet_chars", 170)),
+                                       int(cfg["sending"].get("list_jobs_per_message", 10)))
+            if fmt in ("file", "both"):
+                await tg.send_document(f"jobs-{now:%Y-%m-%d-%H}.html", build_digest_html(jobs, title),
+                                       f"📋 {html.escape(title)}: {len(jobs)} jobs")
         n_src = len([b for b in batches if b.jobs])
         if first_run and n_src == 0:
             await tg.send_text("⚠️ Job bot couldn't reach any job source on its first run. It will try again next run.")
@@ -365,13 +402,12 @@ async def run(args: argparse.Namespace) -> int:
             n_comp = sum(1 for e in cache.values() if e.get("ats"))
             await tg.send_text(
                 f"✅ <b>Job bot is live.</b>\nWatching {n_comp} company career sites + job boards ({n_src} sources returned jobs).\n"
-                f"Found <b>{len(digest)}</b> matching open jobs right now (attached as a list). "
+                f"Found <b>{len(digest)}</b> matching open jobs right now (listed below). "
                 f"From now on you'll only get <b>new</b> postings, at 9 AM and 9 PM."
             )
             seen.meta["bootstrapped"] = True
-        # most relevant first (your niches), newest first among equals
-        to_send.sort(key=lambda j: (j.score, j.posted or ""), reverse=True)
-        digest.sort(key=lambda j: (j.score, j.posted or ""), reverse=True)
+        # grouped by domain (Software, BA / Analyst, Data / BI ...); company careers pages and newest first inside
+        to_send, digest = flt.order(to_send), flt.order(digest)
         snd = cfg["sending"]
         overflow: list[Job] = []
         if control.paused and not first_run:
@@ -381,13 +417,9 @@ async def run(args: argparse.Namespace) -> int:
             to_send, digest = [], []
         elif control.data["paused_jobs"]:
             missed = control.take_paused()
-            await tg.send_document(f"while-paused-{now:%Y-%m-%d-%H}.html",
-                                   build_digest_html(missed, "Jobs found while the bot was paused"),
-                                   f"⏸ {len(missed)} jobs found while you had paused the bot")
-        if digest:
-            title = "Current openings (first scan)" if first_run else "Openings from newly added sources"
-            await tg.send_document(f"jobs-{now:%Y-%m-%d-%H}.html", build_digest_html(digest, title),
-                                   f"📋 {html.escape(title)}: {len(digest)} jobs")
+            await send_list(missed, "Jobs found while you had paused the bot")
+        if digest and not want_openings:      # with /openings they're part of the full list below
+            await send_list(digest, "Current openings (first scan)" if first_run else "Openings from newly added sources")
         pins_left = int(snd.get("max_pins_per_run", 5)) if snd.get("pin_niche_jobs", True) else 0
         for j in to_send[:cap]:
             mid = await tg.send_job(j, snd["description_chars"])
@@ -396,8 +428,14 @@ async def run(args: argparse.Namespace) -> int:
                 pins_left -= 1
         overflow = to_send[cap:]
         if overflow:
-            await tg.send_document(f"more-jobs-{now:%Y-%m-%d-%H}.html", build_digest_html(overflow, "More new jobs"),
-                                   f"➕ {len(overflow)} more new jobs this run (full list attached)")
+            await send_list(overflow, f"{len(overflow)} more new jobs this run")
+        if want_openings:
+            openings = flt.order(openings)
+            if openings:
+                await send_list(openings, "All current openings")
+            else:
+                await tg.send_text("📋 No matching openings right now.")
+            control.data["openings_requested"] = False
         if to_send and snd.get("summary", True):
             await tg.send_text(summary_line(to_send))
         elif not first_run and not to_send and not control.paused and snd.get("notify_when_empty"):
@@ -477,6 +515,7 @@ def main() -> None:
     r.add_argument("--force", action="store_true")
     r.add_argument("--dry-run", action="store_true")
     r.add_argument("-v", "--verbose", action="store_true")
+    r.add_argument("--openings", action="store_true", help="also send every matching job open right now")
     sub.add_parser("test-telegram")
     sub.add_parser("report")
     sub.add_parser("health")

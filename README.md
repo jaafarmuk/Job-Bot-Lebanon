@@ -12,8 +12,8 @@ companies.yaml ──► discovery: find each company's careers page / job syste
                      └─ anything else → scrape the careers page (schema.org data or job links)
 LinkedIn (Lebanon + remote-from-Lebanon searches) ─┐
 HireLebanese, BDD, ReliefWeb (NGO/UN) ─────────────┼─► filters ─► duplicate check ─► ranked by ─► Telegram
-Himalayas (jobs open to Lebanon), Remotive, WWR… ──┤   (role,     (URL / company+title /  relevance
-Telegram channels (t.me/s/RLebanon) ───────────────┘    location,  similar description)   (your niches first)
+Himalayas (jobs open to Lebanon), Remotive, WWR… ──┤   (role,     (URL / company+title /  grouped by
+Telegram channels (t.me/s/RLebanon) ───────────────┘    location,  similar description)   domain
                                                         years)
 Companies seen hiring on LinkedIn/boards are added automatically → state/discovered.json
 ```
@@ -26,12 +26,14 @@ Companies seen hiring on LinkedIn/boards are added automatically → state/disco
   full list and what was found for each company.
 - **No duplicates:** the same job on the company site, LinkedIn and a board is sent once (the company-site link wins).
   Sent jobs are remembered for 60 days in `state/seen.json`.
-- **No floods:** the first run sends one welcome message plus a list of all current openings as an attached file.
-  When a new company is added later, only its jobs from the last 3 days come as messages, and the rest arrive as one list.
-  More than 40 new jobs in one run → the extra ones come as one attached list.
-- **Ranking:** each run's jobs are sorted by a relevance score (`filters.relevance` in `config.yaml`): BA, Odoo,
-  Salesforce and GIS first. Jobs squarely in a niche get a ⭐ and are pinned (silently, unpinned after 7 days).
-  A summary line ends each run: "📊 12 new jobs: 4 BA · 3 Odoo · …".
+- **No floods:** the first run sends one welcome message plus a list of all current openings. Lists are normal
+  Telegram messages (about 10 jobs each, title as a link, company, location, tags and a short description excerpt),
+  and only the first one makes a sound. When a new company is added later, only its jobs from the last 3 days come
+  as separate messages; the rest arrive as one list. More than 40 new jobs in one run → the extra ones come as a list.
+- **Grouped by domain:** jobs come grouped by domain (Software, BA / Analyst, Data / BI, QA, Odoo / ERP…, set by
+  `filters.categories` in `config.yaml`); inside a domain, jobs from company careers pages first, then newest.
+  A summary line ends each run: "📊 12 new jobs: 5 Software · 3 BA / Analyst · …".
+  (Starring and pinning niche jobs is available but off: `filters.relevance.stars`, `sending.pin_niche_jobs`.)
 - **Filters** (edit `config.yaml`): CS-relevant titles (BA, software, data, AI, Salesforce, Odoo/ERP, GIS, QA,
   DevOps, IT…), no senior/lead/manager titles, skips jobs asking for 5+ years, Lebanon locations, or remote
   jobs open to MENA/EMEA/worldwide.
@@ -73,6 +75,7 @@ current openings. After that it runs by itself every day at 9 AM and 9 PM Beirut
 | Add a LinkedIn search | Add a line under `sources.linkedin.searches` |
 | See which companies were found | `state/companies.json` (or run `python -m jobbot report` locally) |
 | See broken sources | Every Monday morning you get a health report (working / failing / blocked / empty sources, companies with no job source) as a message + HTML file. Send `/health` for one now, or run `python -m jobbot health` locally |
+| See every open job again | Send the bot `/openings` (or Actions → job-bot → Run workflow → tick "openings"): the next run sends every matching job open right now, as a list |
 | Pause / mute | Send the bot `/pause`, `/resume`, `/mute php, wordpress`, `/unmute php`, `/status`. Commands apply at the next run (9 AM / 9 PM); jobs found while paused arrive as one list after `/resume` |
 | Run it right now | Actions → job-bot → Run workflow |
 | Test locally | `pip install -r requirements.txt` then `python -m jobbot run --force --dry-run` |
@@ -94,6 +97,6 @@ current openings. After that it runs by itself every day at 9 AM and 9 PM Beirut
 
 ## Tests
 
-`pip install pytest && python -m pytest -q`: 90 tests, all offline (httpx.MockTransport). They include end-to-end runs
+`pip install pytest && python -m pytest -q`: 111 tests, all offline (httpx.MockTransport). They include end-to-end runs
 (fake sites + fake Telegram) that check the first-run summary, cross-source de-duplication, "nothing new → nothing
-sent", stars/pins/summary, and the /pause, /resume, /mute and /health commands.
+sent", job lists, domain grouping, the summary line, and the /pause, /resume, /mute, /openings and /health commands.

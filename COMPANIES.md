@@ -4,13 +4,12 @@ Generated from a live run on 2026-11-24. ✨ = added by Claude; the rest were in
 **Job source**: where the bot reads the company's jobs directly (its own careers page or job system).
 **Matching now**: open jobs there that pass your filters today (title, seniority, location).
 
-**276 companies** (43 added by Claude). The bot found a job source for **144**; together they list **117** jobs matching your filters right now.
+**274 companies** (43 added by Claude). The bot found a job source for **144**; together they list **117** jobs matching your filters right now.
 
-## Lebanese software & IT companies (108)
+## Lebanese software & IT companies (107)
 
 | Company | Website | Job source | Matching now | Note |
 |---|---|---|---|---|
-| Murex |  | 🏢 Workday | 5: Software Engineer (C++); Software Engineer (Java); Office 365 Support Engineer |  |
 | Anghami | [anghami.com](https://anghami.com) | ❌ none found |  | website unreachable |
 | Toters |  | 🏢 BambooHR |  |  |
 | Valsoft Corporation | [valsoftcorp.com](https://valsoftcorp.com) | 🏢 [careers page](https://www.valsoftcorp.com/careers-talent/investors): no openings listed now |  |  |
@@ -281,7 +280,7 @@ Generated from a live run on 2026-11-24. ✨ = added by Claude; the rest were in
 |---|---|---|---|---|
 | Jobs for Lebanon |  | 🏢 SmartRecruiters | 10: Junior Quality Assurance; Junior Project Manager - Software Soluti; HubSpot CRM Administrator (English + Ara |  |
 
-## Remote-first / MENA companies (only remote jobs open to Lebanon are sent) (41)
+## Remote-first / MENA companies (only remote jobs open to Lebanon are sent) (40)
 
 | Company | Website | Job source | Matching now | Note |
 |---|---|---|---|---|
@@ -292,7 +291,6 @@ Generated from a live run on 2026-11-24. ✨ = added by Claude; the rest were in
 | Supabase |  | 🏢 Ashby | 23: AI Platform Engineer; Support Engineer (EMEA); Support Engineer (EMEA - Weekends) |  |
 | PostHog |  | 🏢 Ashby |  |  |
 | Zapier |  | 🏢 Ashby |  |  |
-| Deel |  | 🏢 BambooHR |  |  |
 | Remote.com | [remote.com](https://remote.com) | 🏢 Greenhouse |  |  |
 | Oyster HR |  | 🏢 Ashby |  |  |
 | Toggl | [toggl.com](https://toggl.com) | 🏢 [careers page](https://toggl.com/jobs): no openings listed now |  |  |

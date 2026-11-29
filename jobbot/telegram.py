@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import html
 import logging
+import re
 from typing import Optional
 
 import httpx
@@ -104,6 +105,16 @@ class Telegram:
                                                   "disable_web_page_preview": "true"})
             await asyncio.sleep(1.1)
 
+    async def send_job_list(self, jobs: list[Job], title: str, snippet_chars: int = 170,
+                            per_message: int = 10) -> None:
+        """Send a list of jobs as text messages. Only the first one makes a sound; the rest arrive silently."""
+        for k, text in enumerate(build_job_list(jobs, title, snippet_chars, per_message)):
+            data = {"chat_id": self.chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}
+            if k:
+                data["disable_notification"] = "true"
+            await self._call("sendMessage", data=data)
+            await asyncio.sleep(1.1)
+
     async def send_document(self, filename: str, content: bytes, caption: str) -> None:
         if self.dry_run:
             print(f"--- [dry-run sendDocument {filename}, {len(content)} bytes] ---\n{caption}\n")
@@ -112,11 +123,83 @@ class Telegram:
                          files={"document": (filename, content, "text/html")})
 
 
-def summary_line(jobs: list[Job]) -> str:
-    """'📊 12 new jobs: 4 BA · 3 Odoo · 2 Data / BI · 3 Software' (niche if any, else the first tag)."""
+_SKIP_LINE = re.compile(r"^(about (us|the company|the role)|who we are|company|location|job type|employment type|"
+                        r"department|salary|apply|date posted|posted)\b", re.I)
+
+
+def job_snippet(description: str, chars: int = 170) -> str:
+    """A short excerpt of the description for job lists: skips headings and 'About us' style lines."""
+    if not description:
+        return ""
+    parts = []
+    for ln in description.splitlines():
+        ln = ln.strip(" •-*\t")
+        if len(ln) < 40 or _SKIP_LINE.match(ln):
+            continue
+        parts.append(ln)
+        if sum(len(x) for x in parts) > chars:
+            break
+    return truncate(" ".join(parts), chars)
+
+
+def format_list_item(job: Job, n: int, snippet_chars: int = 170) -> str:
+    e = html.escape
+    star = "⭐ " if job.niche else ""
+    lines = [f"<b>{n}.</b> {star}<a href=\"{e(job.url, quote=True)}\">{e(job.title)}</a>"]
+    where = " · ".join(x for x in (f"🏢 {e(job.company)}" if job.company else "",
+                                   f"📍 {e(truncate(job.location, 60))}" if job.location else "") if x)
+    if where:
+        lines.append(where)
+    meta = [e(t) for t in job.tags]
+    if job.from_company_site:
+        meta.append("company site")
+    if job.posted:
+        meta.append(e(job.posted))
+    if meta:
+        lines.append("🏷 " + " · ".join(meta))
+    snip = job_snippet(job.description, snippet_chars)
+    if snip:
+        lines.append(f"<i>{e(snip)}</i>")
+    return "\n".join(lines)
+
+
+def build_job_list(jobs: list[Job], title: str, snippet_chars: int = 170, per_message: int = 10,
+                   max_chars: int = 3900) -> list[str]:
+    """Split a job list into Telegram messages (HTML), ~per_message jobs each, never over Telegram's size limit.
+    Jobs are expected in domain order; a heading ("💼 Software · 12") starts each domain."""
     counts: dict[str, int] = {}
     for j in jobs:
-        label = j.niche or next((t for t in j.tags if not t.endswith("yrs")), "Other")
+        counts[j.domain] = counts.get(j.domain, 0) + 1
+    items, prev = [], None
+    for i, j in enumerate(jobs):
+        it = format_list_item(j, i + 1, snippet_chars)
+        if j.domain and j.domain != prev:
+            it = f"💼 <b>{html.escape(j.domain)}</b> · {counts[j.domain]}\n\n" + it
+        prev = j.domain
+        items.append(it)
+    chunks: list[list[str]] = [[]]
+    for it in items:
+        cur = chunks[-1]
+        if cur and (len(cur) >= per_message or sum(len(x) + 2 for x in cur) + len(it) > max_chars - 120):
+            chunks.append([])
+        chunks[-1].append(it[: max_chars - 200])
+    total = len(chunks)
+    out = []
+    for k, chunk in enumerate(chunks, 1):
+        if k == 1:
+            head = f"📋 <b>{html.escape(title)}</b>: {len(jobs)} jobs"
+            head += f" (part 1/{total})" if total > 1 else ""
+        else:
+            head = f"📋 {html.escape(title)} (part {k}/{total})"
+        out.append(head + "\n\n" + "\n\n".join(chunk))
+    return out
+
+
+def summary_line(jobs: list[Job]) -> str:
+    """'📊 12 new jobs: 4 Software · 3 BA / Analyst · 2 Data / BI' (by domain)."""
+    counts: dict[str, int] = {}
+    for j in jobs:
+        label = j.domain or j.niche or next((t for t in j.tags if not t.endswith("yrs")), "Other")
         counts[label] = counts.get(label, 0) + 1
     parts = " · ".join(f"{n} {html.escape(k)}" for k, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
     word = "job" if len(jobs) == 1 else "jobs"

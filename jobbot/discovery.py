@@ -38,6 +38,9 @@ COMMON_PATHS = ["/careers", "/jobs", "/career", "/join-us", "/en/careers", "/vac
 # a URL path that is itself a careers page (used to accept a careers page that has no openings right now)
 CAREER_PATH = re.compile(r"(career|/jobs?(/|$|\.)|vacanc|join[-_]?(us|our|the)|work[-_]?with[-_]?us|opportunit|"
                          r"hiring|emplois?|recrutement)", re.I)
+NOT_CAREERS_PATH = re.compile(r"(business[-_ ]?opportunit|tender|procurement|supplier|investor|partner[-_ ]?with|"
+                              r"login|log-in|signin|sign-in|/auth)",
+                              re.I)
 NOT_FOUND = re.compile(r"(page not found|404|cannot be found|doesn.t exist|no longer available)", re.I)
 GUESS_TLDS = [".com.lb", ".com", ".me", ".net", ".co", ".ai", ".io", ".tech", ".lb"]
 LEBANON_TEXT = re.compile(r"(lebanon|liban|beirut|beyrouth|لبنان|بيروت)", re.I)
@@ -49,13 +52,18 @@ def _same_site(a: str, b: str) -> bool:
     return root(ha) == root(hb)
 
 
+# pages that are never a company's own careers page (they refuse bots, or are other job boards)
+NOT_CAREERS_SITE = re.compile(r"https?://([\w-]+\.)*(linkedin|facebook|instagram|twitter|x|youtube|tiktok|glassdoor|"
+                              r"indeed|bayt|wuzzuf|naukrigulf|gulftalent)\.com/", re.I)
+
+
 def find_career_links(html: str, base: str) -> list[str]:
     soup = BeautifulSoup(html, "lxml")
     found: list[str] = []
     for a in soup.find_all("a", href=True):
         href = urljoin(base, a["href"].strip())
         txt = a.get_text(" ", strip=True)
-        if not href.startswith("http"):
+        if not href.startswith("http") or NOT_CAREERS_SITE.match(href):
             continue
         if CAREER_LINK.search(txt) or CAREER_LINK.search(urlparse(href).path) or detect_ats(href):
             if href not in found:
@@ -77,6 +85,7 @@ async def _inspect(f: Fetcher, url: str, home: str = "") -> tuple[Optional[str],
     title = re.search(r"<title[^>]*>(.*?)</title>", r.text[:20000], re.I | re.S)
     title_txt = title.group(1) if title else ""
     looks = bool(CAREER_PATH.search(urlparse(final).path) or CAREER_PATH.search(title_txt)) \
+        and not NOT_CAREERS_PATH.search(urlparse(final).path) \
         and not NOT_FOUND.search(title_txt) and not (home and r.text.strip() == home.strip())
     return ats, final, n, looks
 
@@ -236,8 +245,13 @@ RETRY_HOW = ("timed out", "error", "skipped")
 def needs_resolve(c: Company, e: dict | None, now: float, recheck_days: int) -> bool:
     if e is None:
         return True
+    cached = str(e.get("ats", ""))
+    how = str(e.get("how", ""))
     return bool(
-        (c.ats and e.get("ats") != c.ats)
+        (c.ats and cached != c.ats)
+        or (not c.ats and how == "config")                     # explicit ats: removed from companies.yaml
+        or (how.startswith("careers url") and cached != f"page:{c.careers}")   # careers: URL changed/removed
+        or (cached.startswith("page:") and NOT_CAREERS_SITE.match(cached[5:]))  # e.g. a LinkedIn page cached
         or now - e.get("checked", 0) > recheck_days * 86400
         or e.get("fails", 0) >= 3
         or (not e.get("ats") and now - e.get("checked", 0) > 14 * 86400)

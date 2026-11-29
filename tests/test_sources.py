@@ -478,3 +478,86 @@ def test_homepage_and_menu_links_are_not_a_job_list():
     res = resolve_with({"https://acme.test": (200, '<a href="/jobs/news-1">Big news</a><a href="/opening/x">Our new office</a>')},
                        Company(name="Zzqx Unlikely Name Co", website="acme.test"))
     assert not res["ats"].startswith("page:https://acme.test/")
+
+
+
+# ---------------------------------------------------------------- source fixes (Workable pacing, walls, stale cache)
+
+
+def test_more_bot_walls_are_detected():
+    assert is_challenge(httpx.Response(999, text=""))                                   # LinkedIn
+    f5 = '<html><script>window["bobcmn"] = "1011/TSPD/3000";</script></html>'
+    assert is_challenge(httpx.Response(200, text=f5))                                  # F5 BIG-IP (Alfa, AUB)
+    assert not is_challenge(httpx.Response(200, text="<html>" + "jobs " * 5000 + "TSPD bobcmn</html>"))
+
+
+def test_social_pages_are_never_a_careers_page():
+    from jobbot.discovery import find_career_links
+    page = ('<a href="https://www.linkedin.com/company/dar-al-handasah/jobs/">Jobs</a>'
+            '<a href="https://www.facebook.com/acme/careers">Careers</a><a href="/careers">Careers</a>')
+    assert find_career_links(page, "https://dar.test") == ["https://dar.test/careers"]
+
+
+def test_paced_hosts_send_one_request_at_a_time():
+    from jobbot.net import PACED_HOSTS
+    assert PACED_HOSTS["apply.workable.com"][0] == 1 and PACED_HOSTS["www.linkedin.com"][0] == 1
+    active, peak = 0, 0
+
+    async def go():
+        nonlocal active, peak
+        real = Fetcher._send
+
+        async def slow_send(self, method, url, **kw):
+            nonlocal active, peak
+            active += 1
+            peak = max(peak, active)
+            await asyncio.sleep(0)
+            active -= 1
+            return httpx.Response(200, json={"jobs": []}, request=httpx.Request(method, url))
+
+        Fetcher._send = slow_send
+        try:
+            f = Fetcher(concurrency=20, per_host=8)
+            await asyncio.gather(*(f.get_json(f"https://apply.workable.com/api/v1/widget/accounts/c{i}") for i in range(6)))
+            await f.close()
+        finally:
+            Fetcher._send = real
+
+    run(go())
+    assert peak == 1
+
+
+def test_stale_cached_sources_are_rechecked():
+    now = time.time()
+    fresh = {"checked": int(now), "fails": 0}
+    nr = discovery.needs_resolve
+    # explicit ats removed from companies.yaml (Deel)
+    assert nr(Company(name="Deel", website="deel.com"), {**fresh, "ats": "bamboohr:deel", "how": "config"}, now, 30)
+    # a LinkedIn page cached as the careers page (Dar)
+    assert nr(Company(name="Dar", careers="https://dar.com/careers"),
+              {**fresh, "ats": "page:https://www.linkedin.com/company/dar/jobs/", "how": "careers page (29 job links)"},
+              now, 30)
+    # careers URL removed from companies.yaml (AUB)
+    assert nr(Company(name="AUB"), {**fresh, "ats": "page:https://aub.test/jobs.aspx", "how": "careers url (no jobs)"},
+              now, 30)
+    # unchanged entries stay cached
+    assert not nr(Company(name="Acme", website="acme.test"),
+                  {**fresh, "ats": "page:https://acme.test/careers", "how": "careers page (3 job links)"}, now, 30)
+    assert not nr(Company(name="GitLab", ats="greenhouse:gitlab"), {**fresh, "ats": "greenhouse:gitlab", "how": "config"},
+                  now, 30)
+
+
+
+def test_tender_pages_are_not_careers_pages():
+    res = resolve_with({"https://alfa.test/en/businessopportunity": (200, "<title>Business opportunity</title>"),
+                        "https://alfa.test": (200, '<a href="/en/businessopportunity">Opportunities</a>')},
+                       Company(name="Zzqx Alfa Test", website="alfa.test"))
+    assert res["ats"] == ""
+
+
+
+def test_login_pages_are_not_careers_pages():
+    res = resolve_with({"https://careers.uni.test/Login": (200, "<title>Careers - Sign in</title>"),
+                        "https://uni.test": (200, '<a href="https://careers.uni.test/Login">Careers</a>')},
+                       Company(name="Zzqx Uni Test", website="uni.test"))
+    assert res["ats"] == ""

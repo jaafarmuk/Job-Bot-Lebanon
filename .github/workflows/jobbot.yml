@@ -14,6 +14,10 @@ on:
         description: "Run even outside the 9 AM / 9 PM window"
         type: boolean
         default: true
+      openings:
+        description: "Also send every matching job open right now, as a list"
+        type: boolean
+        default: false
 
 permissions:
   contents: write              # to save state/ (which jobs were already sent) back to the repo
@@ -41,10 +45,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          EXTRA=""
+          if [ "${{ inputs.openings }}" = "true" ]; then EXTRA="--openings"; fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
-            python -m jobbot run --force
+            python -m jobbot run --force $EXTRA
           else
-            python -m jobbot run
+            python -m jobbot run $EXTRA
           fi
 
       - name: Save state

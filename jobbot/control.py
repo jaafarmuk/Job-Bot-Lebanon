@@ -7,6 +7,7 @@ effect at the 9 PM run).
     /unmute php       remove a muted word   (/unmute all clears the list)
     /status           paused?, muted words, last run
     /health           send the source health report with the next run
+    /openings         send every matching job open right now (as a list) with the next run
     /help             this list
 
 Only messages from TELEGRAM_CHAT_ID are obeyed. State lives in state/control.json.
@@ -30,7 +31,8 @@ HELP = (
     "/mute php, wordpress: skip jobs whose title or company contains these words\n"
     "/unmute php: remove a muted word (/unmute all clears them)\n"
     "/status: show paused/muted state\n"
-    "/health: get the source health report"
+    "/health: get the source health report\n"
+    "/openings: get every matching job open right now, as a list"
 )
 MAX_PAUSED_JOBS = 400
 
@@ -97,6 +99,9 @@ class Control:
         if cmd == "/health":
             d["health_requested"] = True
             return "🩺 OK, the health report will come with the next run."
+        if cmd == "/openings":
+            d["openings_requested"] = True
+            return "📋 OK, the next run will send every matching job that is open right now, as a list."
         if cmd in ("/help", "/start"):
             return HELP
         return "Unknown command.\n\n" + HELP

@@ -24,7 +24,8 @@ class Job:
     # Set by the filters: title only matched through a vague word, so the description must show it's a tech role
     needs_context: bool = False
     score: int = 0                 # relevance (higher = closer to your niches)
-    niche: str = ""                # e.g. "Odoo" when the title is squarely in one of your niches
+    niche: str = ""                # e.g. "Odoo" when the title is squarely in one of your niches (if stars are on)
+    domain: str = ""               # e.g. "Software", "BA / Analyst" (filters.categories); jobs are grouped by it
     from_company_site: bool = False   # found on the company's own careers page / job system
 
     def as_dict(self) -> dict:

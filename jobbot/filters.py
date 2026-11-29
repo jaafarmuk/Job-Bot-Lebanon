@@ -53,6 +53,8 @@ class Filters:
     junior_bonus: int = 0
     lebanon_bonus: int = 0
     star_score: int = 10
+    stars: bool = False
+    other_domain: str = "Other"
     muted: re.Pattern = field(default_factory=lambda: _rx([]))
 
     @classmethod
@@ -79,6 +81,8 @@ class Filters:
             junior_bonus=int((rel.get("junior") or {}).get("weight", 0)),
             lebanon_bonus=int(rel.get("lebanon_bonus", 0)),
             star_score=int(rel.get("star_score", 10)),
+            stars=bool(rel.get("stars", False)),
+            other_domain=str(c.get("other_category", "Other")),
         )
 
     def set_muted(self, words: list[str]) -> None:
@@ -175,10 +179,23 @@ class Filters:
 
     def categorize(self, job: Job) -> None:
         text = strip_accents(job.title + " " + job.description[:600])
+        job.domain = self.other_domain
         for name, rx in self.categories:
-            if rx.search(text) and name not in job.tags:
-                job.tags.insert(0, name)
+            if rx.search(text):
+                job.domain = name
+                if name not in job.tags:
+                    job.tags.insert(0, name)
                 break
+
+    def domain_order(self) -> list[str]:
+        return [name for name, _ in self.categories] + [self.other_domain]
+
+    def order(self, jobs: list[Job]) -> list[Job]:
+        """Group by domain (in the order of filters.categories); within a domain, jobs from company careers pages
+        first, then newest first."""
+        rank = {d: i for i, d in enumerate(self.domain_order())}
+        out = sorted(jobs, key=lambda j: j.posted or "", reverse=True)
+        return sorted(out, key=lambda j: (rank.get(j.domain or self.other_domain, len(rank)), not j.from_company_site))
 
     # ------------------------------------------------------------------ relevance
 
@@ -203,5 +220,5 @@ class Filters:
         if y is not None and y >= 3:
             s -= 2
         job.score = s
-        job.niche = best[0] if best[1] and s >= self.star_score else ""
+        job.niche = best[0] if self.stars and best[1] and s >= self.star_score else ""
         return s

@@ -74,6 +74,7 @@ def test_role_must_be_in_first_lines_of_a_post():
 
 def test_relevance_score_ranks_niches_first():
     f = F()
+    f.stars = True                                     # stars are off by default; the score itself still works
     jobs = [J("Software Engineer", "Node.js APIs"), J("Junior Odoo Developer", "Odoo modules"),
             J("Salesforce Administrator", "Salesforce flows"), J("Data Analyst", "SQL dashboards"),
             J("Business Analyst", "Requirements gathering. 3+ years of experience.")]
@@ -98,3 +99,28 @@ def test_muted_words():
     assert f.role_ok(J("Backend Developer", company="Murex"))
     f.set_muted([])
     assert f.role_ok(J("Junior PHP Developer"))
+
+
+
+def test_no_stars_by_default():
+    f = F()
+    j = J("Junior Odoo Developer", "Odoo modules")
+    f.score(j)
+    assert j.score > 0 and j.niche == ""
+
+
+def test_jobs_grouped_by_domain_company_first_then_newest():
+    f = F()
+    jobs = [J("React Developer", posted="2026-11-20"), J("Business Analyst", posted="2026-11-01"),
+            J("Node.js Developer", posted="2026-11-25"), J("Data Analyst", posted="2026-11-10"),
+            J("Junior Developer", posted="2026-11-02"), J("Sales Person Unknown", posted="2026-11-03")]
+    jobs[4].from_company_site = True
+    for j in jobs:
+        f.categorize(j)
+    assert [j.domain for j in jobs][:4] == ["Software", "BA / Analyst", "Software", "Data / BI"]
+    assert jobs[5].domain == "Other"
+    ordered = [j.title for j in f.order(jobs)]
+    assert ordered == ["Business Analyst", "Data Analyst",
+                       "Junior Developer",                       # company site first within Software
+                       "Node.js Developer", "React Developer",   # then newest first
+                       "Sales Person Unknown"]

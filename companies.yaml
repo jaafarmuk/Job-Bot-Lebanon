@@ -14,7 +14,6 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 lebanon_software_and_it:
-  - { name: Murex, ats: "workday:https://murex.wd3.myworkdayjobs.com/MurexCareerPage1" }
   - { name: Anghami, website: anghami.com }
   - { name: Toters, ats: "bamboohr:toters" }
   - { name: Valsoft Corporation, website: valsoftcorp.com }
@@ -209,7 +208,7 @@ lebanon_banks_fintech_insurance:
 
 lebanon_engineering_gis_firms:   # big engineering firms hire GIS, BIM automation, software and BA roles
   - { name: Electric Power Engineers, careers: "https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut" }
-  - { name: Dar Al-Handasah, website: dar.com }
+  - { name: Dar Al-Handasah, careers: "https://dar.com/careers" }   # posts its openings on LinkedIn
   - { name: Khatib & Alami, website: www.khatibalami.com }
   - { name: CME Offshore, website: cmeoffshore.com }
   - { name: ACE Consulting Engineers, website: aceconsultingengineers.com }
@@ -245,7 +244,7 @@ lebanon_telecom_and_large_employers:
   - { name: Choueiri Group }
 
 lebanon_universities_health_ngos:   # IT, data, systems-analyst roles
-  - { name: American University of Beirut, careers: "https://www.aub.edu.lb/hr/Pages/jobs.aspx" }
+  - { name: American University of Beirut, website: aub.edu.lb }   # blocks automated readers; vacancies arrive via LinkedIn / ReliefWeb
   - { name: AUBMC, website: aubmc.org.lb }
   - { name: Lebanese American University, website: lau.edu.lb }
   - { name: Universite Saint-Joseph, website: usj.edu.lb }
@@ -274,7 +273,6 @@ remote_first:
   - { name: Supabase, ats: "ashby:supabase" }
   - { name: PostHog, ats: "ashby:posthog" }
   - { name: Zapier, ats: "ashby:zapier" }
-  - { name: Deel, ats: "bamboohr:deel" }          # left Ashby
   - { name: Remote.com, website: remote.com }
   - { name: Oyster HR, ats: "ashby:oyster" }
   - { name: Toggl, website: toggl.com }

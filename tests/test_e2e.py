@@ -76,7 +76,7 @@ def env(tmp_path, monkeypatch):
     cfg["sources"]["remote_boards"] = ["remotive"]
     cfg["sources"]["telegram_channels"] = []
     cfg["sources"]["html_boards"] = []
-    (tmp_path / "config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    (tmp_path / "config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
     (tmp_path / "companies.yaml").write_text(yaml.safe_dump({"lebanon": [
         {"name": "Toters", "ats": "lever:toters"}, {"name": "Murex", "website": "murex.com"}]}))
     monkeypatch.setattr(M, "ROOT", tmp_path)
@@ -132,9 +132,11 @@ def test_three_runs(env):
     # ---- run 1: first ever run -> welcome message + attached list, no individual job spam
     run_bot()
     texts = [d["text"] for d in messages(sent)]
-    docs = messages(sent, "sendDocument")
     assert any("Job bot is live" in t for t in texts)
-    assert len(docs) == 1
+    assert not messages(sent, "sendDocument")                     # no HTML attachment any more...
+    lists = [t for t in texts if t.startswith("📋 <b>Current openings (first scan)</b>: 3 jobs")]
+    assert len(lists) == 1                                        # ...the openings come as one readable message
+    assert 'href="https://jobs.lever.co/toters/1"' in lists[0] and "Junior Backend Developer" in lists[0]
     assert not any("reply_markup" in d for d in messages(sent))
     cache = json.loads((tmp / "state" / "companies.json").read_text())
     assert cache["murex"]["ats"] == "greenhouse:murex"       # careers link -> embedded Greenhouse detected
@@ -155,10 +157,9 @@ def test_three_runs(env):
     assert len(jobs) == 1, [d["text"][:60] for d in jobs]
     assert "Odoo Developer" in jobs[0]["text"] and "jobs.lever.co/toters/3" in jobs[0]["reply_markup"]
     assert "Odoo / ERP" in jobs[0]["text"]
-    assert jobs[0]["text"].startswith("⭐ Odoo")                       # niche job: starred...
-    pins = messages(sent, "pinChatMessage")
-    assert len(pins) == 1 and pins[0]["disable_notification"] == "true"   # ...and pinned silently
-    assert any(d["text"].startswith("📊 <b>1 new job</b>: 1 Odoo") for d in messages(sent))
+    assert jobs[0]["text"].startswith("<b>Odoo Developer</b>")          # no stars by default...
+    assert not messages(sent, "pinChatMessage")                         # ...and no pins
+    assert any(d["text"].startswith("📊 <b>1 new job</b>: 1 Odoo / ERP") for d in messages(sent))
 
     # ---- run 3: nothing new -> nothing sent
     sent.clear()
@@ -191,8 +192,8 @@ def test_pause_resume_mute_and_health_commands(env):
     world.lever.append(world._lever("4", "QA Engineer"))
     world.lever.append(world._lever("5", "Junior Business Analyst"))
     run_bot()
-    docs = messages(sent, "sendDocument")
-    assert len(docs) == 1 and "while you had paused" in docs[0]["caption"]
+    lists = [d["text"] for d in messages(sent) if d["text"].startswith("📋")]
+    assert len(lists) == 1 and "while you had paused" in lists[0] and "Odoo Developer" in lists[0]
     jobs = [d["text"] for d in messages(sent) if "reply_markup" in d]
     assert len(jobs) == 1 and "Junior Business Analyst" in jobs[0]
     control = json.loads((tmp / "state" / "control.json").read_text(encoding="utf-8"))
@@ -206,3 +207,29 @@ def test_pause_resume_mute_and_health_commands(env):
     assert any("Weekly health check" in t for t in texts)
     assert any("health" in d["caption"].lower() for d in messages(sent, "sendDocument"))
     assert not any("Resumed" in t for t in texts)
+
+
+def test_openings_command_lists_every_open_job(env):
+    tmp, world, sent = env
+    run_bot()                                                     # bootstrap: 3 jobs seen
+    sent.clear()
+    world.command("/openings")
+    world.lever.append(world._lever("3", "Odoo Developer"))
+    run_bot()
+    texts = [d["text"] for d in messages(sent)]
+    new = [d for d in messages(sent) if "reply_markup" in d]
+    assert len(new) == 1 and "Odoo Developer" in new[0]["text"]    # the new job still comes as its own message
+    lists = [t for t in texts if t.startswith("📋 <b>All current openings</b>")]
+    assert len(lists) == 1
+    for title in ("Odoo Developer", "Junior Backend Developer", "Business Analyst", "Data Analyst"):
+        assert title in lists[0], title                          # already-sent jobs that are still open are listed
+    # grouped by domain, in the order of filters.categories: BA, ..., Odoo / ERP, ..., Data / BI, ..., Software
+    body = lists[0]
+    assert "💼 <b>BA / Analyst</b>" in body and "💼 <b>Software</b>" in body
+    assert body.index("Business Analyst") < body.index("Odoo Developer") < body.index("Data Analyst") \
+        < body.index("Junior Backend Developer")
+    control = json.loads((tmp / "state" / "control.json").read_text(encoding="utf-8"))
+    assert control["openings_requested"] is False
+    sent.clear()
+    run_bot()                                                     # one-off: not repeated on the next run
+    assert not [d for d in messages(sent) if d["text"].startswith("📋")]

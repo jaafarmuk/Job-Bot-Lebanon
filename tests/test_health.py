@@ -79,3 +79,35 @@ def test_control_commands(tmp_path):
     c.save()
     c2 = Control(tmp_path / "control.json")               # persisted
     assert c2.paused and [j.title for j in c2.take_paused()] == ["Odoo Dev"] and c2.take_paused() == []
+
+
+
+def test_job_list_messages():
+    from jobbot.telegram import build_job_list, job_snippet
+    desc = ("About us\nWe are a leading company.\nYou will build and customise Odoo modules for retail clients, "
+            "write technical specs and support go-lives across the region.")
+    jobs = [Job(f"Odoo Developer {i} <x>", "Acme & Co", f"https://acme.test/jobs/{i}?a=1&b=2",
+                location="Beirut, Lebanon", description=desc, tags=["Odoo / ERP"], niche="Odoo" if i == 0 else "")
+            for i in range(23)]
+    msgs = build_job_list(jobs, "Current openings")
+    assert len(msgs) == 3 and all(len(m) <= 4096 for m in msgs)                # 10 + 10 + 3 jobs
+    assert msgs[0].startswith("📋 <b>Current openings</b>: 23 jobs (part 1/3)")
+    assert msgs[1].startswith("📋 Current openings (part 2/3)")
+    first = msgs[0].split("\n\n")[1]
+    assert first.startswith('<b>1.</b> ⭐ <a href="https://acme.test/jobs/0?a=1&amp;b=2">Odoo Developer 0 &lt;x&gt;</a>')
+    assert "🏢 Acme &amp; Co · 📍 Beirut, Lebanon" in first and "<i>You will build and customise Odoo" in first
+    assert "About us" not in first and "leading company" not in first        # boilerplate skipped
+    assert "<b>23.</b>" in msgs[2]
+    assert job_snippet("") == "" and len(job_snippet("x" * 50 + "\n" + "y" * 400, 170)) <= 171
+
+
+def test_job_list_grouped_by_domain():
+    from jobbot.telegram import build_job_list
+    jobs = [Job("Business Analyst", "A", "https://a/1"), Job("Junior BA", "B", "https://a/2"),
+            Job("React Developer", "C", "https://a/3")]
+    jobs[0].domain = jobs[1].domain = "BA / Analyst"
+    jobs[2].domain = "Software"
+    msg = build_job_list(jobs, "New")[0]
+    assert msg.index("💼 <b>BA / Analyst</b> · 2") < msg.index("Business Analyst") < msg.index("Junior BA") \
+        < msg.index("💼 <b>Software</b> · 1") < msg.index("React Developer")
+    assert msg.count("💼") == 2
