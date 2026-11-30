@@ -2,12 +2,11 @@ name: job-bot
 
 on:
   schedule:
-    # GitHub cron is in UTC. Beirut is UTC+2 in winter and UTC+3 in summer, so we trigger at both
-    # possible UTC hours (plus a late backup). The bot itself only runs once per 9 AM / 9 PM slot.
-    - cron: "5 6,7 * * *"      # 09:05 Beirut (summer / winter)
-    - cron: "5 18,19 * * *"    # 21:05 Beirut (summer / winter)
-    - cron: "40 7 * * *"       # backup if GitHub dropped the earlier trigger
-    - cron: "40 19 * * *"
+    # GitHub cron is in UTC and GitHub often delays scheduled runs by hours or drops them, so we trigger
+    # every hour. The bot runs once per 9 AM / 9 PM Beirut slot (up to schedule.grace_hours late); the other
+    # triggers stop after a few seconds. Free: Actions minutes are unlimited for public repositories.
+    - cron: "5 6,7,18,19 * * *"   # 09:05 / 21:05 Beirut (summer / winter)
+    - cron: "37 * * * *"          # hourly catch-up (an odd minute: top-of-hour triggers are delayed most)
   workflow_dispatch:           # "Run workflow" button = run right now
     inputs:
       force:

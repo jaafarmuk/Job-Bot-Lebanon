@@ -91,14 +91,27 @@ def load_companies(path: Path) -> list[Company]:
 
 def slot_now(cfg: dict, now: dt.datetime) -> str | None:
     """Return the slot id ("2026-11-23-09") if now is within a run window, else None.
-    GitHub cron runs in UTC and is sometimes late, so we schedule several triggers and accept a
-    window of `grace_hours` after each target hour; the slot id prevents running twice."""
-    grace = int(cfg["schedule"].get("grace_hours", 2))
-    for h in cfg["schedule"]["hours"]:
-        start = now.replace(hour=int(h), minute=0, second=0, microsecond=0)
-        if start <= now < start + dt.timedelta(hours=grace):
-            return start.strftime("%Y-%m-%d-%H")
-    return None
+    GitHub's scheduler is often hours late (or skips triggers), so the workflow triggers every hour and we
+    accept a window of `grace_hours` after each target hour (crossing midnight: 21:00 + 10h = 07:00); the
+    slot id prevents running twice. The latest slot that has started wins."""
+    grace = dt.timedelta(hours=float(cfg["schedule"].get("grace_hours", 2)))
+    best = None
+    for days in (0, 1):
+        day = now - dt.timedelta(days=days)
+        for h in cfg["schedule"]["hours"]:
+            start = day.replace(hour=int(h), minute=0, second=0, microsecond=0)
+            if start <= now < start + grace and (best is None or start > best):
+                best = start
+    return best.strftime("%Y-%m-%d-%H") if best else None
+
+
+def quiet_now(cfg: dict, now: dt.datetime) -> bool:
+    """True during sending.quiet_hours ([23, 8] = 23:00 to 08:00 Beirut): messages arrive without a sound."""
+    q = (cfg.get("sending") or {}).get("quiet_hours") or []
+    if len(q) != 2:
+        return False
+    a, b = int(q[0]), int(q[1])
+    return (a <= now.hour < b) if a <= b else (now.hour >= a or now.hour < b)
 
 
 # ------------------------------------------------------------------ collection
@@ -282,6 +295,7 @@ async def run(args: argparse.Namespace) -> int:
 
     tg = Telegram(os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", ""),
                   dry_run=args.dry_run)
+    tg.silent = quiet_now(cfg, now)        # a late catch-up run at 3 AM shouldn't ring your phone
     f = Fetcher(concurrency=cfg["network"]["concurrency"], per_host=cfg["network"]["per_host"],
                 timeout=cfg["network"]["timeout"],
                 insecure_ssl_fallback=cfg["network"].get("insecure_ssl_fallback", True))

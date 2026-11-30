@@ -53,11 +53,14 @@ class Telegram:
         self.dry_run = dry_run or not token
         self.client = httpx.AsyncClient(timeout=30)
         self.sent = 0
+        self.silent = False        # True = every message arrives without a sound (quiet hours)
 
     async def close(self) -> None:
         await self.client.aclose()
 
     async def _call(self, method: str, **kw) -> Optional[dict]:
+        if self.silent and method in ("sendMessage", "sendDocument") and isinstance(kw.get("data"), dict):
+            kw["data"]["disable_notification"] = "true"
         if self.dry_run:
             text = kw.get("data", {}).get("text") or kw.get("data", {}).get("caption") or ""
             print(f"--- [dry-run {method}] ---\n{text}\n")

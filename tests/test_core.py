@@ -176,4 +176,32 @@ def test_slots():
     assert slot_now(CFG, at(9, 5)) == "2026-11-23-09"
     assert slot_now(CFG, at(10, 40)) == "2026-11-23-09"   # late GitHub trigger still counts
     assert slot_now(CFG, at(21, 0)) == "2026-11-23-21"
-    assert slot_now(CFG, at(8, 0)) is None and slot_now(CFG, at(15, 0)) is None
+    assert slot_now(CFG, at(8, 0)) is None and slot_now(CFG, at(19, 30)) is None
+    assert slot_now(CFG, at(16, 37)) == "2026-11-23-09"   # 9 AM trigger never came: caught up in the afternoon
+    assert slot_now(CFG, at(3, 36)) == "2026-11-22-21"    # last night's 9 PM trigger arrived at 3:36 AM
+
+
+def test_quiet_hours_make_messages_silent():
+    import asyncio
+    import httpx
+    from jobbot.main import quiet_now
+    from jobbot.telegram import Telegram
+    at = lambda h: dt.datetime(2026, 11, 23, h, 10, tzinfo=TZ)
+    assert quiet_now(CFG, at(3)) and quiet_now(CFG, at(23)) and not quiet_now(CFG, at(9)) and not quiet_now(CFG, at(21))
+    sent = []
+
+    def handler(req):
+        sent.append(dict(httpx.QueryParams(req.content.decode())))
+        return httpx.Response(200, json={"ok": True, "result": {"message_id": 1}})
+
+    async def go():
+        tg = Telegram("t", "c")
+        tg.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        tg.silent = True
+        await tg.send_text("hello")
+        tg.silent = False
+        await tg.send_text("hi")
+        await tg.close()
+
+    asyncio.run(go())
+    assert sent[0]["disable_notification"] == "true" and "disable_notification" not in sent[1]

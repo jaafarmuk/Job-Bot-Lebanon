@@ -100,6 +100,6 @@ current openings. After that it runs by itself every day at 9 AM and 9 PM Beirut
 
 ## Tests
 
-`pip install pytest && python -m pytest -q`: 178 tests, all offline (httpx.MockTransport). They include end-to-end runs
+`pip install pytest && python -m pytest -q`: 179 tests, all offline (httpx.MockTransport). They include end-to-end runs
 (fake sites + fake Telegram) that check the first-run summary, cross-source de-duplication, "nothing new → nothing
 sent", job lists, domain grouping, the summary line, and the /pause, /resume, /mute, /openings and /health commands.

@@ -5,9 +5,11 @@
 
 schedule:
   hours: [9, 21]        # Beirut time
-  grace_hours: 2        # GitHub's scheduler can be late; still run if within 2h after the target hour
+  grace_hours: 10       # GitHub's scheduler is often hours late: still run up to 10h after the target hour
+                        # (the workflow triggers every hour; each slot runs once)
 
 sending:
+  quiet_hours: [23, 8]              # Beirut time: messages sent between 23:00 and 08:00 arrive without a sound
   max_messages_per_run: 40          # above this, the rest arrive as one attached list (avoids flooding)
   description_chars: 1800           # how much of the description to include in each message
   max_description_fetches: 250      # cap on extra page loads per run
