@@ -56,10 +56,10 @@
 "seeded": false
 },
 "alfa": {
-"ats": "page:https://www.alfa.com.lb/careers",
-"checked": 1795977359,
-"fails": 3,
-"how": "careers page (no openings listed right now)",
+"ats": "",
+"checked": 1796113568,
+"fails": 0,
+"how": "not found: website unreachable",
 "name": "Alfa",
 "seeded": false
 },
@@ -698,7 +698,7 @@
 "edm engineering design manufacturing": {
 "ats": "page:https://edm-tech.com/careers",
 "checked": 1795977359,
-"fails": 0,
+"fails": 1,
 "how": "careers page (no openings listed right now)",
 "name": "EDM - Engineering Design & Manufacturing",
 "seeded": false
@@ -721,10 +721,18 @@
 },
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
-"checked": 1795977359,
-"fails": 3,
+"checked": 1796113568,
+"fails": 1,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
+"seeded": false
+},
+"emi engineering marketing": {
+"ats": "greenhouse:emi",
+"checked": 1796113568,
+"fails": 0,
+"how": "slug-probe",
+"name": "EMI, Engineering & Marketing International",
 "seeded": false
 },
 "enhance 360": {
