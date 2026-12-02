@@ -87,6 +87,14 @@
 "name": "Allianz SNA",
 "seeded": false
 },
+"allied engineering aeg": {
+"ats": "",
+"checked": 1796181966,
+"fails": 0,
+"how": "not found: no website",
+"name": "Allied Engineering Group (AEG)",
+"seeded": false
+},
 "american university of beirut": {
 "ats": "",
 "checked": 1795979628,
@@ -519,6 +527,14 @@
 "name": "CloudMasonry",
 "seeded": false
 },
+"cma cgm": {
+"ats": "greenhouse:cma",
+"checked": 1796181966,
+"fails": 0,
+"how": "slug-probe",
+"name": "CMA CGM",
+"seeded": false
+},
 "cme": {
 "ats": "",
 "checked": 1795977359,
@@ -698,7 +714,7 @@
 "edm engineering design manufacturing": {
 "ats": "page:https://edm-tech.com/careers",
 "checked": 1795977359,
-"fails": 1,
+"fails": 2,
 "how": "careers page (no openings listed right now)",
 "name": "EDM - Engineering Design & Manufacturing",
 "seeded": false
@@ -722,7 +738,7 @@
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
 "checked": 1796113568,
-"fails": 1,
+"fails": 2,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -935,6 +951,14 @@
 "name": "HealthBox",
 "seeded": false
 },
+"hmg": {
+"ats": "",
+"checked": 1796181966,
+"fails": 0,
+"how": "not found: no website",
+"name": "HMG | Howayek Mobility Group",
+"seeded": false
+},
 "holdal": {
 "ats": "page:https://www.holdalgroup.com/JoinUs",
 "checked": 1795977359,
@@ -1010,7 +1034,7 @@
 "ifpls flight planning solutions": {
 "ats": "page:https://ifpls.com/careers.php",
 "checked": 1795977359,
-"fails": 0,
+"fails": 1,
 "how": "careers page (no openings listed right now)",
 "name": "IFPLS - International Flight Planning Solutions",
 "seeded": false
@@ -1117,6 +1141,14 @@
 "fails": 0,
 "how": "not found: no website",
 "name": "Integrated Aviation Solutions",
+"seeded": false
+},
+"itcg": {
+"ats": "",
+"checked": 1796181966,
+"fails": 0,
+"how": "not found: no website",
+"name": "itcg - Lebanon",
 "seeded": false
 },
 "itg": {
@@ -1295,6 +1327,14 @@
 "name": "maids.cc",
 "seeded": false
 },
+"maidscc ai tech": {
+"ats": "",
+"checked": 1796181966,
+"fails": 0,
+"how": "not found: no website",
+"name": "maids.cc - AI & Tech",
+"seeded": false
+},
 "malia": {
 "ats": "page:https://www.joinmalia.com/malia-hr/english/vacancies",
 "checked": 1795977359,
@@ -1365,6 +1405,14 @@
 "fails": 0,
 "how": "slug-probe",
 "name": "Microbits",
+"seeded": false
+},
+"mict media in cooperation and transition": {
+"ats": "",
+"checked": 1796181966,
+"fails": 0,
+"how": "not found: no website",
+"name": "MICT - Media in Cooperation and Transition",
 "seeded": false
 },
 "middle east airlines": {
@@ -1802,7 +1850,7 @@
 "salesforce": {
 "ats": "workday:https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
 "checked": 1795977359,
-"fails": 1,
+"fails": 2,
 "how": "config",
 "name": "Salesforce",
 "seeded": false
@@ -1890,7 +1938,7 @@
 "shelvz": {
 "ats": "page:https://www.shelvz.com/careers/",
 "checked": 1795977359,
-"fails": 0,
+"fails": 1,
 "how": "careers page (no openings listed right now)",
 "name": "Shelvz",
 "seeded": false
@@ -2373,6 +2421,14 @@
 "fails": 0,
 "how": "config",
 "name": "Zapier",
+"seeded": false
+},
+"zed consulting": {
+"ats": "page:https://www.zed-consulting.com/en/careers",
+"checked": 1796181966,
+"fails": 0,
+"how": "careers page (no openings listed right now) (website guessed: https://www.zed-consulting.com/en/Home)",
+"name": "Zed Consulting",
 "seeded": false
 },
 "ziina": {
