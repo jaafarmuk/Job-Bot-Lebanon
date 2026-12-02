@@ -407,6 +407,14 @@
 "name": "Canonical",
 "seeded": false
 },
+"capelli sport": {
+"ats": "page:https://www.capellisport.com.lb/pages/career-opportunities",
+"checked": 1796223560,
+"fails": 0,
+"how": "careers page (no openings listed right now) (website guessed: https://www.capellisport.com.lb/)",
+"name": "Capelli Sport",
+"seeded": false
+},
 "capital banking solutions": {
 "ats": "",
 "checked": 1795977359,
@@ -714,7 +722,7 @@
 "edm engineering design manufacturing": {
 "ats": "page:https://edm-tech.com/careers",
 "checked": 1795977359,
-"fails": 2,
+"fails": 3,
 "how": "careers page (no openings listed right now)",
 "name": "EDM - Engineering Design & Manufacturing",
 "seeded": false
@@ -738,7 +746,7 @@
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
 "checked": 1796113568,
-"fails": 2,
+"fails": 3,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -2245,6 +2253,14 @@
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Transmed",
+"seeded": false
+},
+"trydataloops": {
+"ats": "",
+"checked": 1796223560,
+"fails": 0,
+"how": "not found: no website",
+"name": "TryDataloops",
 "seeded": false
 },
 "undp": {
