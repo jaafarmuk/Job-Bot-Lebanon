@@ -59,6 +59,7 @@ class Filters:
     foreign_title: re.Pattern = field(default_factory=lambda: _rx([]))
     bad_company: re.Pattern = field(default_factory=lambda: _rx([]))
     match_first: list[str] = field(default_factory=list)
+    local_only: bool = False
 
     @classmethod
     def from_config(cls, c: dict) -> "Filters":
@@ -89,6 +90,7 @@ class Filters:
             foreign_title=_rx(c.get("foreign_title_places", [])),
             bad_company=_rx(c.get("exclude_companies", [])),
             match_first=list(c.get("categories_matched_first", [])),
+            local_only=bool(c.get("local_only", False)),
         )
 
     def set_muted(self, words: list[str]) -> None:
@@ -143,7 +145,7 @@ class Filters:
         title = strip_accents(job.title if not job.text_only else self._head(job))
         if self.foreign_title.search(title) and not (self.lebanon.search(title) or self.remote_ok.search(title)):
             return False
-        if scope == "any":
+        if scope == "any" and not self.local_only:
             return True
         raw = strip_accents(job.location or "")
         loc = self.not_lebanon.sub(" ", raw)          # "Lebanon, PA" is not Lebanon
@@ -151,6 +153,12 @@ class Filters:
             return False
         if self.lebanon.search(loc):
             return True
+        if self.local_only:
+            # only jobs in Lebanon: a blank location is kept from Lebanese sources (local careers pages, LinkedIn
+            # searched in Lebanon, local boards) unless the job says it's remote; remote-only sources never pass
+            if scope == "remote" or job.remote or self.remote_word.search(loc):
+                return False
+            return not loc.strip(" ,;-()")
         is_remote = job.remote or bool(self.remote_word.search(loc))
         if is_remote or scope == "remote":
             if self.remote_ok.search(loc):

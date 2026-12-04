@@ -74,6 +74,7 @@ def env(tmp_path, monkeypatch):
     cfg = yaml.safe_load((tmp_path / "config.yaml").read_text(encoding="utf-8"))
     cfg["sources"]["linkedin"]["searches"] = [{"keywords": "business analyst", "location": "Lebanon", "pages": 1}]
     cfg["sources"]["remote_boards"] = ["remotive"]
+    cfg["filters"]["local_only"] = False      # this scenario also checks remote jobs (see test_local_only_run)
     cfg["sources"]["telegram_channels"] = []
     cfg["sources"]["html_boards"] = []
     (tmp_path / "config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -233,3 +234,15 @@ def test_openings_command_lists_every_open_job(env):
     sent.clear()
     run_bot()                                                     # one-off: not repeated on the next run
     assert not [d for d in messages(sent) if d["text"].startswith("📋")]
+
+
+def test_local_only_run(env):
+    """filters.local_only: true (the default config): the remote board's "Worldwide" job is not sent."""
+    tmp, world, sent = env
+    cfg = yaml.safe_load((tmp / "config.yaml").read_text(encoding="utf-8"))
+    cfg["filters"]["local_only"] = True
+    (tmp / "config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    run_bot()
+    texts = " | ".join(d["text"] for d in messages(sent))
+    assert "Current openings (first scan)</b>: 2 jobs" in texts
+    assert "remotive.com" not in texts and "Junior Backend Developer" in texts and "Business Analyst" in texts

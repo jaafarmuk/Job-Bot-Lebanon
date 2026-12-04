@@ -69,7 +69,9 @@ def test_title_naming_another_country_is_dropped(title):
     "Software Engineer - Remote, Worldwide", "Data Analyst (MENA)", "Junior Developer",
 ])
 def test_title_with_our_region_is_kept(title):
-    assert F().location_ok(J(title, loc="Worldwide"), "remote"), title
+    f = F()
+    f.local_only = False                 # remote-job rules
+    assert f.location_ok(J(title, loc="Worldwide"), "remote"), title
 
 
 @pytest.mark.parametrize("title,desc,domain", [

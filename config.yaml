@@ -58,6 +58,11 @@ discovery:
   skip_company_regex: "(jobs for humanity|jobs for lebanon|hire ?lebanese|client of|confidential|recruit|staffing|talent|headhunt|manpower|careers? ?(in )?leb|consult(ing)? group|anonymous|undisclosed|a (leading|reputable|well)|jobgether|crossover|turing|toptal)"
 
 filters:
+  # true = only jobs based in Lebanon. Remote jobs are dropped (unless their location names Lebanon), and the
+  # remote-first companies (companies.yaml, group "remote_first") are skipped. false = also remote jobs open
+  # to Lebanon / MENA / worldwide (then also turn sources.remote_boards back on).
+  local_only: true
+
   # A job is kept only if its TITLE matches one of these…
   role_keywords:
     - "business analysts?"
@@ -236,12 +241,14 @@ sources:
       - { keywords: "intern OR internship OR trainee", pages: 2 }
       # LinkedIn's "Internship" experience level (f_E=1)
       - { keywords: "software OR developer OR data OR analyst OR IT", pages: 2, params: "&f_E=1" }
-      # Remote jobs that LinkedIn lists as open to people in Lebanon
-      - { keywords: "software engineer", pages: 2, params: "&f_WT=2" }
-      - { keywords: "business analyst", pages: 1, params: "&f_WT=2" }
-      - { keywords: "data", pages: 1, params: "&f_WT=2" }
+      # Remote jobs that LinkedIn lists as open to people in Lebanon: off (filters.local_only). To turn back on:
+      # - { keywords: "software engineer", pages: 2, params: "&f_WT=2" }
+      # - { keywords: "business analyst", pages: 1, params: "&f_WT=2" }
+      # - { keywords: "data", pages: 1, params: "&f_WT=2" }
 
-  remote_boards: [remotive, remoteok, himalayas, jobicy, workingnomads, weworkremotely]
+  # Remote job boards (mostly US/EU companies): off while filters.local_only is true. To turn back on:
+  # remote_boards: [remotive, remoteok, himalayas, jobicy, workingnomads, weworkremotely]
+  remote_boards: []
   remote_board_options:
     himalayas:                 # searches only jobs open to people in this country
       country: LB

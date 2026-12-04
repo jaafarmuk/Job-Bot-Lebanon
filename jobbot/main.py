@@ -191,6 +191,14 @@ async def gather_all(f: Fetcher, cfg: dict, companies: list[Company], cache: dic
     return batches
 
 
+def prune_health(health: dict, now: float, days: int = 14) -> None:
+    """Forget sources that haven't run for `days` (removed from the config, or switched off by local_only),
+    so the weekly report doesn't keep listing them."""
+    for name, h in list(health.items()):
+        if not name.startswith("_") and isinstance(h, dict) and now - h.get("at", now) > days * 86400:
+            del health[name]
+
+
 def record_health(health: dict, name: str, jobs, f: Fetcher, crash: str, secs: float) -> None:
     """Per-source health entry. Old keys (ok, jobs, secs, at, fails) are kept; new ones are only added."""
     ok = jobs is not None
@@ -284,6 +292,8 @@ async def run(args: argparse.Namespace) -> int:
 
     flt = Filters.from_config(cfg["filters"])
     companies = load_companies(ROOT / "companies.yaml")
+    if flt.local_only:                     # remote-first companies only post remote jobs: don't even look
+        companies = [c for c in companies if c.scope != "remote"]
     discovered = JsonState(state_dir / "discovered.json", {})
     agency = re.compile(cfg["discovery"]["skip_company_regex"], re.I)
     for name in list(discovered.data):
@@ -483,6 +493,7 @@ async def run(args: argparse.Namespace) -> int:
             control.save()
         cache_state.save()
         health_state.data["_errors_sample"] = dict(list(f.errors.items())[:80])
+        prune_health(health_state.data, time.time())
         health_state.save()
     finally:
         await f.close()

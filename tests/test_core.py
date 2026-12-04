@@ -14,7 +14,7 @@ from jobbot.telegram import format_job
 from jobbot.text import norm_company, norm_title, slug_candidates
 
 CFG = load_config(ROOT / "config.yaml")
-F = Filters.from_config(CFG["filters"])
+F = Filters.from_config({**CFG["filters"], "local_only": False})   # remote-job rules (local_only: false)
 
 
 def J(title, company="Acme", loc="Beirut, Lebanon", desc="", **kw):
@@ -205,3 +205,25 @@ def test_quiet_hours_make_messages_silent():
 
     asyncio.run(go())
     assert sent[0]["disable_notification"] == "true" and "disable_notification" not in sent[1]
+
+
+def test_local_only_keeps_only_jobs_in_lebanon():
+    f = Filters.from_config(CFG["filters"])
+    assert f.local_only                                            # the default in config.yaml
+    assert f.location_ok(J("Dev", loc="Beirut, Lebanon"), "lebanon")
+    assert f.location_ok(J("Dev", loc=""), "lebanon")              # local careers page without a location
+    assert f.location_ok(J("Dev", loc=""), "any")                  # LinkedIn searched in Lebanon, local boards
+    assert f.location_ok(J("Dev", loc="Lebanon (Remote)"), "any")  # remote, but for people in Lebanon
+    for loc in ("Remote - EMEA", "Worldwide", "Remote", "Remote (MENA)", "Dubai, UAE", "Lebanon, PA"):
+        assert not f.location_ok(J("Dev", loc=loc), "lebanon"), loc
+        assert not f.location_ok(J("Dev", loc=loc), "any"), loc
+    assert not f.location_ok(J("Dev", loc=""), "remote")           # remote-first companies / remote boards
+    assert not f.location_ok(J("Dev", loc="", remote=True), "lebanon")
+
+
+def test_stale_health_entries_are_forgotten():
+    from jobbot.main import prune_health
+    now = 1_000_000_000
+    h = {"remote:remotive": {"at": now - 20 * 86400}, "linkedin": {"at": now - 3600}, "_errors_sample": {}}
+    prune_health(h, now)
+    assert set(h) == {"linkedin", "_errors_sample"}

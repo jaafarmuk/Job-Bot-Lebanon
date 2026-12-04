@@ -1,7 +1,7 @@
-# Job bot: new tech jobs in Lebanon (and remote) → Telegram, at 9 AM and 9 PM
+# Job bot: new tech jobs in Lebanon → Telegram, at 9 AM and 9 PM
 
-Watches ~280 company career sites (and adds new ones on its own), LinkedIn, Lebanese job boards, remote-job
-boards and Telegram job channels. It sends each **new** matching job to your Telegram once, with its description.
+Watches ~280 company career sites (and adds new ones on its own), LinkedIn, Lebanese job boards and Telegram job
+channels. Only jobs based in Lebanon are sent (`filters.local_only`). It sends each **new** matching job to your Telegram once, with its description.
 
 ## How it works
 
@@ -10,9 +10,9 @@ companies.yaml ──► discovery: find each company's careers page / job syste
                      ├─ Greenhouse, Lever, Workable, Ashby, SmartRecruiters, Recruitee, BambooHR,
                      │  Breezy, Personio, Teamtailor, Workday  → read their public job feeds
                      └─ anything else → scrape the careers page (schema.org data or job links)
-LinkedIn (Lebanon + remote-from-Lebanon searches) ─┐
+LinkedIn (searches in Lebanon) ────────────────────┐
 HireLebanese, BDD, ReliefWeb (NGO/UN) ─────────────┼─► filters ─► duplicate check ─► ranked by ─► Telegram
-Himalayas (jobs open to Lebanon), Remotive, WWR… ──┤   (role,     (URL / company+title /  grouped by
+(remote boards: off while local_only is true) ─────┤   (role,     (URL / company+title /  grouped by
 Telegram channels (t.me/s/RLebanon) ───────────────┘    location,  similar description)   domain
                                                         years)
 Companies seen hiring on LinkedIn/boards are added automatically → state/discovered.json
@@ -38,8 +38,8 @@ Companies seen hiring on LinkedIn/boards are added automatically → state/disco
   dropped, and a title like "Summer Internship" is kept only if its description shows a tech role.
   (Starring and pinning niche jobs is available but off: `filters.relevance.stars`, `sending.pin_niche_jobs`.)
 - **Filters** (edit `config.yaml`): CS-relevant titles (BA, software, data, AI, Salesforce, Odoo/ERP, GIS, QA,
-  DevOps, IT…), no senior/lead/manager titles, skips jobs asking for 5+ years, Lebanon locations, or remote
-  jobs open to MENA/EMEA/worldwide.
+  DevOps, IT…), no senior/lead/manager titles, skips jobs asking for 5+ years, and only jobs in Lebanon
+  (`local_only: true`). Remote jobs are dropped unless their location names Lebanon.
 
 ## Setup (about 10 minutes)
 
@@ -74,7 +74,7 @@ current openings. After that it runs by itself every day at 9 AM and 9 PM Beirut
 | Add a company | Add a line to `companies.yaml` (just `- { name: X, website: x.com }`) |
 | Change which roles you get | Edit `role_keywords` / `exclude_keywords` / `seniority_exclude` in `config.yaml` |
 | Also get senior roles | Remove words from `seniority_exclude` |
-| Get "Remote" jobs that don't say which countries | `accept_unspecified_remote: true` |
+| Also get remote jobs open to MENA / EMEA / worldwide | `filters.local_only: false`, and turn `sources.remote_boards` back on (the line is commented in `config.yaml`) |
 | Add a LinkedIn search | Add a line under `sources.linkedin.searches` |
 | See which companies were found | `state/companies.json` (or run `python -m jobbot report` locally) |
 | See broken sources | Every Monday morning you get a health report (working / failing / blocked / empty sources, companies with no job source) as a message + HTML file. Send `/health` for one now, or run `python -m jobbot health` locally |
@@ -100,6 +100,6 @@ current openings. After that it runs by itself every day at 9 AM and 9 PM Beirut
 
 ## Tests
 
-`pip install pytest && python -m pytest -q`: 179 tests, all offline (httpx.MockTransport). They include end-to-end runs
+`pip install pytest && python -m pytest -q`: 182 tests, all offline (httpx.MockTransport). They include end-to-end runs
 (fake sites + fake Telegram) that check the first-run summary, cross-source de-duplication, "nothing new → nothing
 sent", job lists, domain grouping, the summary line, and the /pause, /resume, /mute, /openings and /health commands.

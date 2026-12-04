@@ -15,7 +15,7 @@ from jobbot.sources import boards
 from jobbot.sources.generic import link_key, parse_listing
 
 CFG = load_config(ROOT / "config.yaml")
-F = Filters.from_config(CFG["filters"])
+F = Filters.from_config({**CFG["filters"], "local_only": False})   # remote-job rules (local_only: false)
 
 
 @pytest.fixture(autouse=True)
