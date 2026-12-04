@@ -1,83 +1,101 @@
 {
 "_errors_sample": {
 "https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut": "blocked (bot protection, HTTP 405)",
-"https://path-solutions.com/careers": "ConnectError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)",
-"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=Odoo+OR+ERP&geoId=101834488&f_TPR=r86400&start=10": "HTTPStatusError: HTTP 429",
-"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=software+engineer&geoId=101834488&f_TPR=r86400&start=0&f_WT=2": "HTTPStatusError: HTTP 429"
+"https://food-retail.ai": "ConnectError: [Errno -2] Name or service not known",
+"https://food-retail.co": "ConnectError: [Errno -2] Name or service not known",
+"https://food-retail.com": "ConnectError: ",
+"https://food-retail.com.lb": "ConnectError: [Errno -2] Name or service not known",
+"https://food-retail.io": "ConnectError: [Errno -2] Name or service not known",
+"https://food-retail.lb": "ConnectError: [Errno -2] Name or service not known",
+"https://food-retail.me": "ConnectError: [Errno -2] Name or service not known",
+"https://food-retail.net": "ConnectError: [Errno -2] Name or service not known",
+"https://food-retail.tech": "ConnectError: [Errno -2] Name or service not known",
+"https://foodretail.ai": "ConnectError: [Errno -2] Name or service not known",
+"https://foodretail.co": "ConnectError: [Errno -2] Name or service not known",
+"https://foodretail.com": "ConnectError: [Errno -5] No address associated with hostname",
+"https://foodretail.com.lb": "ConnectError: [Errno -2] Name or service not known",
+"https://foodretail.io": "ConnectError: [Errno -2] Name or service not known",
+"https://foodretail.lb": "ConnectError: [Errno -2] Name or service not known",
+"https://foodretail.me": "ConnectError: [Errno -2] Name or service not known",
+"https://foodretail.tech": "ConnectError: [Errno -2] Name or service not known",
+"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495786466": "HTTPStatusError: HTTP 429",
+"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=consultant&geoId=101834488&f_TPR=r86400&start=0": "HTTPStatusError: HTTP 429",
+"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=functional+consultant+OR+techno-functional+OR+implementation+consultant&geoId=101834488&f_TPR=r86400&start=0": "HTTPStatusError: HTTP 429",
+"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=software+OR+developer+OR+data+OR+analyst+OR+IT&geoId=101834488&f_TPR=r86400&start=0&f_E=1": "HTTPStatusError: HTTP 429"
 },
 "board:bdd": {
-"at": 1796325888,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 20,
-"last_jobs_at": 1796325888,
+"last_jobs_at": 1796393058,
 "ok": true,
-"secs": 9.4,
+"secs": 4.5,
 "status": "ok",
 "zero_runs": 0
 },
 "board:hirelebanese": {
-"at": 1796325889,
+"at": 1796393059,
 "error": "",
 "fails": 0,
-"jobs": 370,
-"last_jobs_at": 1796325889,
-"ok": true,
-"secs": 10.3,
-"status": "ok",
-"zero_runs": 0
-},
-"company:961 Developments": {
-"at": 1796325879,
-"error": "",
-"fails": 0,
-"jobs": 0,
-"ok": true,
-"secs": 0.5,
-"status": "empty",
-"zero_runs": 8
-},
-"company:ACE Consulting Engineers": {
-"at": 1796325881,
-"error": "",
-"fails": 0,
-"jobs": 5,
-"last_jobs_at": 1796325881,
-"ok": true,
-"secs": 2.9,
-"status": "ok",
-"zero_runs": 0
-},
-"company:AUBMC": {
-"at": 1796325884,
-"error": "",
-"fails": 0,
-"jobs": 1,
-"last_jobs_at": 1796325884,
+"jobs": 371,
+"last_jobs_at": 1796393059,
 "ok": true,
 "secs": 5.5,
 "status": "ok",
 "zero_runs": 0
 },
-"company:AXA Middle East": {
-"at": 1796325882,
+"company:961 Developments": {
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 3.3,
+"secs": 0.2,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
+},
+"company:ACE Consulting Engineers": {
+"at": 1796393056,
+"error": "",
+"fails": 0,
+"jobs": 5,
+"last_jobs_at": 1796393056,
+"ok": true,
+"secs": 2.4,
+"status": "ok",
+"zero_runs": 0
+},
+"company:AUBMC": {
+"at": 1796393058,
+"error": "",
+"fails": 0,
+"jobs": 1,
+"last_jobs_at": 1796393058,
+"ok": true,
+"secs": 4.1,
+"status": "ok",
+"zero_runs": 0
+},
+"company:AXA Middle East": {
+"at": 1796393056,
+"error": "",
+"fails": 0,
+"jobs": 0,
+"ok": true,
+"secs": 2.7,
+"status": "empty",
+"zero_runs": 9
 },
 "company:Alcumus": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.0,
+"secs": 0.9,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Alfa": {
 "at": 1795985631,
@@ -90,13 +108,13 @@
 "zero_runs": 3
 },
 "company:Allianz SNA": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325881,
+"last_jobs_at": 1796393056,
 "ok": true,
-"secs": 2.9,
+"secs": 2.6,
 "status": "ok",
 "zero_runs": 0
 },
@@ -111,14 +129,14 @@
 "zero_runs": 1
 },
 "company:Aspire Software": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.5,
+"secs": 0.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Automattic": {
 "at": 1796325885,
@@ -131,98 +149,98 @@
 "zero_runs": 8
 },
 "company:Azadea Group": {
-"at": 1796325883,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 6,
-"last_jobs_at": 1796325883,
+"last_jobs_at": 1796393057,
 "ok": true,
-"secs": 4.0,
+"secs": 3.4,
 "status": "ok",
 "zero_runs": 0
 },
 "company:BBAC": {
-"at": 1796325882,
+"at": 1796393056,
+"error": "",
+"fails": 0,
+"jobs": 0,
+"ok": true,
+"secs": 2.7,
+"status": "empty",
+"zero_runs": 9
+},
+"company:BOB Finance": {
+"at": 1796393054,
+"error": "",
+"fails": 0,
+"jobs": 0,
+"ok": true,
+"secs": 0.3,
+"status": "empty",
+"zero_runs": 9
+},
+"company:BSynchro": {
+"at": 1796393054,
+"error": "",
+"fails": 0,
+"jobs": 0,
+"ok": true,
+"secs": 0.6,
+"status": "empty",
+"zero_runs": 9
+},
+"company:Backbase": {
+"at": 1796393054,
+"error": "",
+"fails": 0,
+"jobs": 21,
+"last_jobs_at": 1796393054,
+"ok": true,
+"secs": 0.5,
+"status": "ok",
+"zero_runs": 0
+},
+"company:Baconi Group Holding": {
+"at": 1796393057,
+"error": "",
+"fails": 0,
+"jobs": 2,
+"last_jobs_at": 1796393057,
+"ok": true,
+"secs": 3.7,
+"status": "ok",
+"zero_runs": 0
+},
+"company:Bankers Assurance": {
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
 "secs": 3.4,
 "status": "empty",
-"zero_runs": 8
-},
-"company:BOB Finance": {
-"at": 1796325879,
-"error": "",
-"fails": 0,
-"jobs": 0,
-"ok": true,
-"secs": 0.4,
-"status": "empty",
-"zero_runs": 8
-},
-"company:BSynchro": {
-"at": 1796325879,
-"error": "",
-"fails": 0,
-"jobs": 0,
-"ok": true,
-"secs": 0.8,
-"status": "empty",
-"zero_runs": 8
-},
-"company:Backbase": {
-"at": 1796325879,
-"error": "",
-"fails": 0,
-"jobs": 21,
-"last_jobs_at": 1796325879,
-"ok": true,
-"secs": 0.8,
-"status": "ok",
-"zero_runs": 0
-},
-"company:Baconi Group Holding": {
-"at": 1796325884,
-"error": "",
-"fails": 0,
-"jobs": 2,
-"last_jobs_at": 1796325884,
-"ok": true,
-"secs": 5.5,
-"status": "ok",
-"zero_runs": 0
-},
-"company:Bankers Assurance": {
-"at": 1796325882,
-"error": "",
-"fails": 0,
-"jobs": 0,
-"ok": true,
-"secs": 3.0,
-"status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Bankmed": {
-"at": 1796325883,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325883,
+"last_jobs_at": 1796393058,
 "ok": true,
-"secs": 4.2,
+"secs": 4.8,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Banque Libano-Francaise": {
-"at": 1796325882,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 3.5,
+"secs": 2.5,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Baraka": {
 "at": 1796325887,
@@ -235,45 +253,45 @@
 "zero_runs": 8
 },
 "company:Berytech": {
-"at": 1796325880,
+"at": 1796393056,
 "error": "",
 "fails": 0,
-"jobs": 6,
-"last_jobs_at": 1796325880,
+"jobs": 4,
+"last_jobs_at": 1796393056,
 "ok": true,
-"secs": 1.3,
+"secs": 2.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Byblos Bank": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 2,
-"last_jobs_at": 1796325881,
+"last_jobs_at": 1796393056,
 "ok": true,
-"secs": 2.1,
+"secs": 2.3,
 "status": "ok",
 "zero_runs": 0
 },
 "company:CMA CGM": {
-"at": 1796325887,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 8.1,
+"secs": 3.7,
 "status": "empty",
-"zero_runs": 4
+"zero_runs": 5
 },
 "company:COMPU-VISION": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 4,
-"last_jobs_at": 1796325879,
+"last_jobs_at": 1796393054,
 "ok": true,
-"secs": 0.5,
+"secs": 0.2,
 "status": "ok",
 "zero_runs": 0
 },
@@ -289,14 +307,14 @@
 "zero_runs": 0
 },
 "company:Capelli Sport": {
-"at": 1796325887,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 8.5,
+"secs": 4.0,
 "status": "empty",
-"zero_runs": 3
+"zero_runs": 4
 },
 "company:Careem": {
 "at": 1796325885,
@@ -310,36 +328,36 @@
 "zero_runs": 0
 },
 "company:Cash United": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 2,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.3,
+"secs": 1.0,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Cherry Pick": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325879,
+"last_jobs_at": 1796393054,
 "ok": true,
-"secs": 0.7,
+"secs": 0.4,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Clemenceau Medical Center": {
-"at": 1796325883,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.2,
+"secs": 4.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:ClickHouse": {
 "at": 1796325885,
@@ -353,54 +371,54 @@
 "zero_runs": 0
 },
 "company:CloudMasonry": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.9,
+"secs": 1.5,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Code7": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.8,
+"secs": 1.6,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Credit Libanais": {
-"at": 1796325881,
+"at": 1796393056,
+"error": "",
+"fails": 0,
+"jobs": 0,
+"ok": true,
+"secs": 2.6,
+"status": "empty",
+"zero_runs": 9
+},
+"company:Credobyte": {
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
 "secs": 2.8,
 "status": "empty",
-"zero_runs": 8
-},
-"company:Credobyte": {
-"at": 1796325881,
-"error": "",
-"fails": 0,
-"jobs": 0,
-"ok": true,
-"secs": 3.0,
-"status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Dar Al-Handasah": {
-"at": 1796325885,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 6.2,
+"secs": 2.6,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Deel": {
 "at": 1795977829,
@@ -413,14 +431,14 @@
 "zero_runs": 1
 },
 "company:Dermandar": {
-"at": 1796325883,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.8,
+"secs": 0.8,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Doist": {
 "at": 1796325885,
@@ -453,65 +471,65 @@
 "zero_runs": 6
 },
 "company:EI-Technologies MENA": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 7,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.9,
+"secs": 1.6,
 "status": "ok",
 "zero_runs": 0
 },
 "company:EMI, Engineering & Marketing International": {
-"at": 1796325887,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 8.0,
-"status": "empty",
-"zero_runs": 5
-},
-"company:EPE Consulting": {
-"at": 1796325888,
-"error": "",
-"fails": 0,
-"jobs": 0,
-"ok": true,
-"secs": 9.4,
+"secs": 3.7,
 "status": "empty",
 "zero_runs": 6
 },
+"company:EPE Consulting": {
+"at": 1796393059,
+"error": "",
+"fails": 0,
+"jobs": 0,
+"ok": true,
+"secs": 4.9,
+"status": "empty",
+"zero_runs": 7
+},
 "company:ERP Cloud": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
 "secs": 1.7,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:ERP Factory": {
-"at": 1796325881,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325881,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 2.8,
+"secs": 1.4,
 "status": "ok",
 "zero_runs": 0
 },
 "company:EY": {
-"at": 1796325881,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 21,
-"last_jobs_at": 1796325881,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 2.1,
+"secs": 1.6,
 "status": "ok",
 "zero_runs": 0
 },
@@ -527,34 +545,34 @@
 "zero_runs": 0
 },
 "company:Electric Power Engineers": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "blocked (bot protection, HTTP 405)",
-"fails": 8,
+"fails": 9,
 "jobs": 0,
 "ok": false,
-"secs": 2.6,
+"secs": 2.3,
 "status": "blocked",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Eurisko": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.2,
+"secs": 0.1,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:FFA Private Bank": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 2.6,
+"secs": 1.9,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Foodics": {
 "at": 1796325887,
@@ -568,24 +586,24 @@
 "zero_runs": 0
 },
 "company:Formatech": {
-"at": 1796325880,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.8,
+"secs": 2.3,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Fransabank": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 2.5,
+"secs": 2.2,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:GitLab": {
 "at": 1796325884,
@@ -599,46 +617,46 @@
 "zero_runs": 0
 },
 "company:Global Technology Solutions": {
-"at": 1796325885,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 4,
-"last_jobs_at": 1796325885,
-"ok": true,
-"secs": 6.1,
-"status": "ok",
-"zero_runs": 0
-},
-"company:Grant Thornton Lebanon": {
-"at": 1796325881,
-"error": "",
-"fails": 0,
-"jobs": 54,
-"last_jobs_at": 1796325881,
+"last_jobs_at": 1796393056,
 "ok": true,
 "secs": 2.3,
 "status": "ok",
 "zero_runs": 0
 },
+"company:Grant Thornton Lebanon": {
+"at": 1796393056,
+"error": "",
+"fails": 0,
+"jobs": 50,
+"last_jobs_at": 1796393056,
+"ok": true,
+"secs": 2.1,
+"status": "ok",
+"zero_runs": 0
+},
 "company:Holdal Group": {
-"at": 1796325883,
+"at": 1796393068,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.1,
+"secs": 14.1,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Hotel Dieu de France": {
-"at": 1796325888,
+"at": 1796393059,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 9.4,
+"secs": 5.6,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Hubstaff": {
 "at": 1796325885,
@@ -661,121 +679,121 @@
 "zero_runs": 8
 },
 "company:IBL Bank": {
-"at": 1796325883,
+"at": 1796393067,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.0,
+"secs": 12.8,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:IDM": {
-"at": 1796325882,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 3.5,
+"secs": 3.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:IFPLS - International Flight Planning Solutions": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.8,
+"secs": 0.7,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:INOVIA": {
-"at": 1796325882,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 4,
-"last_jobs_at": 1796325882,
+"last_jobs_at": 1796393057,
 "ok": true,
-"secs": 3.6,
+"secs": 3.4,
 "status": "ok",
 "zero_runs": 0
 },
 "company:ITG Holding": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325879,
+"last_jobs_at": 1796393054,
 "ok": true,
 "secs": 0.3,
 "status": "ok",
 "zero_runs": 0
 },
 "company:ITOS": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.8,
+"secs": 1.5,
 "status": "ok",
 "zero_runs": 0
 },
 "company:In2": {
-"at": 1796325880,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 2,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393054,
 "ok": true,
-"secs": 1.0,
+"secs": 0.6,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Indevco Group": {
-"at": 1796325887,
+"at": 1796393060,
 "error": "",
 "fails": 0,
 "jobs": 4,
-"last_jobs_at": 1796325887,
+"last_jobs_at": 1796393060,
 "ok": true,
-"secs": 8.1,
+"secs": 6.3,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Infoquest": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
-"jobs": 4,
-"last_jobs_at": 1796325880,
+"jobs": 5,
+"last_jobs_at": 1796393055,
+"ok": true,
+"secs": 1.2,
+"status": "ok",
+"zero_runs": 0
+},
+"company:Infosysta": {
+"at": 1796393055,
+"error": "",
+"fails": 0,
+"jobs": 1,
+"last_jobs_at": 1796393055,
 "ok": true,
 "secs": 1.6,
 "status": "ok",
 "zero_runs": 0
 },
-"company:Infosysta": {
-"at": 1796325881,
-"error": "",
-"fails": 0,
-"jobs": 1,
-"last_jobs_at": 1796325881,
-"ok": true,
-"secs": 2.0,
-"status": "ok",
-"zero_runs": 0
-},
 "company:Inkript": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.1,
+"secs": 1.6,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Jisr": {
 "at": 1796325885,
@@ -789,67 +807,67 @@
 "zero_runs": 0
 },
 "company:Jobs for Lebanon": {
-"at": 1796325890,
+"at": 1796393060,
 "error": "",
 "fails": 0,
 "jobs": 1000,
-"last_jobs_at": 1796325890,
+"last_jobs_at": 1796393060,
 "ok": true,
-"secs": 11.8,
+"secs": 6.1,
 "status": "ok",
 "zero_runs": 0
 },
 "company:KJTech": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325879,
+"last_jobs_at": 1796393054,
 "ok": true,
-"secs": 0.9,
+"secs": 0.8,
 "status": "ok",
 "zero_runs": 0
 },
 "company:KPMG Lebanon": {
-"at": 1796325881,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 3,
-"last_jobs_at": 1796325881,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 2.7,
+"secs": 1.7,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Kafalat": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.7,
+"secs": 1.5,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Keeways": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.7,
+"secs": 1.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Khatib & Alami": {
-"at": 1796325883,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.0,
+"secs": 3.6,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Kitopi": {
 "at": 1796325887,
@@ -873,13 +891,13 @@
 "zero_runs": 0
 },
 "company:Lasting Dynamics": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 10,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.7,
+"secs": 1.0,
 "status": "ok",
 "zero_runs": 0
 },
@@ -906,36 +924,36 @@
 "zero_runs": 0
 },
 "company:Malia Group": {
-"at": 1796325883,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325883,
+"last_jobs_at": 1796393057,
 "ok": true,
-"secs": 4.1,
+"secs": 3.4,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Maliatec": {
-"at": 1796325881,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325881,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 2.3,
+"secs": 1.7,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Mathspace": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.8,
+"secs": 1.6,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Mattermost": {
 "at": 1796325887,
@@ -949,36 +967,36 @@
 "zero_runs": 0
 },
 "company:Medgulf": {
-"at": 1796325883,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325883,
+"last_jobs_at": 1796393057,
 "ok": true,
-"secs": 4.0,
+"secs": 3.4,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Microbits": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 3,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.1,
+"secs": 1.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Midis Group": {
-"at": 1796325882,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.0,
+"secs": 3.5,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Mozilla": {
 "at": 1796325883,
@@ -992,14 +1010,14 @@
 "zero_runs": 0
 },
 "company:Multilane": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
 "secs": 0.8,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Murex": {
 "at": 1795977823,
@@ -1012,55 +1030,55 @@
 "zero_runs": 1
 },
 "company:Netiks": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
 "secs": 0.6,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Netways": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.3,
+"secs": 1.1,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Norwegian Refugee Council": {
-"at": 1796325885,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 8,
-"last_jobs_at": 1796325885,
+"last_jobs_at": 1796393058,
 "ok": true,
-"secs": 6.2,
+"secs": 4.5,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Notre Dame University - Louaize": {
-"at": 1796325885,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 6.8,
+"secs": 4.7,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:OMT - Online Money Transfer": {
-"at": 1796325879,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.6,
+"secs": 0.9,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Odoo": {
 "at": 1796325887,
@@ -1074,13 +1092,13 @@
 "zero_runs": 0
 },
 "company:Ogilvy": {
-"at": 1796325882,
+"at": 1796393057,
 "error": "",
 "fails": 0,
-"jobs": 107,
-"last_jobs_at": 1796325882,
+"jobs": 109,
+"last_jobs_at": 1796393057,
 "ok": true,
-"secs": 3.9,
+"secs": 3.3,
 "status": "ok",
 "zero_runs": 0
 },
@@ -1096,24 +1114,24 @@
 "zero_runs": 0
 },
 "company:Path Solutions": {
-"at": 1796325891,
-"error": "ConnectError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)",
-"fails": 2,
-"jobs": 0,
-"ok": false,
-"secs": 12.9,
-"status": "failed",
-"zero_runs": 8
-},
-"company:Plennix Technologies": {
-"at": 1796325882,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 3.4,
+"secs": 4.7,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
+},
+"company:Plennix Technologies": {
+"at": 1796393056,
+"error": "",
+"fails": 0,
+"jobs": 0,
+"ok": true,
+"secs": 1.9,
+"status": "empty",
+"zero_runs": 9
 },
 "company:PostHog": {
 "at": 1796325883,
@@ -1127,45 +1145,45 @@
 "zero_runs": 0
 },
 "company:Presentail": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.6,
+"secs": 0.3,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Prime Talent": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.3,
+"secs": 1.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:ProDev Nexus": {
-"at": 1796325887,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 5,
-"last_jobs_at": 1796325887,
+"last_jobs_at": 1796393057,
 "ok": true,
-"secs": 8.2,
+"secs": 3.7,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Programi Tech": {
-"at": 1796325882,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 3.2,
+"secs": 2.5,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Property Finder": {
 "at": 1796325887,
@@ -1179,13 +1197,13 @@
 "zero_runs": 0
 },
 "company:Proximie": {
-"at": 1796325879,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 17,
-"last_jobs_at": 1796325879,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 0.9,
+"secs": 1.1,
 "status": "ok",
 "zero_runs": 0
 },
@@ -1200,35 +1218,35 @@
 "zero_runs": 8
 },
 "company:SABIS": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.3,
+"secs": 1.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:SE Factory": {
-"at": 1796325879,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.6,
+"secs": 0.9,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:SGBL": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 2.9,
+"secs": 2.1,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Salesforce": {
 "at": 1796325885,
@@ -1252,78 +1270,78 @@
 "zero_runs": 0
 },
 "company:Save the Children": {
-"at": 1796325883,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325883,
+"last_jobs_at": 1796393058,
 "ok": true,
-"secs": 4.8,
+"secs": 4.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Shelvz": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.0,
+"secs": 0.8,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Sigmantory": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 2.6,
+"secs": 2.2,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Siren Analytics": {
-"at": 1796325879,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 3,
-"last_jobs_at": 1796325879,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 0.8,
+"secs": 1.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Smart ERP": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.3,
+"secs": 1.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Smart Systems": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.1,
+"secs": 1.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Sodetel": {
-"at": 1796325883,
+"at": 1796393064,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.8,
+"secs": 10.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Sourcegraph": {
 "at": 1796325885,
@@ -1337,24 +1355,24 @@
 "zero_runs": 0
 },
 "company:Spinneys Lebanon": {
-"at": 1796325883,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.8,
+"secs": 3.7,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Steptomedia": {
-"at": 1796325888,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 9.7,
+"secs": 4.4,
 "status": "empty",
-"zero_runs": 2
+"zero_runs": 3
 },
 "company:Supabase": {
 "at": 1796325885,
@@ -1368,13 +1386,13 @@
 "zero_runs": 0
 },
 "company:Sweco Lebanon": {
-"at": 1796325882,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 3,
-"last_jobs_at": 1796325882,
+"last_jobs_at": 1796393056,
 "ok": true,
-"secs": 3.4,
+"secs": 2.7,
 "status": "ok",
 "zero_runs": 0
 },
@@ -1411,24 +1429,24 @@
 "zero_runs": 0
 },
 "company:Tecomsa": {
-"at": 1796325881,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 2.1,
+"secs": 1.3,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Terranet": {
-"at": 1796325883,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.9,
+"secs": 4.0,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Thndr": {
 "at": 1796325885,
@@ -1452,76 +1470,76 @@
 "zero_runs": 8
 },
 "company:Toters": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
-"jobs": 64,
-"last_jobs_at": 1796325879,
+"jobs": 63,
+"last_jobs_at": 1796393054,
 "ok": true,
-"secs": 0.6,
+"secs": 0.2,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Touch": {
-"at": 1796325885,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 6.1,
+"secs": 4.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Transmed": {
-"at": 1796325883,
+"at": 1796393057,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 4.1,
+"secs": 3.5,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Unifonic": {
-"at": 1796325880,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 12,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393054,
 "ok": true,
-"secs": 1.6,
+"secs": 0.7,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Universite Saint-Joseph": {
-"at": 1796325885,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 6.4,
+"secs": 4.7,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Valsoft Corporation": {
-"at": 1796325901,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 22.4,
+"secs": 0.3,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Vanrise Solutions": {
-"at": 1796325881,
+"at": 1796393056,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 2.1,
+"secs": 1.9,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Vercel": {
 "at": 1796325885,
@@ -1535,25 +1553,25 @@
 "zero_runs": 0
 },
 "company:Weave Wider": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 1,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.7,
+"secs": 1.3,
 "status": "ok",
 "zero_runs": 0
 },
 "company:Whish Money": {
-"at": 1796325879,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.8,
+"secs": 1.0,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Wikimedia Foundation": {
 "at": 1796325883,
@@ -1567,14 +1585,14 @@
 "zero_runs": 0
 },
 "company:Zaka": {
-"at": 1796325879,
+"at": 1796393054,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 0.5,
+"secs": 0.4,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:Zapier": {
 "at": 1796325884,
@@ -1588,14 +1606,14 @@
 "zero_runs": 0
 },
 "company:Zed Consulting": {
-"at": 1796325888,
+"at": 1796393059,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 9.6,
+"secs": 5.1,
 "status": "empty",
-"zero_runs": 4
+"zero_runs": 5
 },
 "company:Ziina": {
 "at": 1796325885,
@@ -1609,35 +1627,35 @@
 "zero_runs": 0
 },
 "company:Zyrado": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 4,
-"last_jobs_at": 1796325880,
+"last_jobs_at": 1796393055,
 "ok": true,
-"secs": 1.9,
+"secs": 1.6,
 "status": "ok",
 "zero_runs": 0
 },
 "company:inmind.ai": {
-"at": 1796325882,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 3.1,
+"secs": 1.7,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:maxiphy": {
-"at": 1796325880,
+"at": 1796393055,
 "error": "",
 "fails": 0,
 "jobs": 0,
 "ok": true,
-"secs": 1.8,
+"secs": 1.0,
 "status": "empty",
-"zero_runs": 8
+"zero_runs": 9
 },
 "company:n8n": {
 "at": 1796325885,
@@ -1651,24 +1669,24 @@
 "zero_runs": 0
 },
 "company:shareQ": {
-"at": 1796325887,
+"at": 1796393058,
 "error": "",
 "fails": 0,
 "jobs": 18,
-"last_jobs_at": 1796325887,
+"last_jobs_at": 1796393058,
 "ok": true,
-"secs": 8.0,
+"secs": 3.9,
 "status": "ok",
 "zero_runs": 0
 },
 "linkedin": {
-"at": 1796325954,
+"at": 1796393125,
 "error": "",
 "fails": 0,
-"jobs": 53,
-"last_jobs_at": 1796325954,
+"jobs": 43,
+"last_jobs_at": 1796393125,
 "ok": true,
-"secs": 75.4,
+"secs": 71.7,
 "status": "ok",
 "zero_runs": 0
 },
@@ -1739,24 +1757,24 @@
 "zero_runs": 0
 },
 "rss:reliefweb": {
-"at": 1796325888,
+"at": 1796393058,
 "error": "",
 "fails": 0,
-"jobs": 15,
-"last_jobs_at": 1796325888,
+"jobs": 13,
+"last_jobs_at": 1796393058,
 "ok": true,
-"secs": 9.2,
+"secs": 4.1,
 "status": "ok",
 "zero_runs": 0
 },
 "telegram:RLebanon": {
-"at": 1796325890,
+"at": 1796393058,
 "error": "",
 "fails": 0,
-"jobs": 15,
-"last_jobs_at": 1796325890,
+"jobs": 13,
+"last_jobs_at": 1796393058,
 "ok": true,
-"secs": 11.2,
+"secs": 4.6,
 "status": "ok",
 "zero_runs": 0
 }
