@@ -15676,8 +15676,8 @@
 },
 "meta": {
 "bootstrapped": true,
-"last_run": "2026-12-05T00:08+02:00",
-"last_slot": "2026-12-04-21",
+"last_run": "2026-12-05T15:40+02:00",
+"last_slot": "2026-12-05-09",
 "seeded_sources": [
 "board:bdd",
 "board:hirelebanese",
@@ -15782,6 +15782,7 @@
 "company:omt online money transfer|page:https://omt.com.lb/en/careers",
 "company:oyster hr|ashby:oyster",
 "company:path solutions|page:https://path-solutions.com/careers",
+"company:path solutions|page:https://www.path-solutions.com/careers",
 "company:plennix technologies|page:https://www.plennix.com/jobs",
 "company:posthog|ashby:posthog",
 "company:presentail|page:https://presentail.com/en-lb/beirut/careers",
