@@ -15291,6 +15291,13 @@
 "t": 1795977888,
 "u": "https://himalayas.app/companies/inv/jobs/language-alignment-resource-partner-brazilian-portuguese-freelance-ai-trai?utm_source=api"
 },
+"f4abc088": {
+"c": "",
+"n": "",
+"r": 1,
+"t": 1796560339,
+"u": "https://www.linkedin.com/jobs/view/4496189893"
+},
 "f523a4ea": {
 "c": "techinsights",
 "n": "data analyst",
@@ -15764,8 +15771,8 @@
 },
 "meta": {
 "bootstrapped": true,
-"last_run": "2026-12-05T23:59+02:00",
-"last_slot": "2026-12-05-21",
+"last_run": "2026-12-06T14:31+02:00",
+"last_slot": "2026-12-06-09",
 "seeded_sources": [
 "board:bdd",
 "board:hirelebanese",
