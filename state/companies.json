@@ -793,8 +793,8 @@
 },
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
-"checked": 1796829871,
-"fails": 3,
+"checked": 1796991418,
+"fails": 1,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -1207,6 +1207,14 @@
 "name": "Integrated Aviation Solutions",
 "seeded": false
 },
+"it max global": {
+"ats": "",
+"checked": 1796991418,
+"fails": 0,
+"how": "not found: no website",
+"name": "IT Max Global",
+"seeded": false
+},
 "itcg": {
 "ats": "",
 "checked": 1796181966,
@@ -1469,6 +1477,14 @@
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "Medgulf",
+"seeded": false
+},
+"mediadoclb": {
+"ats": "",
+"checked": 1796991418,
+"fails": 0,
+"how": "not found: no website",
+"name": "Mediadoclb",
 "seeded": false
 },
 "medlink students": {
@@ -1895,6 +1911,14 @@
 "name": "Purpl",
 "seeded": false
 },
+"pwc": {
+"ats": "",
+"checked": 1796991418,
+"fails": 0,
+"how": "not found: no website",
+"name": "PwC",
+"seeded": false
+},
 "pwc middle east": {
 "ats": "",
 "checked": 1795977359,
@@ -2157,6 +2181,14 @@
 "fails": 0,
 "how": "config",
 "name": "Sourcegraph",
+"seeded": false
+},
+"sowcial": {
+"ats": "",
+"checked": 1796991418,
+"fails": 0,
+"how": "not found: no website",
+"name": "Sowcial",
 "seeded": false
 },
 "spectra solutions": {

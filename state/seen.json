@@ -17651,8 +17651,8 @@
 "meta": {
 "bootstrapped": true,
 "health_week": "2026-W50",
-"last_run": "2026-12-11T00:13+02:00",
-"last_slot": "2026-12-10-21",
+"last_run": "2026-12-11T14:16+02:00",
+"last_slot": "2026-12-11-09",
 "seeded_sources": [
 "board:bdd",
 "board:hirelebanese",
