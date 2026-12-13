@@ -18091,8 +18091,8 @@
 "meta": {
 "bootstrapped": true,
 "health_week": "2026-W50",
-"last_run": "2026-12-13T12:13+02:00",
-"last_slot": "2026-12-13-09",
+"last_run": "2026-12-13T23:07+02:00",
+"last_slot": "2026-12-13-21",
 "seeded_sources": [
 "board:bdd",
 "board:hirelebanese",
@@ -18123,6 +18123,7 @@
 "company:carma|page:https://carma.net/careers",
 "company:cash united|page:https://cashunited.com/join-our-team",
 "company:cherry pick|greenhouse:cherry",
+"company:cigo|page:https://cigo-back-soon.fancyapple128.chatgpt.site/careers",
 "company:clemenceau medical center|page:https://www.cmc.com.lb/the-impact-of-telemedicine-on-healthcare-delivery-opportunities-andchallenges/",
 "company:clickhouse|ashby:clickhouse",
 "company:cloudmasonry|page:https://cloudmasonry.com/join-our-team/",
@@ -18156,6 +18157,7 @@
 "company:hubstaff|page:https://hubstaff.com/jobs",
 "company:huspy|page:https://www.huspy.com/ae/careers",
 "company:ibl bank|page:https://www.ibl.com.lb/english/careers/application-form",
+"company:ideatolife|page:https://ideatolife.me/careers",
 "company:idm|page:https://idm.net.lb/careers.html",
 "company:ifpls flight planning solutions|page:https://ifpls.com/careers.php",
 "company:in2|bamboohr:in2hrsystem",
