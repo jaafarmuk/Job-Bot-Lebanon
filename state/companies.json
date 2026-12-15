@@ -56,10 +56,10 @@
 "seeded": false
 },
 "alfa": {
-"ats": "",
-"checked": 1796113568,
+"ats": "page:https://www.alfa.com.lb/en/about/careers-recruitment",
+"checked": 1797344501,
 "fails": 0,
-"how": "not found: website unreachable",
+"how": "careers page (no openings listed right now)",
 "name": "Alfa",
 "seeded": false
 },
@@ -69,6 +69,14 @@
 "fails": 0,
 "how": "not found: no website",
 "name": "AlgoMinds",
+"seeded": false
+},
+"algorythmlb": {
+"ats": "page:https://www.algorythmlb.com/careers.html",
+"checked": 1797344501,
+"fails": 0,
+"how": "careers page (no openings listed right now) (website guessed: https://www.algorythmlb.com/en)",
+"name": "Algorythm.lb",
 "seeded": false
 },
 "algotraders": {
@@ -383,6 +391,14 @@
 "name": "Boutique Michl1 - United Arab Emirates",
 "seeded": false
 },
+"bps": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "BPS",
+"seeded": false
+},
 "bsynchro": {
 "ats": "page:https://bsynchro.com/careers/",
 "checked": 1795977359,
@@ -533,6 +549,14 @@
 "fails": 0,
 "how": "not found: no website",
 "name": "CIS Group",
+"seeded": false
+},
+"cis college": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "CIS College",
 "seeded": false
 },
 "clemenceau medical center": {
@@ -793,8 +817,8 @@
 },
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
-"checked": 1797156833,
-"fails": 3,
+"checked": 1797344501,
+"fails": 1,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -1015,12 +1039,28 @@
 "name": "HealthBox",
 "seeded": false
 },
+"hk it medie industri hovedstaden": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "HK it, medie & industri Hovedstaden",
+"seeded": false
+},
 "hmg": {
 "ats": "",
 "checked": 1796181966,
 "fails": 0,
 "how": "not found: no website",
 "name": "HMG | Howayek Mobility Group",
+"seeded": false
+},
+"holateams": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "HolaTeams",
 "seeded": false
 },
 "holdal": {
@@ -1154,7 +1194,7 @@
 "infoquest": {
 "ats": "workable:infoquest",
 "checked": 1797296595,
-"fails": 1,
+"fails": 2,
 "how": "config",
 "name": "Infoquest",
 "seeded": false
@@ -1631,6 +1671,14 @@
 "name": "Netways",
 "seeded": false
 },
+"new metrics": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "New Metrics",
+"seeded": false
+},
 "new vision for business and consultancy": {
 "ats": "",
 "checked": 1797296595,
@@ -1975,6 +2023,14 @@
 "name": "Revotips",
 "seeded": false
 },
+"rmcflow": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "RMCflow",
+"seeded": false
+},
 "sabis": {
 "ats": "page:https://careers.sabis.net/educational-services/asia/Lebanon/Adma/SABIS%C2%AE-Educational-Services-s.a.l.",
 "checked": 1795977359,
@@ -2109,6 +2165,14 @@
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Sigmantory",
+"seeded": false
+},
+"sim global media": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "SIM. Global Media",
 "seeded": false
 },
 "siren analytics": {
@@ -2285,6 +2349,14 @@
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Tabby",
+"seeded": false
+},
+"tabet engineering lighting": {
+"ats": "",
+"checked": 1797344501,
+"fails": 0,
+"how": "not found: no website",
+"name": "Tabet Engineering & Lighting Co.",
 "seeded": false
 },
 "talabat": {
@@ -2481,12 +2553,11 @@
 },
 "utilic enterprise": {
 "ats": "",
-"checked": 0,
+"checked": 1797344501,
 "fails": 0,
-"how": "timed out",
+"how": "not found: no careers page found on utilicenterprise.com",
 "name": "UTILIC Enterprise",
-"seeded": false,
-"tries": 1
+"seeded": false
 },
 "valoores": {
 "ats": "",
