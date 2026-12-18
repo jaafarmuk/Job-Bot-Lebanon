@@ -842,7 +842,7 @@
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
 "checked": 1797587944,
-"fails": 1,
+"fails": 2,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -911,6 +911,14 @@
 "name": "Eurisko",
 "seeded": false
 },
+"ewor": {
+"ats": "greenhouse:ewor",
+"checked": 1797626769,
+"fails": 0,
+"how": "slug-probe",
+"name": "EWOR",
+"seeded": false
+},
 "ey": {
 "ats": "page:https://www.ey.com/en_us/careers",
 "checked": 1795977359,
@@ -969,7 +977,7 @@
 },
 "food retail": {
 "ats": "",
-"checked": 1796393044,
+"checked": 1797626769,
 "fails": 0,
 "how": "not found: no website",
 "name": "FOOD RETAIL | Promarché",
@@ -2261,6 +2269,14 @@
 "fails": 0,
 "how": "not found: no website",
 "name": "SME Careers",
+"seeded": false
+},
+"sns": {
+"ats": "",
+"checked": 1797626769,
+"fails": 0,
+"how": "not found: no website",
+"name": "SNS",
 "seeded": false
 },
 "socodile": {
