@@ -18,7 +18,7 @@
 "ace consulting engineers": {
 "ats": "recruitee:ace",
 "checked": 1795977359,
-"fails": 1,
+"fails": 2,
 "how": "slug-probe",
 "name": "ACE Consulting Engineers",
 "seeded": false
@@ -465,7 +465,7 @@
 },
 "capital outsourcing": {
 "ats": "",
-"checked": 1796478025,
+"checked": 1797714044,
 "fails": 0,
 "how": "not found: no website",
 "name": "Capital Outsourcing SAL",
@@ -841,8 +841,8 @@
 },
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
-"checked": 1797587944,
-"fails": 3,
+"checked": 1797714044,
+"fails": 1,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -1489,7 +1489,7 @@
 },
 "lexzur": {
 "ats": "",
-"checked": 1796478025,
+"checked": 1797714044,
 "fails": 0,
 "how": "not found: no website",
 "name": "LEXZUR",
@@ -1705,7 +1705,7 @@
 },
 "neatmetric": {
 "ats": "",
-"checked": 1796478025,
+"checked": 1797714044,
 "fails": 0,
 "how": "not found: no website",
 "name": "NeatMetric",
@@ -1821,6 +1821,14 @@
 "fails": 0,
 "how": "slug-probe",
 "name": "Ogilvy",
+"seeded": false
+},
+"olx": {
+"ats": "",
+"checked": 1797714044,
+"fails": 0,
+"how": "not found: no website",
+"name": "OLX Lebanon",
 "seeded": false
 },
 "omt online money transfer": {
