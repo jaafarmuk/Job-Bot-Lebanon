@@ -282,7 +282,7 @@
 "bankers assurance": {
 "ats": "page:https://www.bankers-assurance.com/Careers",
 "checked": 1795977359,
-"fails": 2,
+"fails": 3,
 "how": "careers page (no openings listed right now) (website guessed: https://www.bankers-assurance.com/)",
 "name": "Bankers Assurance",
 "seeded": false
@@ -842,7 +842,7 @@
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
 "checked": 1797978159,
-"fails": 2,
+"fails": 3,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -2183,6 +2183,14 @@
 "name": "Save the Children",
 "seeded": false
 },
+"sbs secure business solutions": {
+"ats": "",
+"checked": 1798065731,
+"fails": 0,
+"how": "not found: no website",
+"name": "SBS - Secure Business Solutions",
+"seeded": false
+},
 "se factory": {
 "ats": "page:https://www.sefactory.io/articles-and-events/the-real-risk-isnt-hiring-slow",
 "checked": 1795977359,
@@ -2801,7 +2809,7 @@
 },
 "world summit on innovation entrepreneurship": {
 "ats": "",
-"checked": 1796847472,
+"checked": 1798065731,
 "fails": 0,
 "how": "not found: no website",
 "name": "World Summit on Innovation & Entrepreneurship",
