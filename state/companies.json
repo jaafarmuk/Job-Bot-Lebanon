@@ -9,7 +9,7 @@
 },
 "961 developments": {
 "ats": "page:https://www.961developments.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "961 Developments",
@@ -49,7 +49,7 @@
 },
 "alcumus": {
 "ats": "page:https://isoqar.com/careers/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Alcumus",
@@ -58,7 +58,7 @@
 "alfa": {
 "ats": "page:https://www.alfa.com.lb/en/about/careers-recruitment",
 "checked": 1797344501,
-"fails": 2,
+"fails": 3,
 "how": "careers page (no openings listed right now)",
 "name": "Alfa",
 "seeded": false
@@ -89,7 +89,7 @@
 },
 "allianz sna": {
 "ats": "page:https://www.sna.com.lb/careers/vacancies",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "Allianz SNA",
@@ -185,7 +185,7 @@
 },
 "aspire software": {
 "ats": "page:https://www.aspiresoftware.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Aspire Software",
@@ -225,7 +225,7 @@
 },
 "axa middle east": {
 "ats": "page:https://axa-middleeast.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "AXA Middle East",
@@ -241,7 +241,7 @@
 },
 "azadea": {
 "ats": "page:https://www.azadeagroupholding.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (6 job links)",
 "name": "Azadea Group",
@@ -256,10 +256,10 @@
 "seeded": false
 },
 "backbase": {
-"ats": "page:https://www.backbase.com/careers/locations",
-"checked": 1795977359,
+"ats": "page:https://www.backbase.com/careers/jobs",
+"checked": 1798579743,
 "fails": 0,
-"how": "careers page (21 job links)",
+"how": "careers page (22 job links)",
 "name": "Backbase",
 "seeded": false
 },
@@ -297,15 +297,15 @@
 },
 "bankmed": {
 "ats": "page:https://www.bankmed.com.lb/content/career/recruitment.aspx",
-"checked": 1795977359,
-"fails": 2,
+"checked": 1798579743,
+"fails": 0,
 "how": "careers page (1 job links)",
 "name": "Bankmed",
 "seeded": false
 },
 "banque libano francaise": {
 "ats": "page:https://www.eblf.com/en/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Banque Libano-Francaise",
@@ -329,7 +329,7 @@
 },
 "bbac": {
 "ats": "page:https://www.bbacbank.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "BBAC",
@@ -360,11 +360,19 @@
 "seeded": false
 },
 "berytech": {
-"ats": "page:https://berytech.org/jobs/",
-"checked": 1795977359,
+"ats": "page:https://berytech.org/careers",
+"checked": 1798579743,
 "fails": 0,
-"how": "careers page (6 job links)",
+"how": "careers page (no openings listed right now)",
 "name": "Berytech",
+"seeded": false
+},
+"beytek": {
+"ats": "",
+"checked": 1798579743,
+"fails": 0,
+"how": "not found: no website",
+"name": "Beytek SAL Offshore",
 "seeded": false
 },
 "blinkom solutions": {
@@ -384,10 +392,10 @@
 "seeded": false
 },
 "bob finance": {
-"ats": "greenhouse:bob",
-"checked": 1795977359,
+"ats": "page:https://www.bob-finance.com/careers",
+"checked": 1798579743,
 "fails": 0,
-"how": "slug-probe",
+"how": "careers page (1 job links)",
 "name": "BOB Finance",
 "seeded": false
 },
@@ -417,7 +425,7 @@
 },
 "bsynchro": {
 "ats": "page:https://bsynchro.com/careers/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "BSynchro",
@@ -441,10 +449,18 @@
 },
 "byblos bank": {
 "ats": "smartrecruiters:byblosbank",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "slug-probe",
 "name": "Byblos Bank",
+"seeded": false
+},
+"byblos vista": {
+"ats": "",
+"checked": 1798579743,
+"fails": 0,
+"how": "not found: no website",
+"name": "Byblos Vista",
 "seeded": false
 },
 "canonical": {
@@ -497,7 +513,7 @@
 },
 "cash united": {
 "ats": "page:https://cashunited.com/join-our-team",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (2 job links)",
 "name": "Cash United",
@@ -537,7 +553,7 @@
 },
 "cherry pick": {
 "ats": "greenhouse:cherry",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "slug-probe",
 "name": "Cherry Pick",
@@ -609,7 +625,7 @@
 },
 "cloudmasonry": {
 "ats": "page:https://cloudmasonry.com/join-our-team/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "CloudMasonry",
@@ -633,7 +649,7 @@
 },
 "code7": {
 "ats": "page:https://www.code7.me/career",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Code7",
@@ -665,7 +681,7 @@
 },
 "compu vision": {
 "ats": "page:https://www.compu-vision.me/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (4 job links)",
 "name": "COMPU-VISION",
@@ -697,7 +713,7 @@
 },
 "credit libanais": {
 "ats": "page:https://www.creditlibanais.com.lb/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Credit Libanais",
@@ -705,7 +721,7 @@
 },
 "credobyte": {
 "ats": "page:https://credobyte.com/careers/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Credobyte",
@@ -753,8 +769,8 @@
 },
 "dermandar": {
 "ats": "page:https://dermandar.com/about/careers",
-"checked": 1795977359,
-"fails": 1,
+"checked": 1798579743,
+"fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Dermandar",
 "seeded": false
@@ -833,7 +849,7 @@
 },
 "ei technologies mena": {
 "ats": "smartrecruiters:ei-technologiesmena",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "config",
 "name": "EI-Technologies MENA",
@@ -850,7 +866,7 @@
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
 "checked": 1798498495,
-"fails": 2,
+"fails": 3,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -889,7 +905,7 @@
 },
 "erp cloud": {
 "ats": "page:https://www.erpcloudllc.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "ERP Cloud",
@@ -897,7 +913,7 @@
 },
 "erp factory": {
 "ats": "page:https://erp-factory.co/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "ERP Factory",
@@ -921,7 +937,7 @@
 },
 "eurisko": {
 "ats": "page:https://eurisko.net/careers/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Eurisko",
@@ -937,7 +953,7 @@
 },
 "ey": {
 "ats": "page:https://www.ey.com/en_us/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (21 job links)",
 "name": "EY",
@@ -977,7 +993,7 @@
 },
 "ffa private bank": {
 "ats": "page:https://ffaprivatebank.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "FFA Private Bank",
@@ -1009,7 +1025,7 @@
 },
 "formatech": {
 "ats": "page:https://www.formatechedu.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Formatech",
@@ -1017,7 +1033,7 @@
 },
 "fransabank": {
 "ats": "page:https://fransabank.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Fransabank",
@@ -1049,9 +1065,9 @@
 },
 "global technology solutions": {
 "ats": "page:https://www.gtslb.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
-"how": "careers page (4 job links)",
+"how": "careers page (no openings listed right now)",
 "name": "Global Technology Solutions",
 "seeded": false
 },
@@ -1073,7 +1089,7 @@
 },
 "grant thornton": {
 "ats": "recruitee:grantthornton",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "slug-probe",
 "name": "Grant Thornton Lebanon",
@@ -1185,7 +1201,7 @@
 },
 "idm": {
 "ats": "page:https://idm.net.lb/careers.html",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "IDM",
@@ -1225,7 +1241,7 @@
 },
 "in2": {
 "ats": "bamboohr:in2hrsystem",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "config",
 "name": "In2",
@@ -1250,7 +1266,7 @@
 "infoquest": {
 "ats": "workable:infoquest",
 "checked": 1798498495,
-"fails": 1,
+"fails": 2,
 "how": "config",
 "name": "Infoquest",
 "seeded": false
@@ -1265,7 +1281,7 @@
 },
 "infosysta": {
 "ats": "smartrecruiters:infosysta",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "config",
 "name": "Infosysta",
@@ -1273,7 +1289,7 @@
 },
 "inkript": {
 "ats": "page:https://inkript.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Inkript",
@@ -1281,7 +1297,7 @@
 },
 "inmindai": {
 "ats": "page:https://inmind.ai/careers/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "inmind.ai",
@@ -1289,7 +1305,7 @@
 },
 "inovia": {
 "ats": "page:https://www.inoviadev.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (4 job links)",
 "name": "INOVIA",
@@ -1329,7 +1345,7 @@
 },
 "itg": {
 "ats": "manatal:itgholding",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers-page https://itgholding.com/careers/",
 "name": "ITG Holding",
@@ -1337,7 +1353,7 @@
 },
 "itos": {
 "ats": "page:https://www.itos-lb.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "ITOS",
@@ -1353,7 +1369,7 @@
 },
 "jobs for": {
 "ats": "smartrecruiters:JobsForLebanon",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "config",
 "name": "Jobs for Lebanon",
@@ -1385,7 +1401,7 @@
 },
 "kafalat": {
 "ats": "page:https://kafalat.com.lb/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Kafalat",
@@ -1409,7 +1425,7 @@
 },
 "keeways": {
 "ats": "page:https://keeways.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Keeways",
@@ -1417,7 +1433,7 @@
 },
 "khatib alami": {
 "ats": "page:https://careers.khatibalami.com/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Khatib & Alami",
@@ -1441,7 +1457,7 @@
 },
 "kjtech": {
 "ats": "page:https://www.kjtech.ai/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "KJTech",
@@ -1457,7 +1473,7 @@
 },
 "kpmg": {
 "ats": "page:https://kpmg.com/lb/en/careers.html",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (3 job links)",
 "name": "KPMG Lebanon",
@@ -1473,7 +1489,7 @@
 },
 "lasting dynamics": {
 "ats": "page:https://www.lastingdynamics.com/hiring",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (10 job links)",
 "name": "Lasting Dynamics",
@@ -1537,7 +1553,7 @@
 },
 "malia": {
 "ats": "page:https://www.joinmalia.com/malia-hr/english/vacancies",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "Malia Group",
@@ -1545,17 +1561,17 @@
 },
 "maliatec": {
 "ats": "page:https://www.joinmalia.com/malia-hr/english/vacancies",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "Maliatec",
 "seeded": false
 },
 "mathspace": {
-"ats": "page:https://mathspace.co/careers",
-"checked": 1795977359,
-"fails": 0,
-"how": "careers page (no openings listed right now)",
+"ats": "workable:mathspace",
+"checked": 1798579743,
+"fails": 1,
+"how": "slug-probe",
 "name": "Mathspace",
 "seeded": false
 },
@@ -1569,7 +1585,7 @@
 },
 "maxiphy": {
 "ats": "page:https://maxiphy.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "maxiphy",
@@ -1585,7 +1601,7 @@
 },
 "medgulf": {
 "ats": "page:https://www.medgulf.com.lb/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "Medgulf",
@@ -1617,7 +1633,7 @@
 },
 "microbits": {
 "ats": "smartrecruiters:microbits",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "slug-probe",
 "name": "Microbits",
@@ -1642,7 +1658,7 @@
 "midis": {
 "ats": "page:https://careers.midisgroup.com/",
 "checked": 1797931671,
-"fails": 0,
+"fails": 1,
 "how": "careers url (no jobs detected yet)",
 "name": "Midis Group",
 "seeded": false
@@ -1689,7 +1705,7 @@
 },
 "multilane": {
 "ats": "page:https://multilaneinc.com/careers.php",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Multilane",
@@ -1737,7 +1753,7 @@
 },
 "netiks": {
 "ats": "page:https://netiks.com/Join-Our-Team/Jobs-Vacancies",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Netiks",
@@ -1745,7 +1761,7 @@
 },
 "netways": {
 "ats": "page:https://netways.com/career.html",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Netways",
@@ -1857,7 +1873,7 @@
 },
 "omt online money transfer": {
 "ats": "page:https://omt.com.lb/en/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "OMT - Online Money Transfer",
@@ -1929,7 +1945,7 @@
 },
 "plennix technologies": {
 "ats": "page:https://www.plennix.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Plennix Technologies",
@@ -1961,7 +1977,7 @@
 },
 "presentail": {
 "ats": "page:https://presentail.com/en-lb/beirut/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Presentail",
@@ -1977,7 +1993,7 @@
 },
 "prime talent": {
 "ats": "page:https://primetalent.com/hiring",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Prime Talent",
@@ -2009,7 +2025,7 @@
 },
 "programi tech": {
 "ats": "page:https://www.programi.tech/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Programi Tech",
@@ -2033,9 +2049,9 @@
 },
 "proximie": {
 "ats": "page:https://proximie.com/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
-"how": "careers page (17 job links)",
+"how": "careers page (12 job links)",
 "name": "Proximie",
 "seeded": false
 },
@@ -2137,7 +2153,7 @@
 },
 "sabis": {
 "ats": "page:https://careers.sabis.net/educational-services/asia/Lebanon/Adma/SABIS%C2%AE-Educational-Services-s.a.l.",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "SABIS",
@@ -2217,7 +2233,7 @@
 },
 "se factory": {
 "ats": "page:https://www.sefactory.io/articles-and-events/the-real-risk-isnt-hiring-slow",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "SE Factory",
@@ -2249,8 +2265,8 @@
 },
 "sgbl": {
 "ats": "page:https://www.sgbl.com/work-with-us/apply-now",
-"checked": 1795977359,
-"fails": 1,
+"checked": 1798579743,
+"fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "SGBL",
 "seeded": false
@@ -2297,7 +2313,7 @@
 },
 "sigmantory": {
 "ats": "page:https://sigmantory.com/work-with-us/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Sigmantory",
@@ -2321,7 +2337,7 @@
 },
 "siren analytics": {
 "ats": "zoho:sirenassociates.zohorecruit.com/jobs/Siren-Analytics",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "homepage",
 "name": "Siren Analytics",
@@ -2329,7 +2345,7 @@
 },
 "smart erp": {
 "ats": "smartrecruiters:smart",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "slug-probe",
 "name": "Smart ERP",
@@ -2337,7 +2353,7 @@
 },
 "smart systems": {
 "ats": "smartrecruiters:smart",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "slug-probe",
 "name": "Smart Systems",
@@ -2369,7 +2385,7 @@
 },
 "sodetel": {
 "ats": "page:https://sodetel.net.lb/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Sodetel",
@@ -2488,10 +2504,10 @@
 "seeded": false
 },
 "sweco": {
-"ats": "page:https://www.swecogroup.com/careers/",
-"checked": 1795977359,
+"ats": "page:https://swecogroup.com/careers",
+"checked": 1798579743,
 "fails": 0,
-"how": "careers page (3 job links)",
+"how": "careers page (no openings listed right now)",
 "name": "Sweco Lebanon",
 "seeded": false
 },
@@ -2569,7 +2585,7 @@
 },
 "tecomsa": {
 "ats": "page:https://tecomsa.odoo.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Tecomsa",
@@ -2593,8 +2609,8 @@
 },
 "terranet": {
 "ats": "page:https://terra.net.lb/isp/jobs",
-"checked": 1795977359,
-"fails": 1,
+"checked": 1798579743,
+"fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Terranet",
 "seeded": false
@@ -2641,15 +2657,23 @@
 },
 "toters": {
 "ats": "bamboohr:toters",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "config",
 "name": "Toters",
 "seeded": false
 },
+"toters delivery": {
+"ats": "smartrecruiters:totersdelivery",
+"checked": 1798579743,
+"fails": 0,
+"how": "slug-probe",
+"name": "toters delivery",
+"seeded": false
+},
 "touch": {
 "ats": "page:https://touch.com.lb/en/careers",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Touch",
@@ -2665,7 +2689,7 @@
 },
 "transmed": {
 "ats": "page:https://transmed.com/career/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Transmed",
@@ -2713,7 +2737,7 @@
 },
 "unifonic": {
 "ats": "recruitee:unifonic",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "config",
 "name": "Unifonic",
@@ -2760,8 +2784,8 @@
 "seeded": false
 },
 "valsoft": {
-"ats": "page:https://www.valsoftcorp.com/careers-talent/investors",
-"checked": 1795977359,
+"ats": "page:https://www.valsoftcorp.com/careers-talent/our-culture",
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Valsoft Corporation",
@@ -2769,7 +2793,7 @@
 },
 "vanrise solutions": {
 "ats": "page:https://vanrise.com/careers/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Vanrise Solutions",
@@ -2817,7 +2841,7 @@
 },
 "weave wider": {
 "ats": "greenhouse:weave",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "slug-probe",
 "name": "Weave Wider",
@@ -2825,7 +2849,7 @@
 },
 "whish money": {
 "ats": "page:https://careers.whish.money/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Whish Money",
@@ -2881,7 +2905,7 @@
 },
 "zaka": {
 "ats": "page:https://zaka.ai/career-fair/",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Zaka",
@@ -2913,7 +2937,7 @@
 },
 "zyrado": {
 "ats": "page:https://zyrado.com/jobs",
-"checked": 1795977359,
+"checked": 1798579743,
 "fails": 0,
 "how": "careers page (4 job links)",
 "name": "Zyrado",
