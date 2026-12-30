@@ -57,8 +57,8 @@
 },
 "alfa": {
 "ats": "page:https://www.alfa.com.lb/en/about/careers-recruitment",
-"checked": 1797344501,
-"fails": 3,
+"checked": 1798624072,
+"fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Alfa",
 "seeded": false
@@ -97,7 +97,7 @@
 },
 "allied engineering aeg": {
 "ats": "",
-"checked": 1797404904,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "Allied Engineering Group (AEG)",
@@ -193,7 +193,7 @@
 },
 "aubmc": {
 "ats": "page:https://aubmc.org.lb/pages/main/careers.aspx",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (1 job links)",
 "name": "AUBMC",
@@ -265,7 +265,7 @@
 },
 "baconi": {
 "ats": "page:https://www.baconigroup.com/greek/careers",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (2 job links)",
 "name": "Baconi Group Holding",
@@ -362,7 +362,7 @@
 "berytech": {
 "ats": "page:https://berytech.org/careers",
 "checked": 1798579743,
-"fails": 0,
+"fails": 1,
 "how": "careers page (no openings listed right now)",
 "name": "Berytech",
 "seeded": false
@@ -373,6 +373,14 @@
 "fails": 0,
 "how": "not found: no website",
 "name": "Beytek SAL Offshore",
+"seeded": false
+},
+"billflow matrix": {
+"ats": "",
+"checked": 1798624072,
+"fails": 0,
+"how": "not found: no website",
+"name": "BillFlow Matrix",
 "seeded": false
 },
 "blinkom solutions": {
@@ -417,7 +425,7 @@
 },
 "bps": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "BPS",
@@ -433,7 +441,7 @@
 },
 "bureau berix": {
 "ats": "",
-"checked": 1797404904,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no careers page found on https://bureauberix.com",
 "name": "Bureau Berix",
@@ -593,7 +601,7 @@
 },
 "cis college": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "CIS College",
@@ -601,7 +609,7 @@
 },
 "clemenceau medical center": {
 "ats": "page:https://www.cmc.com.lb/the-impact-of-telemedicine-on-healthcare-delivery-opportunities-andchallenges/",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Clemenceau Medical Center",
@@ -737,9 +745,9 @@
 },
 "dar al handasah": {
 "ats": "page:https://dar.com/careers",
-"checked": 1795979628,
+"checked": 1798624072,
 "fails": 0,
-"how": "careers page (no openings listed right now)",
+"how": "careers url (no jobs detected yet)",
 "name": "Dar Al-Handasah",
 "seeded": false
 },
@@ -865,8 +873,8 @@
 },
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
-"checked": 1798498495,
-"fails": 3,
+"checked": 1798624072,
+"fails": 1,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -889,7 +897,7 @@
 },
 "epe consulting": {
 "ats": "page:https://epeconsulting.com/careers",
-"checked": 1795985518,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (no openings listed right now) (website guessed: https://epeconsulting.com)",
 "name": "EPE Consulting",
@@ -1113,7 +1121,7 @@
 },
 "hk it medie industri hovedstaden": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "HK it, medie & industri Hovedstaden",
@@ -1121,7 +1129,7 @@
 },
 "hmg": {
 "ats": "",
-"checked": 1797404904,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "HMG | Howayek Mobility Group",
@@ -1129,7 +1137,7 @@
 },
 "holateams": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "HolaTeams",
@@ -1137,7 +1145,7 @@
 },
 "holdal": {
 "ats": "page:https://www.holdalgroup.com/JoinUs",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Holdal Group",
@@ -1152,8 +1160,8 @@
 "seeded": false
 },
 "hotel dieu de france": {
-"ats": "page:https://hdf.usj.edu.lb/fr/recrutement",
-"checked": 1795977359,
+"ats": "page:https://hdf.usj.edu.lb/careers",
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Hotel Dieu de France",
@@ -1256,8 +1264,8 @@
 "seeded": false
 },
 "indevco": {
-"ats": "page:https://indevcogroup.com/en/careers/job-fairs",
-"checked": 1795977359,
+"ats": "page:https://www.indevcogroup.com/en/careers/job-fairs",
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (4 job links)",
 "name": "Indevco Group",
@@ -1266,7 +1274,7 @@
 "infoquest": {
 "ats": "workable:infoquest",
 "checked": 1798498495,
-"fails": 2,
+"fails": 3,
 "how": "config",
 "name": "Infoquest",
 "seeded": false
@@ -1337,7 +1345,7 @@
 },
 "itcg": {
 "ats": "",
-"checked": 1797404904,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "itcg - Lebanon",
@@ -1545,7 +1553,7 @@
 },
 "maidscc ai tech": {
 "ats": "",
-"checked": 1797404904,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "maids.cc - AI & Tech",
@@ -1570,7 +1578,7 @@
 "mathspace": {
 "ats": "workable:mathspace",
 "checked": 1798579743,
-"fails": 1,
+"fails": 2,
 "how": "slug-probe",
 "name": "Mathspace",
 "seeded": false
@@ -1641,7 +1649,7 @@
 },
 "mict media in cooperation and transition": {
 "ats": "",
-"checked": 1797404904,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "MICT - Media in Cooperation and Transition",
@@ -1769,7 +1777,7 @@
 },
 "new metrics": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "New Metrics",
@@ -1817,7 +1825,7 @@
 },
 "norwegian refugee council": {
 "ats": "page:https://www.nrc.no/careers",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (8 job links)",
 "name": "Norwegian Refugee Council",
@@ -1825,7 +1833,7 @@
 },
 "notre dame university louaize": {
 "ats": "page:https://www.ndu.edu.lb/career-center",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Notre Dame University - Louaize",
@@ -1857,7 +1865,7 @@
 },
 "ogilvy": {
 "ats": "greenhouse:ogilvy",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "slug-probe",
 "name": "Ogilvy",
@@ -2017,7 +2025,7 @@
 },
 "prodev nexus": {
 "ats": "breezy:prodev",
-"checked": 1795985518,
+"checked": 1798624072,
 "fails": 0,
 "how": "slug-probe",
 "name": "ProDev Nexus",
@@ -2127,6 +2135,14 @@
 "name": "Remote.com",
 "seeded": false
 },
+"remotelyx": {
+"ats": "page:https://www.remotelyx.com/for-job-seekers",
+"checked": 1798624072,
+"fails": 0,
+"how": "careers page (no openings listed right now) (website guessed: https://www.remotelyx.com/)",
+"name": "RemotelyX",
+"seeded": false
+},
 "rescue committee": {
 "ats": "",
 "checked": 1798552408,
@@ -2145,7 +2161,7 @@
 },
 "rmcflow": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "RMCflow",
@@ -2209,7 +2225,7 @@
 },
 "save the children": {
 "ats": "page:https://www.savethechildren.net/careers",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (1 job links) (website guessed: https://www.savethechildren.net/)",
 "name": "Save the Children",
@@ -2273,7 +2289,7 @@
 },
 "shareq": {
 "ats": "manatal:shareq",
-"checked": 1795985518,
+"checked": 1798624072,
 "fails": 0,
 "how": "slug-probe",
 "name": "shareQ",
@@ -2321,7 +2337,7 @@
 },
 "sim global media": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "SIM. Global Media",
@@ -2537,7 +2553,7 @@
 },
 "tabet engineering lighting": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no website",
 "name": "Tabet Engineering & Lighting Co.",
@@ -2745,7 +2761,7 @@
 },
 "universite saint joseph": {
 "ats": "page:https://usj.edu.lb/fr/ressourceshumaines/offres",
-"checked": 1795977359,
+"checked": 1798624072,
 "fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "Universite Saint-Joseph",
@@ -2761,7 +2777,7 @@
 },
 "utilic enterprise": {
 "ats": "",
-"checked": 1797344501,
+"checked": 1798624072,
 "fails": 0,
 "how": "not found: no careers page found on utilicenterprise.com",
 "name": "UTILIC Enterprise",
