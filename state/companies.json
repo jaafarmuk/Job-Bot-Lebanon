@@ -362,7 +362,7 @@
 "berytech": {
 "ats": "page:https://berytech.org/careers",
 "checked": 1798754824,
-"fails": 0,
+"fails": 1,
 "how": "careers page (no openings listed right now)",
 "name": "Berytech",
 "seeded": false
@@ -641,7 +641,7 @@
 },
 "cma cgm": {
 "ats": "greenhouse:cma",
-"checked": 1796181966,
+"checked": 1798803899,
 "fails": 0,
 "how": "slug-probe",
 "name": "CMA CGM",
@@ -874,7 +874,7 @@
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
 "checked": 1798754824,
-"fails": 1,
+"fails": 2,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -1193,7 +1193,7 @@
 },
 "ibl bank": {
 "ats": "",
-"checked": 1797587944,
+"checked": 1798803899,
 "fails": 0,
 "how": "not found: website unreachable",
 "name": "IBL Bank",
@@ -1217,8 +1217,8 @@
 },
 "ifpls flight planning solutions": {
 "ats": "page:https://ifpls.com/careers.php",
-"checked": 1797845671,
-"fails": 3,
+"checked": 1798803899,
+"fails": 0,
 "how": "careers page (no openings listed right now)",
 "name": "IFPLS - International Flight Planning Solutions",
 "seeded": false
@@ -2415,6 +2415,14 @@
 "name": "Softque",
 "seeded": false
 },
+"softsales consulting": {
+"ats": "",
+"checked": 1798803899,
+"fails": 0,
+"how": "not found: no website",
+"name": "Softsales Consulting",
+"seeded": false
+},
 "sohati": {
 "ats": "",
 "checked": 1798460316,
@@ -2945,7 +2953,7 @@
 },
 "zed consulting": {
 "ats": "page:https://www.zed-consulting.com/en/careers",
-"checked": 1796181966,
+"checked": 1798803899,
 "fails": 0,
 "how": "careers page (no openings listed right now) (website guessed: https://www.zed-consulting.com/en/Home)",
 "name": "Zed Consulting",
