@@ -362,7 +362,7 @@
 "berytech": {
 "ats": "page:https://berytech.org/careers",
 "checked": 1798754824,
-"fails": 2,
+"fails": 3,
 "how": "careers page (no openings listed right now)",
 "name": "Berytech",
 "seeded": false
@@ -873,8 +873,8 @@
 },
 "electric power engineers": {
 "ats": "page:https://careers-epeconsulting.icims.com/jobs/search?ss=1&searchLocation=-12809-Beirut",
-"checked": 1798754824,
-"fails": 3,
+"checked": 1798878182,
+"fails": 1,
 "how": "careers url (no jobs detected yet)",
 "name": "Electric Power Engineers",
 "seeded": false
@@ -1017,7 +1017,7 @@
 },
 "food retail": {
 "ats": "",
-"checked": 1797626769,
+"checked": 1798878182,
 "fails": 0,
 "how": "not found: no website",
 "name": "FOOD RETAIL | Promarché",
@@ -2385,7 +2385,7 @@
 },
 "sns": {
 "ats": "",
-"checked": 1797626769,
+"checked": 1798878182,
 "fails": 0,
 "how": "not found: no website",
 "name": "SNS",
@@ -2489,7 +2489,7 @@
 },
 "steptomedia": {
 "ats": "page:https://steptomedia.com/careers/",
-"checked": 1796266863,
+"checked": 1798878182,
 "fails": 0,
 "how": "careers page (no openings listed right now) (website guessed: https://steptomedia.com)",
 "name": "Steptomedia",
